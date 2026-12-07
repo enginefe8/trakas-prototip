@@ -2,55 +2,214 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giriş Yap - Trakas Pazaryeri</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Giriş Yap / Kayıt Ol — Trakas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+        ::-webkit-scrollbar { width: 6px; height: 4px; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+    </style>
 </head>
-<body class="bg-gray-50 font-sans min-h-screen flex flex-col items-center justify-center p-4">
+<body class="bg-[#f1f5f9] min-h-[100dvh] flex flex-col text-slate-900 antialiased overflow-x-hidden">
 
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
-        
-        <div class="bg-gray-900 p-8 text-center border-b-4 border-yellow-500">
-            <a href="index.html" class="text-3xl font-black text-white tracking-tighter italic hover:text-yellow-500 transition-colors">TRAKAS</a>
-            <p class="text-gray-400 text-[10px] font-bold uppercase tracking-widest mt-2">Klasik Takas Pazarı</p>
+    <!-- ÜST MENÜ -->
+    <nav class="bg-[#0b1120] border-b border-slate-800 sticky top-0 z-50 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2">
+                <span class="bg-[#facc15] text-[#0b1120] font-black text-sm px-2 py-0.5 rounded-sm tracking-tighter">TR</span>
+                <span class="text-2xl font-black text-white tracking-tight uppercase">TRAKAS</span>
+            </a>
+            <a href="index.html" class="text-xs font-bold text-slate-300 hover:text-white uppercase tracking-wider flex items-center gap-1.5 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path></svg>
+                Vitrine Dön
+            </a>
         </div>
+    </nav>
 
-        <div class="p-8 md:p-10">
-            <h2 id="form-title" class="text-xl font-black text-gray-900 mb-6 text-center uppercase tracking-wide">Hesabınıza Giriş Yapın</h2>
+    <!-- ANA İÇERİK -->
+    <main class="max-w-md mx-auto px-4 py-8 sm:py-12 w-full flex-grow flex flex-col justify-center">
 
-            <div id="error-message" class="hidden bg-red-50 text-red-600 p-4 rounded-xl text-sm mb-6 border border-red-100 text-center font-medium"></div>
-            <div id="success-message" class="hidden bg-green-50 text-green-700 p-4 rounded-xl text-sm mb-6 border border-green-100 text-center font-medium"></div>
+        <div class="bg-white rounded-md border border-slate-200 overflow-hidden shadow-xs">
 
-            <form id="auth-form" onsubmit="handleAuth(event)">
-                <div class="mb-5">
-                    <label class="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">E-Posta Adresi</label>
-                    <input type="email" id="email" required placeholder="ornek@eposta.com" class="w-full p-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 outline-none transition-all text-sm font-medium text-gray-800">
+            <!-- KOYU ÜST BAŞLIK -->
+            <div class="bg-[#0f172a] px-6 py-5 border-b border-slate-800">
+                <span class="text-[10px] font-extrabold text-[#facc15] uppercase tracking-wider">Üyelik İşlemleri</span>
+                <h1 id="form-ana-baslik" class="text-xl font-extrabold text-white tracking-tight mt-0.5">Hesabına Giriş Yap</h1>
+            </div>
+
+            <!-- SEKMELER -->
+            <div class="grid grid-cols-2 border-b border-slate-200 bg-slate-50">
+                <button type="button" id="tab-giris" onclick="sekmeSec('giris')" class="py-3.5 min-h-[46px] text-xs font-extrabold uppercase tracking-wider border-b-2 border-[#0f172a] bg-white text-slate-950 transition-colors cursor-pointer">
+                    Giriş Yap
+                </button>
+                <button type="button" id="tab-kayit" onclick="sekmeSec('kayit')" class="py-3.5 min-h-[46px] text-xs font-extrabold uppercase tracking-wider border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors cursor-pointer">
+                    Kayıt Ol
+                </button>
+            </div>
+
+            <!-- GİRİŞ FORMU -->
+            <form id="form-giris" onsubmit="girisYap(event)" class="p-6 space-y-4">
+                <div>
+                    <label for="giris-email" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
+                        E-Posta Adresi
+                    </label>
+                    <input
+                        type="email"
+                        id="giris-email"
+                        required
+                        autocomplete="email"
+                        placeholder="ornek@mail.com"
+                        class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400 transition-colors"
+                    >
                 </div>
-                
-                <div class="mb-8">
-                    <label class="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">Şifre</label>
-                    <input type="password" id="password" required placeholder="••••••••" class="w-full p-3.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 outline-none transition-all text-sm font-medium text-gray-800">
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="giris-sifre" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">
+                            Şifre
+                        </label>
+                        <button type="button" onclick="sifreSifirlaIstegi()" class="text-[11px] font-bold text-slate-500 hover:text-slate-900 underline cursor-pointer">
+                            Şifremi Unuttum
+                        </button>
+                    </div>
+                    <input
+                        type="password"
+                        id="giris-sifre"
+                        required
+                        autocomplete="current-password"
+                        placeholder="••••••••"
+                        class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400 transition-colors"
+                    >
                 </div>
 
-                <button type="submit" id="submit-btn" class="w-full bg-yellow-500 text-gray-900 font-black py-4 rounded-xl uppercase tracking-widest hover:bg-yellow-400 hover:shadow-lg transition-all text-sm">Giriş Yap</button>
+                <button
+                    type="submit"
+                    id="btn-giris"
+                    class="w-full bg-[#0f172a] hover:bg-black text-[#facc15] py-3.5 min-h-[48px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer mt-2"
+                >
+                    Giriş Yap →
+                </button>
             </form>
 
-            <div class="mt-8 text-center">
-                <p class="text-sm text-gray-500 font-medium">
-                    <span id="toggle-text">Hesabınız yok mu?</span> 
-                    <button onclick="toggleMode()" id="toggle-btn" class="text-yellow-600 hover:text-yellow-700 font-bold ml-1 transition-colors underline decoration-2 underline-offset-4">Yeni hesap oluşturun.</button>
-                </p>
+            <!-- KAYIT FORMU -->
+            <form id="form-kayit" onsubmit="kayitOl(event)" class="hidden p-6 space-y-4">
+                <div>
+                    <label for="kayit-ad" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
+                        Ad Soyad <span class="text-red-600">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="kayit-ad"
+                        required
+                        autocomplete="name"
+                        placeholder="Örn: Engin Güler"
+                        class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400 transition-colors"
+                    >
+                </div>
+
+                <div>
+                    <label for="kayit-telefon" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
+                        Telefon Numarası <span class="text-slate-400 font-medium normal-case">(İsteğe bağlı)</span>
+                    </label>
+                    <input
+                        type="tel"
+                        id="kayit-telefon"
+                        inputmode="tel"
+                        autocomplete="tel"
+                        placeholder="Örn: 0555 123 45 67"
+                        class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400 transition-colors"
+                    >
+                </div>
+
+                <div>
+                    <label for="kayit-email" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
+                        E-Posta Adresi <span class="text-red-600">*</span>
+                    </label>
+                    <input
+                        type="email"
+                        id="kayit-email"
+                        required
+                        autocomplete="email"
+                        placeholder="ornek@mail.com"
+                        class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400 transition-colors"
+                    >
+                </div>
+
+                <div>
+                    <label for="kayit-sifre" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
+                        Şifre <span class="text-red-600">*</span>
+                    </label>
+                    <input
+                        type="password"
+                        id="kayit-sifre"
+                        required
+                        minlength="6"
+                        autocomplete="new-password"
+                        placeholder="En az 6 karakter"
+                        class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400 transition-colors"
+                    >
+                </div>
+
+                <div>
+                    <label for="kayit-sifre-tekrar" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
+                        Şifre (Tekrar) <span class="text-red-600">*</span>
+                    </label>
+                    <input
+                        type="password"
+                        id="kayit-sifre-tekrar"
+                        required
+                        minlength="6"
+                        autocomplete="new-password"
+                        placeholder="Şifrenizi tekrar girin"
+                        class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400 transition-colors"
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    id="btn-kayit"
+                    class="w-full bg-[#facc15] hover:bg-[#eab308] text-[#0b1120] py-3.5 min-h-[48px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer mt-2"
+                >
+                    Hesap Oluştur →
+                </button>
+            </form>
+
+        </div>
+
+        <p class="text-center text-xs text-slate-500 mt-5">
+            Devam ederek Trakas kullanım koşullarını kabul etmiş olursunuz.
+        </p>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0b1120] border-t-2 border-[#facc15] pt-7 pb-[max(1.75rem,env(safe-area-inset-bottom))] w-full mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-2">
+                <span class="bg-[#facc15] text-[#0b1120] font-black text-xs px-1.5 py-0.5 rounded-sm">TR</span>
+                <span class="text-lg font-black text-white tracking-tight uppercase">TRAKAS</span>
+                <span class="text-slate-500 text-xs font-medium ml-2">Takas Pazaryeri</span>
+            </div>
+            <p class="text-slate-500 text-xs font-medium">© 2026 TRAKAS. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div id="ozel-modal" class="hidden fixed inset-0 z-[999] flex items-center justify-center px-4">
+        <div class="absolute inset-0 bg-slate-950/75" onclick="modalKapat()"></div>
+        <div id="ozel-modal-kutu" class="relative bg-white p-6 rounded-md border border-slate-300 shadow-2xl w-full max-w-sm transform scale-95 opacity-0 transition-all duration-200">
+            <div class="text-center">
+                <div id="modal-ikon" class="mx-auto flex items-center justify-center h-12 w-12 rounded-md mb-4"></div>
+                <h3 id="modal-baslik" class="text-base font-extrabold text-slate-900 mb-2 uppercase tracking-wide">Bilgi</h3>
+                <p id="modal-mesaj" class="text-slate-600 font-medium text-sm mb-6 leading-relaxed"></p>
+                <button id="modal-btn-ana" onclick="modalKapat()" class="w-full bg-[#0f172a] hover:bg-black text-[#facc15] font-extrabold px-4 py-3 min-h-[44px] rounded transition-colors uppercase text-xs tracking-wider cursor-pointer">Tamam</button>
             </div>
         </div>
-        
-        <div class="bg-gray-50 p-4 border-t border-gray-100 text-center">
-            <a href="index.html" class="text-xs font-bold text-gray-400 hover:text-gray-800 uppercase tracking-widest transition-colors">← Vitrine Dön</a>
-        </div>
-    </div>
-
-    <div class="mt-8 text-center">
-        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">© 2026 Trakas Pazaryeri A.Ş. • Güvenli Bağlantı</p>
     </div>
 
     <script>
@@ -58,73 +217,161 @@
         const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2bmF6aGZhaHRqY2RzcGNsa2lzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMyMTgxNzEsImV4cCI6MjA4ODc5NDE3MX0.Z2bKgccAQX8dgex99cQL-GLpTYU1vhb-0BqWiuIMhxU';
         const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
 
-        let isLoginMode = true;
-
-        function toggleMode() {
-            isLoginMode = !isLoginMode;
-            
-            document.getElementById('form-title').innerText = isLoginMode ? "Hesabınıza Giriş Yapın" : "Yeni Hesap Oluşturun";
-            document.getElementById('submit-btn').innerText = isLoginMode ? "Giriş Yap" : "Kayıt Ol";
-            document.getElementById('toggle-text').innerText = isLoginMode ? "Hesabınız yok mu?" : "Zaten hesabınız var mı?";
-            document.getElementById('toggle-btn').innerText = isLoginMode ? "Yeni hesap oluşturun." : "Giriş yapın.";
-            
-            document.getElementById('error-message').classList.add('hidden');
-            document.getElementById('success-message').classList.add('hidden');
-        }
-
-        async function handleAuth(event) {
-            event.preventDefault();
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            const errorBox = document.getElementById('error-message');
-            const successBox = document.getElementById('success-message');
-            const btn = document.getElementById('submit-btn');
-
-            errorBox.classList.add('hidden');
-            successBox.classList.add('hidden');
-            btn.disabled = true;
-            btn.innerText = "İşlem yapılıyor...";
-            btn.classList.add('opacity-70', 'cursor-not-allowed');
-
-            try {
-                if (isLoginMode) {
-                    const { data, error } = await _supabase.auth.signInWithPassword({ email, password });
-                    if (error) throw error;
-                    window.location.href = 'index.html';
-                } else {
-                    const { data, error } = await _supabase.auth.signUp({ email, password });
-                    if (error) throw error;
-                    successBox.innerText = "Hesabınız başarıyla oluşturuldu. Lütfen giriş yapınız.";
-                    successBox.classList.remove('hidden');
-                    
-                    // Başarılı kayıttan sonra otomatik olarak Giriş moduna geçir
-                    setTimeout(() => {
-                        if(!isLoginMode) toggleMode();
-                        document.getElementById('password').value = '';
-                    }, 2500);
-                }
-            } catch (error) {
-                // Supabase'den gelen hataları daha anlaşılır Türkçeye çevirme
-                let hataMesaji = error.message;
-                if(hataMesaji.includes('Invalid login credentials')) hataMesaji = "E-posta veya şifre hatalı.";
-                if(hataMesaji.includes('User already registered')) hataMesaji = "Bu e-posta adresi sistemimizde zaten kayıtlı.";
-                if(hataMesaji.includes('Password should be at least')) hataMesaji = "Şifreniz en az 6 karakter olmalıdır.";
-                
-                errorBox.innerText = hataMesaji;
-                errorBox.classList.remove('hidden');
-            } finally {
-                btn.disabled = false;
-                btn.classList.remove('opacity-70', 'cursor-not-allowed');
-                btn.innerText = isLoginMode ? "Giriş Yap" : "Kayıt Ol";
-            }
-        }
-        
-        // Kullanıcı zaten giriş yaptıysa otomatik olarak vitrine yönlendir
-        _supabase.auth.getSession().then(({ data: { session } }) => {
+        async function oturumKontrol() {
+            const { data: { session } } = await _supabase.auth.getSession();
             if (session) {
                 window.location.href = 'index.html';
             }
-        });
+        }
+
+        function sekmeSec(sekme) {
+            const tabGiris = document.getElementById('tab-giris');
+            const tabKayit = document.getElementById('tab-kayit');
+            const formGiris = document.getElementById('form-giris');
+            const formKayit = document.getElementById('form-kayit');
+            const baslik = document.getElementById('form-ana-baslik');
+
+            if (sekme === 'giris') {
+                tabGiris.className = "py-3.5 min-h-[46px] text-xs font-extrabold uppercase tracking-wider border-b-2 border-[#0f172a] bg-white text-slate-950 transition-colors cursor-pointer";
+                tabKayit.className = "py-3.5 min-h-[46px] text-xs font-extrabold uppercase tracking-wider border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors cursor-pointer";
+                formGiris.classList.remove('hidden');
+                formKayit.classList.add('hidden');
+                baslik.innerText = "Hesabına Giriş Yap";
+            } else {
+                tabKayit.className = "py-3.5 min-h-[46px] text-xs font-extrabold uppercase tracking-wider border-b-2 border-[#0f172a] bg-white text-slate-950 transition-colors cursor-pointer";
+                tabGiris.className = "py-3.5 min-h-[46px] text-xs font-extrabold uppercase tracking-wider border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors cursor-pointer";
+                formKayit.classList.remove('hidden');
+                formGiris.classList.add('hidden');
+                baslik.innerText = "Yeni Hesap Oluştur";
+            }
+        }
+
+        async function girisYap(event) {
+            event.preventDefault();
+            const email = document.getElementById('giris-email').value.trim();
+            const password = document.getElementById('giris-sifre').value;
+            const btn = document.getElementById('btn-giris');
+            const eskiHtml = btn.innerHTML;
+
+            btn.disabled = true;
+            btn.innerHTML = `<svg class="animate-spin h-4 w-4 text-[#facc15]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Giriş Yapılıyor...`;
+
+            try {
+                const { error } = await _supabase.auth.signInWithPassword({ email, password });
+                if (error) throw error;
+                window.location.href = 'index.html';
+            } catch (err) {
+                let mesaj = err.message;
+                if (mesaj.includes('Invalid login credentials')) mesaj = "E-posta adresi veya şifre hatalı.";
+                else if (mesaj.includes('Email not confirmed')) mesaj = "E-posta adresiniz henüz doğrulanmamış. Lütfen gelen kutunuzu kontrol edin.";
+                modalAc("Giriş Başarısız", mesaj, "hata");
+                btn.disabled = false;
+                btn.innerHTML = eskiHtml;
+            }
+        }
+
+        async function kayitOl(event) {
+            event.preventDefault();
+            const adSoyad = document.getElementById('kayit-ad').value.trim();
+            const telefon = document.getElementById('kayit-telefon').value.trim();
+            const email = document.getElementById('kayit-email').value.trim();
+            const password = document.getElementById('kayit-sifre').value;
+            const passwordTekrar = document.getElementById('kayit-sifre-tekrar').value;
+
+            if (password !== passwordTekrar) {
+                modalAc("Şifre Uyuşmuyor", "Girdiğiniz şifreler aynı değil. Lütfen tekrar kontrol edin.", "uyari");
+                return;
+            }
+
+            const btn = document.getElementById('btn-kayit');
+            const eskiHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<svg class="animate-spin h-4 w-4 text-[#0b1120]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Hesap Oluşturuluyor...`;
+
+            try {
+                const { data, error } = await _supabase.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                        data: {
+                            ad_soyad: adSoyad,
+                            telefon: telefon
+                        }
+                    }
+                });
+
+                if (error) throw error;
+
+                if (data.session) {
+                    modalAc("Hoş Geldiniz", "Hesabınız oluşturuldu. Vitrine yönlendiriliyorsunuz...", "basarili", () => {
+                        window.location.href = 'index.html';
+                    });
+                } else {
+                    modalAc("Doğrulama Gerekli", "Kayıt işleminiz alındı. Hesabınızı aktifleştirmek için e-posta adresinize gönderilen bağlantıya tıklayın.", "basarili", () => {
+                        sekmeSec('giris');
+                    });
+                }
+            } catch (err) {
+                let mesaj = err.message;
+                if (mesaj.includes('User already registered')) mesaj = "Bu e-posta adresi ile daha önce kayıt olunmuş.";
+                modalAc("Kayıt Hatası", mesaj, "hata");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = eskiHtml;
+            }
+        }
+
+        async function sifreSifirlaIstegi() {
+            const email = document.getElementById('giris-email').value.trim();
+            if (!email) {
+                modalAc("E-Posta Gerekli", "Şifre sıfırlama bağlantısı gönderebilmemiz için önce e-posta adresinizi yazın.", "uyari");
+                return;
+            }
+
+            try {
+                const { error } = await _supabase.auth.resetPasswordForEmail(email, {
+                    redirectTo: window.location.origin + '/profil.html'
+                });
+                if (error) throw error;
+                modalAc("Bağlantı Gönderildi", "Şifre sıfırlama bağlantısı e-posta adresinize gönderildi.", "basarili");
+            } catch (err) {
+                modalAc("Hata", "İşlem tamamlanamadı: " + err.message, "hata");
+            }
+        }
+
+        let modalOnayFonk = null;
+        function modalAc(baslik, mesaj, tip, onayFonk = null) {
+            document.getElementById('modal-baslik').innerText = baslik;
+            document.getElementById('modal-mesaj').innerText = mesaj;
+            modalOnayFonk = onayFonk;
+
+            const ikon = document.getElementById('modal-ikon');
+            if (tip === 'basarili') {
+                ikon.className = "mx-auto h-12 w-12 rounded-md bg-emerald-50 flex items-center justify-center text-emerald-600 font-extrabold text-xl border border-emerald-200 mb-4";
+                ikon.innerHTML = "✓";
+            } else if (tip === 'hata') {
+                ikon.className = "mx-auto h-12 w-12 rounded-md bg-red-50 flex items-center justify-center text-red-600 font-extrabold text-xl border border-red-200 mb-4";
+                ikon.innerHTML = "!";
+            } else {
+                ikon.className = "mx-auto h-12 w-12 rounded-md bg-amber-50 flex items-center justify-center text-amber-600 font-extrabold text-xl border border-amber-200 mb-4";
+                ikon.innerHTML = "?";
+            }
+
+            document.getElementById('ozel-modal').classList.remove('hidden');
+            setTimeout(() => { document.getElementById('ozel-modal-kutu').classList.remove('scale-95', 'opacity-0'); }, 10);
+        }
+
+        function modalKapat() {
+            document.getElementById('ozel-modal-kutu').classList.add('scale-95', 'opacity-0');
+            setTimeout(() => { document.getElementById('ozel-modal').classList.add('hidden'); }, 200);
+            if (modalOnayFonk) {
+                const fn = modalOnayFonk;
+                modalOnayFonk = null;
+                fn();
+            }
+        }
+
+        oturumKontrol();
     </script>
 </body>
 </html>
