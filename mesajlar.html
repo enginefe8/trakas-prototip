@@ -2,37 +2,67 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trakas Sohbet - Canlı</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Trakas Sohbet — Canlı</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        body { background-color: #f3f4f6; background-image: radial-gradient(#e5e7eb 1px, transparent 1px); background-size: 20px 20px; }
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+        ::-webkit-scrollbar { width: 5px; height: 4px; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+        .mesaj-giden { background-color: #0f172a; color: #ffffff; border-bottom-right-radius: 2px; }
+        .mesaj-gelen { background-color: #ffffff; color: #0f172a; border-bottom-left-radius: 2px; }
     </style>
 </head>
-<body class="font-sans h-screen flex flex-col overflow-hidden">
+<body class="bg-[#f1f5f9] h-[100dvh] flex flex-col overflow-hidden w-full text-slate-900 antialiased">
 
-    <nav class="bg-gray-900 p-4 shadow-md z-50 flex items-center justify-between flex-shrink-0">
-        <div class="flex items-center gap-4">
-            <a href="sohbetler.html" class="text-gray-400 hover:text-white font-bold text-xl transition-colors">←</a>
-            <div>
-                <h1 class="text-lg font-black text-white italic tracking-tighter uppercase" id="sohbet-baslik">Sohbet Yükleniyor...</h1>
-                <p class="text-yellow-500 text-[10px] font-bold tracking-widest uppercase">🟢 Çevrimiçi</p>
+    <!-- ÜST BAR -->
+    <nav class="bg-[#0b1120] border-b border-slate-800 z-50 flex-shrink-0 w-full">
+        <div class="max-w-4xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <a href="sohbetler.html" class="text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded p-2 min-w-[38px] min-h-[38px] flex items-center justify-center transition-colors flex-shrink-0" title="Sohbetlere Dön">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path></svg>
+                </a>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base font-extrabold text-white tracking-tight uppercase truncate" id="sohbet-baslik">Sohbet Yükleniyor...</h1>
+                    <p class="text-emerald-400 text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5 mt-0.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
+                        Çevrimiçi
+                    </p>
+                </div>
+            </div>
+
+            <div class="hidden sm:flex items-center gap-1.5 text-[#facc15] text-[10px] font-extrabold uppercase tracking-wider bg-slate-900 px-3 py-1.5 rounded-sm border border-slate-700 flex-shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                Trakas Güvenli Alan
             </div>
         </div>
-        <div class="text-white text-xs font-bold uppercase tracking-widest bg-gray-800 px-3 py-1 rounded-lg border border-gray-700">Trakas Güvenli Alan</div>
     </nav>
 
-    <main id="mesaj-kutusu" class="flex-grow overflow-y-auto p-4 flex flex-col pb-24">
-        </main>
+    <!-- MESAJ AKIŞI -->
+    <main id="mesaj-kutusu" class="flex-1 overflow-y-auto w-full max-w-4xl mx-auto px-3 sm:px-5 py-4 flex flex-col min-h-0">
+    </main>
 
-    <footer class="bg-white p-3 md:p-4 border-t border-gray-200 fixed bottom-0 w-full shadow-[0_-5px_15px_-5px_rgba(0,0,0,0.1)]">
-        <div class="max-w-4xl mx-auto flex gap-2">
-            <input type="text" id="mesaj-input" placeholder="Bir mesaj yaz..." class="flex-grow p-3 rounded-xl bg-gray-100 border border-gray-200 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 outline-none transition-all text-sm font-medium" onkeypress="if(event.key === 'Enter') mesajGonder()">
-            <button onclick="mesajGonder()" class="bg-yellow-500 hover:bg-yellow-400 text-gray-900 w-12 h-12 rounded-xl flex items-center justify-center transition-all shadow-md flex-shrink-0">
-                <span class="text-xl">🚀</span>
+    <!-- MESAJ YAZMA ALANI (iOS zoom engeli + safe-area) -->
+    <footer class="bg-white border-t border-slate-200 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:px-5 md:py-3.5 flex-shrink-0 w-full z-20">
+        <div class="max-w-4xl mx-auto flex items-center gap-2">
+            <input
+                type="text"
+                id="mesaj-input"
+                autocomplete="off"
+                placeholder="Mesajınızı yazın..."
+                class="flex-grow min-w-0 px-3.5 py-2.5 min-h-[44px] rounded bg-slate-100 border border-slate-300 focus:bg-white focus:border-[#0f172a] outline-none transition-colors text-base md:text-sm font-medium text-slate-900 placeholder-slate-400"
+                onkeypress="if(event.key === 'Enter') mesajGonder()"
+            >
+            <button
+                onclick="mesajGonder()"
+                class="bg-[#0f172a] hover:bg-black text-[#facc15] px-4 md:px-6 min-h-[44px] rounded font-extrabold text-xs uppercase tracking-wider flex items-center justify-center transition-colors flex-shrink-0 cursor-pointer"
+            >
+                <span class="hidden md:inline">Gönder</span>
+                <svg class="w-5 h-5 md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
             </button>
         </div>
     </footer>
@@ -45,14 +75,14 @@
         const urlParams = new URLSearchParams(window.location.search);
         const ilanId = urlParams.get('ilan_id');
         const karsiTaraf = urlParams.get('kiminle');
-        
+
         let benimEmailim = "";
         let sonMesajSayisi = 0;
 
         async function sohbetiBaslat() {
             const { data: { session } } = await _supabase.auth.getSession();
             if (!session) { window.location.href = 'giris.html'; return; }
-            
+
             benimEmailim = session.user.email;
 
             if (!ilanId || !karsiTaraf) {
@@ -63,11 +93,11 @@
             document.getElementById('sohbet-baslik').innerText = karsiTaraf.split('@')[0] + " İLE TAKAS";
 
             await mesajlariGetir();
-            setInterval(mesajlariGetir, 2000); 
+            setInterval(mesajlariGetir, 2000);
         }
 
         async function mesajlariGetir() {
-            if(!benimEmailim) return;
+            if (!benimEmailim) return;
 
             const { data, error } = await _supabase
                 .from('mesajlar')
@@ -78,66 +108,62 @@
 
             if (error) { console.error(error); return; }
 
-            if (data.length === sonMesajSayisi) return; 
+            if (data.length === sonMesajSayisi) return;
             sonMesajSayisi = data.length;
 
             const kutu = document.getElementById('mesaj-kutusu');
-            
-            // Kutu temizleniyor ve güvenlik mesajı ekleniyor
+
             kutu.innerHTML = `
-                <div class="text-center w-full mt-2 mb-4">
-                    <span class="inline-block bg-yellow-100 text-yellow-800 text-[10px] font-black uppercase tracking-widest px-4 py-2 rounded-full shadow-sm">
-                        🔒 İlan #${ilanId} için güvenli sohbet odası
+                <div class="text-center w-full mt-1 mb-4">
+                    <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 text-slate-600 text-[10px] font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-sm">
+                        <span class="w-1.5 h-1.5 bg-[#facc15] rounded-full"></span>
+                        İlan #${ilanId} için güvenli sohbet odası
                     </span>
                 </div>`;
 
-            if(data.length === 0) {
-                kutu.innerHTML += `<p class="text-center text-gray-400 text-sm font-bold mt-10">Henüz mesaj yok. İlk adımı sen at! 👋</p>`;
+            if (data.length === 0) {
+                kutu.innerHTML += `<p class="text-center text-slate-500 text-xs font-semibold bg-white border border-slate-200 rounded px-4 py-2.5 mx-auto mt-6">Henüz mesaj yok. Detayları konuşmak için ilk mesajı gönderin.</p>`;
                 return;
             }
 
-            let sonTarih = ""; // Günleri gruplamak için hafıza
+            let sonTarih = "";
 
             data.forEach(msg => {
                 const benMiyim = msg.gonderen_email === benimEmailim;
-                
+
                 let mesajTarihi = "";
                 let mesajSaati = "";
-                
+
                 if (msg.created_at) {
                     const tarihObj = new Date(msg.created_at);
-                    // Ortaya yazılacak tarih: Örn: "16 Mart 2026"
                     mesajTarihi = tarihObj.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
-                    // Balonun içine yazılacak saat: Örn: "15:18"
-                    mesajSaati = tarihObj.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }); 
+                    mesajSaati = tarihObj.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
                 }
-                
-                // EĞER GÜN DEĞİŞTİYSE ORTAYA YENİ BİR TARİH ETİKETİ AT
+
                 if (mesajTarihi && mesajTarihi !== sonTarih) {
                     kutu.innerHTML += `
-                    <div class="flex justify-center my-4 w-full">
-                        <span class="bg-gray-200/80 text-gray-600 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-md shadow-sm">
+                    <div class="flex justify-center my-3 w-full">
+                        <span class="bg-slate-200/80 text-slate-600 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm">
                             ${mesajTarihi}
                         </span>
                     </div>`;
-                    sonTarih = mesajTarihi; // Son tarihi güncelle ki aynısını bir daha yazmasın
+                    sonTarih = mesajTarihi;
                 }
-                
-                // MESAJ BALONCUKLARI (İçinde sadece saat var)
+
                 if (benMiyim) {
                     kutu.innerHTML += `
-                    <div class="flex justify-end w-full mb-2">
-                        <div class="bg-green-500 text-white px-4 py-2 rounded-2xl rounded-br-sm max-w-[80%] md:max-w-[60%] shadow-md flex flex-col items-end min-w-[80px]">
-                            <p class="text-sm font-medium leading-relaxed">${msg.mesaj_metni}</p>
-                            <span class="text-[9px] text-green-200 mt-1 whitespace-nowrap">${mesajSaati}</span>
+                    <div class="flex justify-end w-full mb-2.5">
+                        <div class="mesaj-giden px-3.5 py-2.5 rounded-md max-w-[85%] md:max-w-[68%] flex flex-col items-end min-w-[76px]">
+                            <p class="text-sm font-medium leading-relaxed break-words self-start w-full">${msg.mesaj_metni}</p>
+                            <span class="text-[10px] font-semibold text-slate-400 mt-1 whitespace-nowrap">${mesajSaati}</span>
                         </div>
                     </div>`;
                 } else {
                     kutu.innerHTML += `
-                    <div class="flex justify-start w-full mb-2">
-                        <div class="bg-white text-gray-800 border border-gray-100 px-4 py-2 rounded-2xl rounded-bl-sm max-w-[80%] md:max-w-[60%] shadow-sm flex flex-col items-end min-w-[80px]">
-                            <p class="text-sm font-medium leading-relaxed self-start">${msg.mesaj_metni}</p>
-                            <span class="text-[9px] text-gray-400 mt-1 whitespace-nowrap">${mesajSaati}</span>
+                    <div class="flex justify-start w-full mb-2.5">
+                        <div class="mesaj-gelen border border-slate-200 px-3.5 py-2.5 rounded-md max-w-[85%] md:max-w-[68%] flex flex-col items-end min-w-[76px]">
+                            <p class="text-sm font-medium leading-relaxed break-words self-start w-full">${msg.mesaj_metni}</p>
+                            <span class="text-[10px] font-semibold text-slate-400 mt-1 whitespace-nowrap">${mesajSaati}</span>
                         </div>
                     </div>`;
                 }
@@ -149,11 +175,11 @@
         async function mesajGonder() {
             const input = document.getElementById('mesaj-input');
             const metin = input.value.trim();
-            
+
             if (!metin || !benimEmailim || !karsiTaraf) return;
-            
-            input.value = ""; 
-            
+
+            input.value = "";
+
             const { error } = await _supabase.from('mesajlar').insert([{
                 gonderen_email: benimEmailim,
                 alici_email: karsiTaraf,
@@ -164,7 +190,7 @@
             if (error) {
                 alert("Mesaj gitmedi: " + error.message);
             } else {
-                mesajlariGetir(); 
+                mesajlariGetir();
             }
         }
 
