@@ -2,15 +2,16 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Trakas — Takas Pazaryeri</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="kategoriler.js"></script>
     <style>
-        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
         ::-webkit-scrollbar { width: 6px; height: 4px; }
         ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -20,7 +21,7 @@
         .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     </style>
 </head>
-<body class="bg-[#f1f5f9] min-h-screen flex flex-col text-slate-900 antialiased">
+<body class="bg-[#f1f5f9] min-h-[100dvh] flex flex-col text-slate-900 antialiased overflow-x-hidden">
 
     <!-- ÜST MENÜ -->
     <nav class="bg-[#0b1120] border-b border-slate-800 sticky top-0 z-50 w-full">
@@ -63,8 +64,8 @@
                             oninput="aramaOnerileriGoster(this.value)"
                             onkeydown="if(event.key==='Enter'){ document.getElementById('arama-onerileri').classList.add('hidden'); filtreleVeAra(); }"
                             autocomplete="off"
-                            placeholder="Ürün, marka veya model ara... (Örn: iPad, PS5, Ekran Kartı)"
-                            class="w-full bg-transparent outline-none text-sm font-semibold text-slate-900 placeholder-slate-400 py-1.5"
+                            placeholder="Ürün, marka, model veya beden ara... (Örn: iPhone 256, PS5, Nike 42)"
+                            class="w-full bg-transparent outline-none text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400 py-1.5"
                         >
                         <div id="arama-onerileri" class="absolute w-full bg-white shadow-xl rounded-md mt-1 hidden max-h-60 overflow-y-auto border border-slate-300 top-full left-0 z-50"></div>
                     </div>
@@ -85,24 +86,32 @@
         </div>
     </section>
 
-    <!-- TEK TIK KATEGORİ ŞERİDİ -->
+    <!-- TEK TIK ANA VE ALT KATEGORİ ŞERİDİ -->
     <div class="bg-white border-b border-slate-200 w-full sticky top-16 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <input type="hidden" id="kategori-filtresi" value="">
-            <div id="kategori-seridi" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2.5">
-                <button data-kat="" onclick="kategoriSec('')" class="kat-btn px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors bg-[#0f172a] text-white">Tümü</button>
-                <button data-kat="Elektronik" onclick="kategoriSec('Elektronik')" class="kat-btn px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200">Elektronik</button>
-                <button data-kat="Araç" onclick="kategoriSec('Araç')" class="kat-btn px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200">Araç</button>
-                <button data-kat="Eğlence & Hobi" onclick="kategoriSec('Eğlence & Hobi')" class="kat-btn px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200">Eğlence & Hobi</button>
-                <button data-kat="Giyim & Aksesuar" onclick="kategoriSec('Giyim & Aksesuar')" class="kat-btn px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200">Giyim & Aksesuar</button>
-                <button data-kat="Ev & Yaşam" onclick="kategoriSec('Ev & Yaşam')" class="kat-btn px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200">Ev & Yaşam</button>
-                <button data-kat="Diğer" onclick="kategoriSec('Diğer')" class="kat-btn px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200">Diğer</button>
+            <input type="hidden" id="alt-kategori-filtresi" value="">
+            <div id="kategori-seridi" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2.5"></div>
+        </div>
+
+        <!-- ALT KATEGORİ ŞERİDİ (ANA KATEGORİ SEÇİLİNCE OTOMATİK AÇILIR) -->
+        <div id="alt-kategori-kapsayici" class="hidden border-t border-slate-100 bg-slate-50/90">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div id="alt-kategori-seridi" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2"></div>
             </div>
         </div>
     </div>
 
     <!-- ANA İÇERİK -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 w-full flex-grow">
+        <!-- AKTİF FİLTRE BİLGİSİ -->
+        <div id="aktif-filtre-bari" class="hidden mb-4 flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200 rounded-md px-4 py-2.5">
+            <div id="aktif-filtre-metin" class="text-xs font-bold text-slate-700 flex flex-wrap items-center gap-2"></div>
+            <button onclick="filtreleriSifirla()" class="text-[11px] font-extrabold text-red-600 hover:text-red-700 uppercase tracking-wider cursor-pointer">
+                Filtreleri Temizle ×
+            </button>
+        </div>
+
         <div id="yukleniyor" class="py-20 flex flex-col items-center justify-center w-full">
             <svg class="animate-spin h-8 w-8 text-[#0f172a] mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -115,7 +124,7 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-[#0b1120] border-t-2 border-[#facc15] py-8 w-full mt-auto">
+    <footer class="bg-[#0b1120] border-t-2 border-[#facc15] pt-7 pb-[max(1.75rem,env(safe-area-inset-bottom))] w-full mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-2">
                 <span class="bg-[#facc15] text-[#0b1120] font-black text-xs px-1.5 py-0.5 rounded-sm">TR</span>
@@ -128,13 +137,13 @@
 
     <!-- MODAL -->
     <div id="ozel-modal" class="hidden fixed inset-0 z-[999] flex items-center justify-center px-4">
-        <div class="absolute inset-0 bg-slate-950/75 backdrop-blur-xs" onclick="modalKapat()"></div>
+        <div class="absolute inset-0 bg-slate-950/75" onclick="modalKapat()"></div>
         <div id="ozel-modal-kutu" class="relative bg-white p-6 rounded-lg border border-slate-300 shadow-2xl w-full max-w-sm transform scale-95 opacity-0 transition-all duration-200">
             <h3 id="modal-baslik" class="text-base font-extrabold text-slate-900 mb-2 uppercase tracking-wide">Bilgi</h3>
             <p id="modal-mesaj" class="text-slate-600 font-medium text-sm mb-6 leading-relaxed"></p>
             <div class="flex justify-end gap-2">
-                <button id="modal-btn-ikincil" onclick="modalKapat()" class="hidden bg-slate-100 text-slate-800 font-bold px-4 py-2.5 rounded text-xs uppercase tracking-wider hover:bg-slate-200 transition-colors">Kapat</button>
-                <button id="modal-btn-ana" onclick="modalKapat()" class="bg-[#0f172a] text-white font-bold px-5 py-2.5 rounded text-xs uppercase tracking-wider hover:bg-black transition-colors">Tamam</button>
+                <button id="modal-btn-ikincil" onclick="modalKapat()" class="hidden bg-slate-100 text-slate-800 font-bold px-4 py-2.5 rounded text-xs uppercase tracking-wider hover:bg-slate-200 transition-colors cursor-pointer">Kapat</button>
+                <button id="modal-btn-ana" onclick="modalKapat()" class="bg-[#0f172a] text-[#facc15] font-extrabold px-5 py-2.5 rounded text-xs uppercase tracking-wider hover:bg-black transition-colors cursor-pointer">Tamam</button>
             </div>
         </div>
     </div>
@@ -176,7 +185,83 @@
             return d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short' });
         }
 
+        function turkceTemizle(metin) {
+            if (!metin) return "";
+            return String(metin).toLocaleLowerCase('tr-TR')
+                .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+                .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+                .replace(/i̇/g, 'i');
+        }
+
+        function ilanAramaMetni(ilan) {
+            if (window.TrakasKategori && typeof TrakasKategori.aramaMetniOlustur === 'function') {
+                return turkceTemizle(TrakasKategori.aramaMetniOlustur(ilan) + ' ' + (ilan.takas_tercihi || ''));
+            }
+            return turkceTemizle([ilan.baslik, ilan.aciklama, ilan.kategori, ilan.alt_kategori, ilan.takas_tercihi].join(' '));
+        }
+
+        function anaKategoriSeridiniCiz() {
+            const serit = document.getElementById('kategori-seridi');
+            const seciliKat = document.getElementById('kategori-filtresi').value;
+            const kategoriler = (window.TrakasKategori && typeof TrakasKategori.anaKategoriler === 'function')
+                ? TrakasKategori.anaKategoriler()
+                : ['Elektronik', 'Araç', 'Giyim & Aksesuar', 'Ev & Yaşam', 'Eğlence & Hobi', 'Diğer'];
+
+            let html = `<button data-kat="" onclick="kategoriSec('')" class="kat-btn px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${seciliKat === '' ? 'bg-[#0f172a] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">Tümü</button>`;
+
+            kategoriler.forEach(kat => {
+                const aktif = seciliKat === kat;
+                html += `<button data-kat="${guvenliMetin(kat)}" onclick="kategoriSec('${guvenliMetin(kat).replace(/'/g, "\\'")}')" class="kat-btn px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${aktif ? 'bg-[#0f172a] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${guvenliMetin(kat)}</button>`;
+            });
+
+            serit.innerHTML = html;
+        }
+
+        function altKategoriSeridiniCiz(anaKat) {
+            const kapsayici = document.getElementById('alt-kategori-kapsayici');
+            const serit = document.getElementById('alt-kategori-seridi');
+            const seciliAlt = document.getElementById('alt-kategori-filtresi').value;
+
+            if (!anaKat || !window.TrakasKategori) {
+                kapsayici.classList.add('hidden');
+                serit.innerHTML = '';
+                return;
+            }
+
+            const altlar = TrakasKategori.altKategoriler(anaKat).filter(a => a !== 'Genel');
+            if (altlar.length === 0) {
+                kapsayici.classList.add('hidden');
+                serit.innerHTML = '';
+                return;
+            }
+
+            // Her alt kategorideki aktif ilan sayısını hesapla
+            const sayimlar = {};
+            let anaKatToplam = 0;
+            tumIlanlarVeritabani.forEach(ilan => {
+                if (ilan.kategori === anaKat) {
+                    anaKatToplam++;
+                    if (ilan.alt_kategori) {
+                        sayimlar[ilan.alt_kategori] = (sayimlar[ilan.alt_kategori] || 0) + 1;
+                    }
+                }
+            });
+
+            let html = `<button data-alt="" onclick="altKategoriSec('')" class="alt-kat-btn px-3 py-1 rounded text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer ${seciliAlt === '' ? 'bg-[#facc15] text-[#0b1120] font-extrabold' : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-400'}">Tümü (${anaKatToplam})</button>`;
+
+            altlar.forEach(alt => {
+                const aktif = seciliAlt === alt;
+                const adet = sayimlar[alt] || 0;
+                const adetEtiket = adet > 0 ? ` <span class="${aktif ? 'opacity-80' : 'text-slate-400'}">(${adet})</span>` : '';
+                html += `<button data-alt="${guvenliMetin(alt)}" onclick="altKategoriSec('${guvenliMetin(alt).replace(/'/g, "\\'")}')" class="alt-kat-btn px-3 py-1 rounded text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer ${aktif ? 'bg-[#facc15] text-[#0b1120] font-extrabold' : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-400'}">${guvenliMetin(alt)}${adetEtiket}</button>`;
+            });
+
+            serit.innerHTML = html;
+            kapsayici.classList.remove('hidden');
+        }
+
         async function sitemiCalistir() {
+            anaKategoriSeridiniCiz();
             const { data: { session } } = await _supabase.auth.getSession();
             aktifSession = session;
             menuOlustur();
@@ -311,14 +396,6 @@
             }
         }
 
-        function turkceTemizle(metin) {
-            if (!metin) return "";
-            return metin.toLowerCase()
-                .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
-                .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
-                .replace(/i̇/g, 'i');
-        }
-
         async function tumIlanlariCek() {
             try {
                 const { data: ilanlar, error } = await _supabase
@@ -335,13 +412,18 @@
 
         function aramaOnerileriGoster(kelime) {
             const oneriKutusu = document.getElementById('arama-onerileri');
-            if (kelime.trim().length < 1) { oneriKutusu.classList.add('hidden'); return; }
-            const temizAranan = turkceTemizle(kelime);
-            const eslesenBasliklar = [...new Set(
-                tumIlanlarVeritabani
-                    .filter(ilan => turkceTemizle(ilan.baslik).includes(temizAranan))
-                    .map(i => i.baslik)
-            )].slice(0, 5);
+            if (kelime.trim().length < 1) {
+                oneriKutusu.classList.add('hidden');
+                filtreleVeAra();
+                return;
+            }
+            const arananKelimeler = turkceTemizle(kelime.trim()).split(/\s+/).filter(Boolean);
+            const eslesenIlanlar = tumIlanlarVeritabani.filter(ilan => {
+                const metin = ilanAramaMetni(ilan);
+                return arananKelimeler.every(k => metin.includes(k));
+            });
+
+            const eslesenBasliklar = [...new Set(eslesenIlanlar.map(i => i.baslik))].slice(0, 5);
 
             if (eslesenBasliklar.length > 0) {
                 oneriKutusu.innerHTML = '<ul class="divide-y divide-slate-100">' + eslesenBasliklar.map((baslik, idx) => `
@@ -368,13 +450,26 @@
 
         function kategoriSec(deger) {
             document.getElementById('kategori-filtresi').value = deger;
-            document.querySelectorAll('.kat-btn').forEach(btn => {
-                if (btn.dataset.kat === deger) {
-                    btn.className = "kat-btn px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors bg-[#0f172a] text-white";
-                } else {
-                    btn.className = "kat-btn px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200";
-                }
-            });
+            document.getElementById('alt-kategori-filtresi').value = '';
+            anaKategoriSeridiniCiz();
+            altKategoriSeridiniCiz(deger);
+            filtreleVeAra();
+        }
+
+        function altKategoriSec(deger) {
+            document.getElementById('alt-kategori-filtresi').value = deger;
+            const anaKat = document.getElementById('kategori-filtresi').value;
+            altKategoriSeridiniCiz(anaKat);
+            filtreleVeAra();
+        }
+
+        function filtreleriSifirla() {
+            document.getElementById('arama-kutusu').value = '';
+            document.getElementById('kategori-filtresi').value = '';
+            document.getElementById('alt-kategori-filtresi').value = '';
+            document.getElementById('siralama-filtresi').value = 'varsayilan';
+            anaKategoriSeridiniCiz();
+            altKategoriSeridiniCiz('');
             filtreleVeAra();
         }
 
@@ -385,14 +480,36 @@
         });
 
         function filtreleVeAra() {
-            const arama = turkceTemizle(document.getElementById('arama-kutusu').value.trim());
+            const hamArama = document.getElementById('arama-kutusu').value.trim();
+            const arananKelimeler = turkceTemizle(hamArama).split(/\s+/).filter(Boolean);
             const kategori = document.getElementById('kategori-filtresi').value;
+            const altKategori = document.getElementById('alt-kategori-filtresi').value;
             const siralama = document.getElementById('siralama-filtresi').value;
+
+            // Aktif filtre bilgi çubuğu
+            const filtreBari = document.getElementById('aktif-filtre-bari');
+            const filtreMetin = document.getElementById('aktif-filtre-metin');
+            const etiketler = [];
+            if (kategori) etiketler.push(`<span class="bg-[#0f172a] text-[#facc15] px-2 py-0.5 rounded-sm text-[10px] font-extrabold uppercase">${guvenliMetin(kategori)}</span>`);
+            if (altKategori) etiketler.push(`<span class="bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-sm text-[10px] font-extrabold uppercase">${guvenliMetin(altKategori)}</span>`);
+            if (hamArama) etiketler.push(`<span class="bg-slate-100 text-slate-800 border border-slate-200 px-2 py-0.5 rounded-sm text-[10px] font-bold">"${guvenliMetin(hamArama)}"</span>`);
+
+            if (etiketler.length > 0) {
+                filtreMetin.innerHTML = `<span class="text-slate-400 uppercase text-[10px] tracking-wider">Aktif Filtre:</span>` + etiketler.join('<span class="text-slate-300">›</span>');
+                filtreBari.classList.remove('hidden');
+            } else {
+                filtreBari.classList.add('hidden');
+            }
 
             let filtrelenmis = tumIlanlarVeritabani.filter(ilan => {
                 const matchesKategori = !kategori || ilan.kategori === kategori;
-                const matchesArama = !arama || turkceTemizle(ilan.baslik).includes(arama) || turkceTemizle(ilan.aciklama).includes(arama);
-                return matchesKategori && matchesArama;
+                const matchesAltKategori = !altKategori || ilan.alt_kategori === altKategori;
+                let matchesArama = true;
+                if (arananKelimeler.length > 0) {
+                    const metin = ilanAramaMetni(ilan);
+                    matchesArama = arananKelimeler.every(k => metin.includes(k));
+                }
+                return matchesKategori && matchesAltKategori && matchesArama;
             });
 
             // Vitrin ilanları her zaman en üstte, ardından seçili sıralama
@@ -418,9 +535,12 @@
 
             if (!ilanlar || ilanlar.length === 0) {
                 vitrin.innerHTML = `
-                    <div class="col-span-full flex flex-col items-center justify-center py-16 text-center bg-white rounded-md border border-slate-200">
+                    <div class="col-span-full flex flex-col items-center justify-center py-16 px-4 text-center bg-white rounded-md border border-slate-200">
                         <h3 class="font-extrabold text-slate-900 text-base uppercase tracking-wide mb-1">İlan Bulunamadı</h3>
-                        <p class="text-slate-500 text-sm">Farklı bir arama terimi veya kategori deneyin.</p>
+                        <p class="text-slate-500 text-sm mb-4">Farklı bir arama terimi veya kategori deneyin.</p>
+                        <button onclick="filtreleriSifirla()" class="bg-[#0f172a] hover:bg-black text-[#facc15] px-5 py-2.5 rounded font-extrabold text-xs uppercase tracking-wider cursor-pointer transition-colors">
+                            Tüm İlanları Göster
+                        </button>
                     </div>`;
                 return;
             }
@@ -433,6 +553,14 @@
                 const kartSinifi = isVitrin
                     ? "border-2 border-[#eab308] shadow-md hover:border-[#ca8a04]"
                     : "border border-slate-200 hover:border-slate-900";
+
+                const ozetler = (window.TrakasKategori && typeof TrakasKategori.ozetEtiketleri === 'function')
+                    ? TrakasKategori.ozetEtiketleri(ilan, 3)
+                    : [];
+
+                const ozetHtml = ozetler.length > 0
+                    ? `<div class="flex flex-wrap gap-1 mb-2.5">${ozetler.map(et => `<span class="bg-slate-100 border border-slate-200/80 text-slate-700 px-1.5 py-0.5 rounded-sm text-[10px] font-bold leading-tight">${guvenliMetin(et)}</span>`).join('')}</div>`
+                    : '';
 
                 html += `
                 <a href="detay.html?id=${ilan.id}" class="group bg-white rounded-md ${kartSinifi} overflow-hidden transition-all duration-150 flex flex-col relative">
@@ -461,17 +589,18 @@
 
                     <div class="p-4 flex flex-col flex-grow ${isVitrin ? 'bg-amber-50/30' : 'bg-white'}">
                         <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-1">
-                            <span>${isVitrin ? guvenliMetin(ilan.kategori || 'Diğer') : ''}</span>
-                            <span>${tarihFormatla(ilan.created_at)}</span>
+                            <span class="truncate pr-2">${isVitrin ? guvenliMetin(ilan.kategori || 'Diğer') : ''}</span>
+                            <span class="flex-shrink-0">${tarihFormatla(ilan.created_at)}</span>
                         </div>
                         <h3 class="font-bold text-slate-900 text-sm leading-snug line-clamp-2 mb-2 group-hover:text-[#0f172a]">
                             ${guvenliMetin(ilan.baslik)}
                         </h3>
+                        ${ozetHtml}
                         ${ilan.takas_tercihi ? `
-                            <p class="text-[11px] text-slate-500 font-medium line-clamp-1 mb-3">
+                            <p class="text-[11px] text-slate-500 font-medium line-clamp-1 mb-2.5">
                                 <span class="font-bold text-slate-700">Takas:</span> ${guvenliMetin(ilan.takas_tercihi)}
                             </p>
-                        ` : '<div class="mb-3"></div>'}
+                        ` : ''}
                         <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between">
                             <span class="font-extrabold text-slate-950 text-base tracking-tight">${fiyatFormatla(ilan.deger)}</span>
                             <span class="text-[11px] font-bold text-slate-500 group-hover:text-slate-900 transition-colors">İncele →</span>
