@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Yeni İlan Oluştur — Trakas</title>
+    <title>Yeni İlan Ver — Trakas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -35,10 +35,10 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
                 <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                    Yeni İlan Oluştur <span class="text-[#facc15]">.</span>
+                    Yeni İlan Ver <span class="text-[#facc15]">.</span>
                 </h1>
                 <p class="text-slate-400 font-medium text-xs sm:text-sm mt-1">
-                    Takas etmek istediğin ürünün bilgilerini ve net fotoğraflarını ekle.
+                    Takaslamak istediğin ürünün bilgilerini ve net fotoğraflarını ekle, hemen teklif almaya başla.
                 </p>
             </div>
             <a href="index.html" class="w-fit text-xs font-bold text-slate-300 hover:text-white uppercase tracking-wider flex items-center gap-1.5 transition-colors">
@@ -48,10 +48,22 @@
         </div>
     </section>
 
-    <!-- FORM ALANI -->
-    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 w-full flex-grow">
+    <!-- YÜKLENİYOR -->
+    <div id="yukleniyor" class="py-20 flex flex-col items-center justify-center w-full flex-grow">
+        <svg class="animate-spin h-8 w-8 text-[#0f172a] mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Hazırlanıyor...</span>
+    </div>
 
-        <form id="ilan-formu" onsubmit="ilanGonder(event)" class="space-y-5">
+    <!-- FORM ALANI -->
+    <main id="ana-icerik" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-6 w-full flex-grow">
+
+        <!-- İLAN HAKKI BİLGİ BANDI -->
+        <div id="limit-kutusu" class="mb-5"></div>
+
+        <form id="ilan-formu" onsubmit="ilanYayinla(event)" class="space-y-5">
 
             <!-- BÖLÜM 1: TEMEL BİLGİLER -->
             <div class="bg-white rounded-md border border-slate-200 p-5 sm:p-6">
@@ -70,6 +82,8 @@
                                 type="text"
                                 id="baslik"
                                 required
+                                minlength="5"
+                                maxlength="100"
                                 placeholder="Örn: Temiz iPhone 13 Pro 256GB"
                                 class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400 transition-colors"
                             >
@@ -85,7 +99,7 @@
                                     required
                                     class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 appearance-none cursor-pointer pr-10 transition-colors"
                                 >
-                                    <option value="" disabled selected>Kategori Seçiniz</option>
+                                    <option value="" disabled selected>Kategori Seçin</option>
                                     <option value="Elektronik">Elektronik</option>
                                     <option value="Giyim & Aksesuar">Giyim & Aksesuar</option>
                                     <option value="Araç">Araç</option>
@@ -100,31 +114,37 @@
                         </div>
                     </div>
 
-                    <div class="w-full md:w-1/2 md:pr-2.5">
+                    <div>
                         <label for="deger" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
                             Tahmini Takas Değeri (₺) <span class="text-red-600">*</span>
                         </label>
                         <input
                             type="number"
                             id="deger"
-                            min="1"
+                            min="50"
+                            step="1"
                             inputmode="numeric"
                             required
-                            placeholder="Örn: 35000"
-                            class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-extrabold text-slate-950 placeholder-slate-400 transition-colors"
+                            placeholder="Örn: 3500 (En az 50 ₺)"
+                            class="w-full md:w-1/2 bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-extrabold text-slate-950 placeholder-slate-400 transition-colors"
                         >
-                        <p class="text-[11px] text-slate-500 mt-1.5 font-medium">Dengeli takas teklifleri gelmesi için gerçekçi bir değer girin.</p>
+                        <p class="text-[11px] text-slate-500 font-medium mt-1.5">Ürününüzün piyasa değerini gerçekçi yazmanız daha hızlı takas teklifi almanızı sağlar.</p>
                     </div>
 
                     <div>
-                        <label for="aciklama" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
-                            Ürün Açıklaması ve Takas Tercihleri <span class="text-red-600">*</span>
-                        </label>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="aciklama" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">
+                                Ürün Açıklaması ve Takas Tercihleri <span class="text-red-600">*</span>
+                            </label>
+                            <span id="aciklama-sayac" class="text-[11px] font-semibold text-slate-400">0 karakter (min. 15)</span>
+                        </div>
                         <textarea
                             id="aciklama"
                             required
+                            minlength="15"
                             rows="4"
-                            placeholder="Ürünün durumunu, varsa kusurlarını ve hangi ürünlerle takas düşündüğünüzü yazın."
+                            oninput="aciklamaSayacGuncelle(this)"
+                            placeholder="Ürünün durumunu, kutu/fatura bilgisini, varsa kusurlarını ve hangi ürünlerle takas düşündüğünüzü yazın."
                             class="w-full bg-slate-50 border border-slate-300 p-3.5 rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-medium transition-colors resize-y text-slate-900 placeholder-slate-400"
                         ></textarea>
                     </div>
@@ -138,9 +158,10 @@
                         <span class="w-1.5 h-4 bg-[#facc15] inline-block rounded-xs"></span>
                         Ürün Görselleri <span class="text-red-600">*</span>
                     </h2>
-                    <span class="text-[11px] font-semibold text-slate-400">En fazla 8 fotoğraf</span>
+                    <span id="gorsel-sayac" class="text-[11px] font-bold text-slate-500">0 / 8 fotoğraf</span>
                 </div>
 
+                <!-- FOTOĞRAF YÜKLEME KUTUSU -->
                 <div class="relative w-full bg-slate-50 border-2 border-dashed border-slate-300 rounded p-6 transition-colors hover:border-[#0f172a] hover:bg-slate-100/70">
                     <input
                         type="file"
@@ -148,23 +169,33 @@
                         multiple
                         accept="image/*"
                         class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                        onchange="resimOnizleme(this)"
+                        onchange="resimEkle(this)"
                     >
-                    <div id="resim-secici-icerik" class="flex flex-col items-center justify-center text-center pointer-events-none min-h-[76px]"></div>
+                    <div class="flex flex-col items-center justify-center text-center pointer-events-none min-h-[70px]">
+                        <svg class="w-7 h-7 text-slate-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <p class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Fotoğraf Seç veya Buraya Sürükle</p>
+                        <p class="text-[11px] font-medium text-slate-500 mt-1">En az 1, en fazla 8 fotoğraf (otomatik optimize edilir)</p>
+                    </div>
                 </div>
 
-                <div id="resim-grid-alani" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 hidden"></div>
+                <!-- ÖNİZLEME IZGARASI -->
+                <div id="onizleme-bolumu" class="mt-4 hidden">
+                    <p class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-2">Seçilen Fotoğraflar (İlk fotoğraf kapak olur)</p>
+                    <div id="onizleme-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+                </div>
             </div>
 
-            <!-- GÖNDERİM ALANI -->
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
-                <p class="text-xs text-slate-500 font-medium">Görseller otomatik sıkıştırılarak hızlı şekilde yüklenir.</p>
+            <!-- YAYINLA BUTONLARI -->
+            <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
+                <a href="index.html" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-6 py-3.5 min-h-[48px] rounded font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center">
+                    Vazgeç
+                </a>
                 <button
                     type="submit"
                     id="submit-btn"
-                    class="w-full sm:w-auto sm:px-10 bg-[#0f172a] hover:bg-black text-[#facc15] py-3.5 min-h-[48px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors flex justify-center items-center gap-2 cursor-pointer"
+                    class="sm:px-10 bg-[#facc15] hover:bg-[#eab308] text-[#0b1120] py-3.5 min-h-[48px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors flex justify-center items-center gap-2 cursor-pointer"
                 >
-                    İlanı Yayına Al →
+                    İlanı Yayınla →
                 </button>
             </div>
 
@@ -201,18 +232,36 @@
         const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2bmF6aGZhaHRqY2RzcGNsa2lzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMyMTgxNzEsImV4cCI6MjA4ODc5NDE3MX0.Z2bKgccAQX8dgex99cQL-GLpTYU1vhb-0BqWiuIMhxU';
         const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
 
-        let benimEmailim = "";
-        let secilenDosyalar = [];
+        const YONETICI_EMAIL = 'enginefe2804@gmail.com';
+        const MAKS_AKTIF_ILAN = 5;
 
-        async function yetkiKontrol() {
-            const { data: { session } } = await _supabase.auth.getSession();
-            if (!session) { window.location.href = 'giris.html'; return; }
-            benimEmailim = session.user.email;
-            menuOlustur(session);
-            renderPreviews();
+        let benimEmailim = "";
+        let yoneticiMi = false;
+        let limitDoldu = false;
+        let secilenDosyalar = []; // { file, previewUrl }
+
+        function guvenliMetin(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
-        function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function aciklamaSayacGuncelle(el) {
+            const uzunluk = el.value.trim().length;
+            const sayac = document.getElementById('aciklama-sayac');
+            if (uzunluk >= 15) {
+                sayac.className = "text-[11px] font-bold text-emerald-600";
+                sayac.innerText = `${uzunluk} karakter ✓`;
+            } else {
+                sayac.className = "text-[11px] font-semibold text-slate-400";
+                sayac.innerText = `${uzunluk} karakter (min. 15)`;
+            }
+        }
 
         function menuOlustur(session) {
             const menuDiv = document.getElementById('auth-menu');
@@ -220,7 +269,7 @@
             const mobileMenu = document.getElementById('mobile-menu');
             const user = session.user;
             const meta = user.user_metadata || {};
-            const gorunenIsim = meta.ad_soyad ? meta.ad_soyad : user.email.split('@')[0];
+            const gorunenIsim = guvenliMetin(meta.ad_soyad ? meta.ad_soyad : user.email.split('@')[0]);
 
             menuDiv.innerHTML = `
                 <a href="profil.html" class="text-[#facc15] font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 hover:text-yellow-300">
@@ -233,11 +282,11 @@
                 <a href="teklifler.html" class="text-slate-300 font-semibold text-xs hover:text-white transition-colors">Teklifler</a>
                 <span class="text-slate-700">|</span>
                 <button onclick="cikisYap()" class="text-slate-400 font-semibold text-xs hover:text-red-400 transition-colors cursor-pointer">Çıkış</button>
-                <a href="ilan-ver.html" class="bg-[#facc15] text-[#0b1120] px-4 py-2 rounded font-extrabold text-xs uppercase tracking-wider">+ İlan Ver</a>
+                <a href="ilan-ver.html" class="bg-[#facc15] text-[#0b1120] px-4 py-2 rounded font-extrabold text-xs uppercase tracking-wider ring-2 ring-yellow-300/40">+ İlan Ver</a>
             `;
 
             mobilTopDiv.innerHTML = `
-                <a href="index.html" class="text-slate-300 font-bold text-xs uppercase">Vitrin</a>
+                <a href="ilanlarim.html" class="text-slate-300 font-bold text-xs uppercase">İlanlarım</a>
                 <button onclick="toggleMobileMenu()" class="text-white p-1.5 focus:outline-none">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                 </button>
@@ -253,9 +302,75 @@
             `;
         }
 
-        async function cikisYap() { await _supabase.auth.signOut(); window.location.href = 'index.html'; }
+        async function cikisYap() {
+            await _supabase.auth.signOut();
+            window.location.href = 'index.html';
+        }
 
-        // GÖRSEL SIKIŞTIRMA MOTORU
+        async function sayfayiBaslat() {
+            try {
+                const { data: { session } } = await _supabase.auth.getSession();
+                if (!session) {
+                    window.location.href = 'giris.html';
+                    return;
+                }
+
+                benimEmailim = session.user.email;
+                yoneticiMi = (benimEmailim === YONETICI_EMAIL);
+                menuOlustur(session);
+
+                // Aktif ilan sayısını kontrol et
+                const { data: ilanlarim, error } = await _supabase
+                    .from('ilanlar')
+                    .select('durum')
+                    .eq('sahip_email', benimEmailim);
+
+                const aktifSayisi = (!error && ilanlarim)
+                    ? ilanlarim.filter(i => i.durum !== 'Takaslandı').length
+                    : 0;
+
+                const kalanHak = Math.max(0, MAKS_AKTIF_ILAN - aktifSayisi);
+                limitDoldu = (!yoneticiMi && aktifSayisi >= MAKS_AKTIF_ILAN);
+
+                const limitKutusu = document.getElementById('limit-kutusu');
+                if (limitDoldu) {
+                    limitKutusu.innerHTML = `
+                        <div class="p-4 rounded-md border border-red-300 bg-red-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs font-extrabold text-red-700 uppercase tracking-wider">Aktif İlan Limitine Ulaştınız (${MAKS_AKTIF_ILAN} / ${MAKS_AKTIF_ILAN})</p>
+                                <p class="text-xs text-red-600 font-medium mt-0.5">Yeni ilan ekleyebilmek için mevcut ilanlarınızdan birini silin veya takaslandı olarak işaretleyin.</p>
+                            </div>
+                            <a href="ilanlarim.html" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded font-extrabold text-xs uppercase tracking-wider text-center flex-shrink-0 transition-colors">
+                                İlanlarıma Git
+                            </a>
+                        </div>`;
+
+                    const btn = document.getElementById('submit-btn');
+                    btn.disabled = true;
+                    btn.className = "sm:px-10 bg-slate-300 text-slate-500 py-3.5 min-h-[48px] rounded font-extrabold text-xs uppercase tracking-wider flex justify-center items-center gap-2 cursor-not-allowed";
+                    btn.innerText = `İlan Limiti Doldu (${MAKS_AKTIF_ILAN}/${MAKS_AKTIF_ILAN})`;
+                } else {
+                    limitKutusu.innerHTML = `
+                        <div class="p-3.5 sm:px-5 rounded-md border border-slate-200 bg-white flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2 h-2 rounded-full bg-[#facc15] flex-shrink-0"></span>
+                                <span class="text-xs font-bold text-slate-700">
+                                    Ücretsiz Aktif İlan Hakkınız:
+                                    <strong class="text-slate-950 ml-1">${yoneticiMi ? 'Sınırsız (Yönetici)' : `${kalanHak} / ${MAKS_AKTIF_ILAN}`}</strong>
+                                </span>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-400">Aktif: ${aktifSayisi}</span>
+                        </div>`;
+                }
+
+                document.getElementById('yukleniyor').classList.add('hidden');
+                document.getElementById('ana-icerik').classList.remove('hidden');
+
+            } catch (err) {
+                modalAc("Hata", "Sayfa yüklenirken sorun oluştu: " + err.message, "hata");
+            }
+        }
+
         function resmiSikistir(file, maxWidth, maxHeight, quality) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -269,12 +384,12 @@
 
                         if (width > height) {
                             if (width > maxWidth) {
-                                height = Math.round((height *= maxWidth / width));
+                                height = Math.round(height * (maxWidth / width));
                                 width = maxWidth;
                             }
                         } else {
                             if (height > maxHeight) {
-                                width = Math.round((width *= maxHeight / height));
+                                width = Math.round(width * (maxHeight / height));
                                 height = maxHeight;
                             }
                         }
@@ -303,142 +418,155 @@
             });
         }
 
-        async function resimOnizleme(input) {
-            if (input.files) {
-                const newFiles = Array.from(input.files);
-                if (secilenDosyalar.length + newFiles.length > 8) {
-                    modalAc("Sınır Aşıldı", "Maksimum 8 resim yükleyebilirsiniz.", "uyari");
-                    input.value = "";
-                    return;
-                }
+        async function resimEkle(input) {
+            if (!input.files || input.files.length === 0) return;
+            const yeniSecilenler = Array.from(input.files);
 
-                for (let i = 0; i < newFiles.length; i++) {
-                    const originalFile = newFiles[i];
-                    try {
-                        const compressedFile = await resmiSikistir(originalFile, 1024, 1024, 0.8);
-                        secilenDosyalar.push(compressedFile);
-                    } catch (error) {
-                        console.error("Resim sıkıştırma hatası:", error);
-                        secilenDosyalar.push(originalFile);
-                    }
-                }
-
+            if (secilenDosyalar.length + yeniSecilenler.length > 8) {
+                modalAc("Sınır Aşıldı", "Bir ilana en fazla 8 adet fotoğraf ekleyebilirsiniz.", "uyari");
                 input.value = "";
-                renderPreviews();
+                return;
             }
+
+            for (const dosya of yeniSecilenler) {
+                try {
+                    const sikistirilmis = await resmiSikistir(dosya, 1024, 1024, 0.8);
+                    secilenDosyalar.push({
+                        file: sikistirilmis,
+                        previewUrl: URL.createObjectURL(sikistirilmis)
+                    });
+                } catch (e) {
+                    secilenDosyalar.push({
+                        file: dosya,
+                        previewUrl: URL.createObjectURL(dosya)
+                    });
+                }
+            }
+
+            input.value = "";
+            onizlemeleriCiz();
         }
 
         function resimSil(index) {
-            secilenDosyalar.splice(index, 1);
-            renderPreviews();
+            if (secilenDosyalar[index]) {
+                URL.revokeObjectURL(secilenDosyalar[index].previewUrl);
+                secilenDosyalar.splice(index, 1);
+                onizlemeleriCiz();
+            }
         }
 
-        function renderPreviews() {
-            const grid = document.getElementById('resim-grid-alani');
-            const seciciIcerik = document.getElementById('resim-secici-icerik');
+        function kapakYap(index) {
+            if (index <= 0 || index >= secilenDosyalar.length) return;
+            const secilen = secilenDosyalar.splice(index, 1)[0];
+            secilenDosyalar.unshift(secilen);
+            onizlemeleriCiz();
+        }
 
-            grid.innerHTML = "";
+        function onizlemeleriCiz() {
+            document.getElementById('gorsel-sayac').innerText = `${secilenDosyalar.length} / 8 fotoğraf`;
+            const bolum = document.getElementById('onizleme-bolumu');
+            const grid = document.getElementById('onizleme-grid');
 
             if (secilenDosyalar.length === 0) {
-                grid.classList.add('hidden');
-                seciciIcerik.innerHTML = `
-                    <svg class="w-8 h-8 text-slate-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
-                    <p class="text-sm font-bold text-slate-800">Fotoğraf Seç veya Sürükle</p>
-                    <p class="text-xs font-medium text-slate-500 mt-1">JPG, PNG, WEBP — İlk fotoğraf kapak görseli olur</p>
-                `;
+                bolum.classList.add('hidden');
+                grid.innerHTML = "";
                 return;
-            } else {
-                grid.classList.remove('hidden');
-                seciciIcerik.innerHTML = `
-                    <svg class="w-6 h-6 text-slate-500 mb-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"></path></svg>
-                    <p class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Daha Fazla Fotoğraf Ekle (${secilenDosyalar.length}/8)</p>
-                `;
             }
 
-            secilenDosyalar.forEach((dosya, index) => {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const kapakRozet = index === 0
+            bolum.classList.remove('hidden');
+            grid.innerHTML = secilenDosyalar.map((item, idx) => `
+                <div class="relative aspect-square bg-slate-100 border ${idx === 0 ? 'border-[#0f172a] ring-1 ring-[#0f172a]' : 'border-slate-300'} rounded overflow-hidden">
+                    <img src="${item.previewUrl}" class="w-full h-full object-cover">
+                    ${idx === 0
                         ? `<span class="absolute bottom-1.5 left-1.5 bg-[#0b1120]/90 text-[#facc15] px-1.5 py-0.5 rounded-sm text-[9px] font-extrabold uppercase tracking-wider">Kapak</span>`
-                        : '';
-                    const thumbnailHtml = `
-                    <div class="relative group aspect-square bg-slate-100 border border-slate-300 rounded overflow-hidden">
-                        <img src="${e.target.result}" class="w-full h-full object-cover">
-                        ${kapakRozet}
-                        <button type="button" onclick="resimSil(${index})" class="absolute top-1.5 right-1.5 bg-red-600 hover:bg-red-700 text-white w-7 h-7 rounded-sm flex items-center justify-center font-extrabold text-sm opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity z-20 cursor-pointer">×</button>
-                    </div>`;
-                    grid.insertAdjacentHTML('beforeend', thumbnailHtml);
-                };
-                reader.readAsDataURL(dosya);
-            });
+                        : `<button type="button" onclick="kapakYap(${idx})" class="absolute bottom-1.5 left-1.5 bg-white/95 hover:bg-white text-slate-900 border border-slate-300 px-1.5 py-0.5 rounded-sm text-[9px] font-extrabold uppercase tracking-wider cursor-pointer">Kapak Yap</button>`
+                    }
+                    <button type="button" onclick="resimSil(${idx})" class="absolute top-1.5 right-1.5 bg-red-600 hover:bg-red-700 text-white w-7 h-7 rounded-sm flex items-center justify-center font-extrabold text-sm cursor-pointer">×</button>
+                </div>
+            `).join('');
         }
 
-        async function ilanGonder(event) {
+        async function ilanYayinla(event) {
             event.preventDefault();
 
+            if (limitDoldu) {
+                modalAc("Limit Doldu", `En fazla ${MAKS_AKTIF_ILAN} aktif ilan yayınlayabilirsiniz.`, "uyari");
+                return;
+            }
+
+            const baslik = document.getElementById('baslik').value.trim();
+            const kategori = document.getElementById('kategori').value;
+            const deger = Number(document.getElementById('deger').value);
+            const aciklama = document.getElementById('aciklama').value.trim();
+
+            if (baslik.length < 5) {
+                modalAc("Eksik Başlık", "İlan başlığı en az 5 karakter olmalıdır.", "uyari");
+                return;
+            }
+
+            if (!kategori) {
+                modalAc("Kategori Seçin", "Lütfen ürününüze uygun bir kategori seçin.", "uyari");
+                return;
+            }
+
+            if (!deger || deger < 50) {
+                modalAc("Geçersiz Değer", "Tahmini takas değeri en az 50 ₺ olmalıdır.", "uyari");
+                return;
+            }
+
+            if (aciklama.length < 15) {
+                modalAc("Kısa Açıklama", "Ürün açıklaması en az 15 karakter olmalıdır.", "uyari");
+                return;
+            }
+
             if (secilenDosyalar.length === 0) {
-                modalAc("Eksik Bilgi", "Lütfen en az bir adet ürün görseli ekleyin.", "uyari");
+                modalAc("Görsel Eksik", "İlan yayınlayabilmek için en az 1 adet fotoğraf yüklemelisiniz.", "uyari");
                 return;
             }
 
             const btn = document.getElementById('submit-btn');
-            const orijinalHTML = btn.innerHTML;
-
+            const orijinalHtml = btn.innerHTML;
             btn.disabled = true;
-            btn.innerHTML = `<svg class="animate-spin h-4 w-4 text-[#facc15]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Yükleniyor...`;
-            btn.classList.add('cursor-not-allowed', 'opacity-90');
+            btn.innerHTML = `<svg class="animate-spin h-4 w-4 text-[#0b1120]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Fotoğraflar Yükleniyor...`;
 
             try {
-                const baslik = document.getElementById('baslik').value.trim();
-                const aciklama = document.getElementById('aciklama').value.trim();
-                const kategori = document.getElementById('kategori').value;
-                const deger = document.getElementById('deger').value;
-
-                let yuklenenUrlDizisi = [];
                 const storageBucket = _supabase.storage.from('ilan-resimleri');
+                const yuklenenUrller = [];
 
-                for (const dosya of secilenDosyalar) {
-                    const dosyaUzantisi = dosya.name.split('.').pop();
-                    const dosyaAdi = `${Date.now()}-${Math.random().toString(36).substring(7)}.${dosyaUzantisi}`;
-
-                    const { data: uploadData, error: uploadError } = await storageBucket.upload(dosyaAdi, dosya);
-                    if (uploadError) throw new Error(`${dosya.name} yüklenemedi: ${uploadError.message}`);
-
+                for (const item of secilenDosyalar) {
+                    const dosya = item.file;
+                    const uzanti = dosya.name.split('.').pop();
+                    const dosyaAdi = `${Date.now()}-${Math.random().toString(36).substring(7)}.${uzanti}`;
+                    const { error: uploadErr } = await storageBucket.upload(dosyaAdi, dosya);
+                    if (uploadErr) throw new Error(`${dosya.name} yüklenemedi: ${uploadErr.message}`);
                     const { data: urlData } = storageBucket.getPublicUrl(dosyaAdi);
-                    yuklenenUrlDizisi.push(urlData.publicUrl);
+                    yuklenenUrller.push(urlData.publicUrl);
                 }
 
-                const finalResimMetni = yuklenenUrlDizisi.join(',');
+                btn.innerHTML = `<svg class="animate-spin h-4 w-4 text-[#0b1120]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> İlan Kaydediliyor...`;
 
-                const { error: dbError } = await _supabase.from('ilanlar').insert([
-                    {
+                const { error: insertErr } = await _supabase
+                    .from('ilanlar')
+                    .insert([{
+                        baslik,
+                        kategori,
+                        deger,
+                        aciklama,
+                        resim_url: yuklenenUrller.join(','),
                         sahip_email: benimEmailim,
-                        baslik: baslik,
-                        aciklama: aciklama,
-                        kategori: kategori,
-                        deger: deger,
-                        resim_url: finalResimMetni
-                    }
-                ]);
+                        durum: 'Aktif'
+                    }]);
 
-                if (dbError) throw dbError;
+                if (insertErr) throw insertErr;
 
-                document.getElementById('ilan-formu').reset();
-                secilenDosyalar = [];
-                renderPreviews();
-                modalAc("Başarılı", "İlanınız ve tüm görselleriniz başarıyla yüklendi. Vitrine yönlendiriliyorsunuz...", "basarili", () => window.location.href = 'index.html');
+                modalAc("İlan Yayında", "İlanınız başarıyla yayınlandı. İlanlarım sayfasına yönlendiriliyorsunuz...", "basarili", () => {
+                    window.location.href = 'ilanlarim.html';
+                });
 
             } catch (err) {
                 btn.disabled = false;
-                btn.innerHTML = orijinalHTML;
-                btn.classList.remove('cursor-not-allowed', 'opacity-90');
-
-                let hataMesaji = err.message;
-                if (hataMesaji.includes('Bucket not found')) {
-                    hataMesaji = "Supabase panelinde 'ilan-resimleri' adında bir Storage (Kova) oluşturmanız gerekiyor.";
-                }
-
-                modalAc("Hata", hataMesaji, "hata");
+                btn.innerHTML = orijinalHtml;
+                modalAc("Yayınlanamadı", err.message, "hata");
             }
         }
 
@@ -462,17 +590,19 @@
 
             document.getElementById('ozel-modal').classList.remove('hidden');
             setTimeout(() => { document.getElementById('ozel-modal-kutu').classList.remove('scale-95', 'opacity-0'); }, 10);
-
-            if (tip === 'basarili' && onayFonk) setTimeout(() => { modalKapat(); onayFonk(); }, 2500);
         }
 
         function modalKapat() {
             document.getElementById('ozel-modal-kutu').classList.add('scale-95', 'opacity-0');
             setTimeout(() => { document.getElementById('ozel-modal').classList.add('hidden'); }, 200);
-            if (modalOnayFonk && (document.getElementById('modal-ikon').innerText === '!' || document.getElementById('modal-ikon').innerText === '?')) modalOnayFonk = null;
+            if (modalOnayFonk) {
+                const fn = modalOnayFonk;
+                modalOnayFonk = null;
+                fn();
+            }
         }
 
-        yetkiKontrol();
+        sayfayiBaslat();
     </script>
 </body>
 </html>
