@@ -1,5 +1,5 @@
 /* =========================================================================
-   TRAKAS — MERKEZİ KONUM (81 İL) VE TESLİMAT TİPİ MOTORU
+   TRAKAS — MERKEZİ KONUM (81 İL), TESLİMAT TİPİ VE GPS DOĞRULAMA MOTORU
    Tüm sayfalar (ilan-ver, ilan-duzenle, detay, index) bu dosyayı kullanır.
    ========================================================================= */
 
@@ -43,10 +43,18 @@
             .replace(/'/g, '&#39;');
     }
 
-    // İlçe yazımını temizler (örn: "  nilüfer  " -> "Nilüfer")
+    function turkceTemizle(metin) {
+        if (!metin) return '';
+        return String(metin).toLocaleLowerCase('tr-TR')
+            .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+            .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
+            .replace(/i̇/g, 'i');
+    }
+
     function ilceTemizle(str) {
         if (!str) return '';
         return String(str)
+            .replace(/\b(İlçesi|Ilcesi|Belediyesi|District|Merkez)\b/gi, '')
             .trim()
             .replace(/\s+/g, ' ')
             .split(' ')
@@ -57,7 +65,34 @@
             .join(' ');
     }
 
-    // Şehir dropdown'unu doldurur (formlarda bosDisabled=true, filtrede false)
+    function sehirEslestir(adaylar) {
+        for (let i = 0; i < adaylar.length; i++) {
+            const ham = (adaylar[i] || '').trim();
+            if (!ham) continue;
+            const temiz = turkceTemizle(ham)
+                .replace(/\b(province|ili|il|buyuksehir|belediyesi|merkez)\b/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+            if (!temiz) continue;
+
+            if (temiz === 'icel') return 'Mersin';
+            if (temiz === 'afyon') return 'Afyonkarahisar';
+            if (temiz === 'izmit') return 'Kocaeli';
+            if (temiz === 'adapazari') return 'Sakarya';
+            if (temiz === 'antakya') return 'Hatay';
+
+            for (let j = 0; j < SEHIRLER.length; j++) {
+                if (temiz === turkceTemizle(SEHIRLER[j])) return SEHIRLER[j];
+            }
+            for (let j = 0; j < SEHIRLER.length; j++) {
+                const sTemiz = turkceTemizle(SEHIRLER[j]);
+                const regex = new RegExp('(^|\\s)' + sTemiz + '(\\s|$)');
+                if (regex.test(temiz)) return SEHIRLER[j];
+            }
+        }
+        return '';
+    }
+
     function sehirSelectDoldur(selectEl, seciliSehir, bosMetin, bosDisabled) {
         if (!selectEl) return;
         const placeholder = bosMetin || 'Şehir Seçin';
@@ -73,7 +108,6 @@
         selectEl.innerHTML = html;
     }
 
-    // Teslimat tipi dropdown'unu doldurur
     function teslimatSelectDoldur(selectEl, seciliTip) {
         if (!selectEl) return;
         const secili = seciliTip || 'Yüz Yüze';
@@ -85,7 +119,6 @@
         selectEl.innerHTML = html;
     }
 
-    // Kart ve detay sayfası için okunaklı konum metni ("Bursa / Nilüfer" veya "Bursa")
     function konumMetni(ilan) {
         if (!ilan) return '';
         const sehir = (ilan.sehir || '').trim();
@@ -107,10 +140,115 @@
         return teslimatBilgi(tipDegeri).kisa;
     }
 
-    // Arama kutusunun il/ilçe aramasını da desteklemesi için
     function aramaMetni(ilan) {
         if (!ilan) return '';
         return [ilan.sehir || '', ilan.ilce || '', ilan.teslimat_tipi || ''].join(' ');
+    }
+
+    // iOS Safari, Android Chrome ve PC uyumlu konum doğrulama (koordinat veritabanına yazılmaz)
+    function konumuDogrula() {
+        return new Promise(function (resolve, reject) {
+            if (!window.isSecureContext) {
+                reject(new Error('Konum doğrulaması yalnızca güvenli (HTTPS) bağlantıda çalışır.'));
+                return;
+            }
+            if (!navigator.geolocation) {
+                reject(new Error('Tarayıcınız konum doğrulamasını desteklemiyor. İl ve ilçeyi elle seçebilirsiniz.'));
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                async function (pos) {
+                    const lat = pos.coords.latitude;
+                    const lon = pos.coords.longitude;
+                    let sehir = '';
+                    let ilce = '';
+
+                    // 1. Birincil kaynak: BigDataCloud (tarayıcı dostu, CORS açık, hızlı)
+                    try {
+                        const res = await fetch(
+                            'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' +
+                            encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&localityLanguage=tr'
+                        );
+                        if (res.ok) {
+                            const data = await res.json();
+                            const adminList = (data.localityInfo && Array.isArray(data.localityInfo.administrative))
+                                ? data.localityInfo.administrative
+                                : [];
+
+                            const level4 = adminList.find(function (a) { return a.adminLevel === 4; });
+                            const level6 = adminList.find(function (a) { return a.adminLevel === 6; });
+
+                            sehir = sehirEslestir([
+                                data.principalSubdivision,
+                                level4 && level4.name,
+                                data.city
+                            ]);
+
+                            const ilceAdaylari = [
+                                level6 && level6.name,
+                                data.locality,
+                                data.city
+                            ];
+                            for (let i = 0; i < ilceAdaylari.length; i++) {
+                                const temizIlce = ilceTemizle(ilceAdaylari[i] || '');
+                                if (temizIlce && turkceTemizle(temizIlce) !== turkceTemizle(sehir) && turkceTemizle(temizIlce) !== 'turkiye') {
+                                    ilce = temizIlce;
+                                    break;
+                                }
+                            }
+                        }
+                    } catch (e) { /* Yedek kaynağa geç */ }
+
+                    // 2. Yedek kaynak: OpenStreetMap Nominatim
+                    if (!sehir) {
+                        try {
+                            const res2 = await fetch(
+                                'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' +
+                                encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon) + '&accept-language=tr'
+                            );
+                            if (res2.ok) {
+                                const data2 = await res2.json();
+                                const addr = data2.address || {};
+                                sehir = sehirEslestir([addr.province, addr.state, addr.city]);
+                                const ilceAday = addr.town || addr.county || addr.city_district || addr.suburb || '';
+                                const temizIlce = ilceTemizle(ilceAday);
+                                if (temizIlce && turkceTemizle(temizIlce) !== turkceTemizle(sehir)) {
+                                    ilce = temizIlce;
+                                }
+                            }
+                        } catch (e2) { /* Hata aşağıda yakalanır */ }
+                    }
+
+                    if (!sehir) {
+                        reject(new Error('Konum Türkiye illeriyle eşleştirilemedi. İl ve ilçeyi elle seçebilirsiniz.'));
+                        return;
+                    }
+
+                    resolve({
+                        sehir: sehir,
+                        ilce: ilce,
+                        dogrulandi: true
+                    });
+                },
+                function (err) {
+                    if (err.code === 1) {
+                        reject(new Error('Konum izni reddedildi. Tarayıcı/telefon ayarlarından izin verip tekrar deneyebilir veya il/ilçeyi elle seçebilirsiniz.'));
+                    } else if (err.code === 2) {
+                        reject(new Error('Cihaz şu an konum belirleyemedi (masaüstü bilgisayarlarda normaldir). İl ve ilçeyi elle seçerek devam edebilirsiniz.'));
+                    } else if (err.code === 3) {
+                        reject(new Error('Konum alınırken süre doldu. Tekrar deneyebilir veya il/ilçeyi elle seçebilirsiniz.'));
+                    } else {
+                        reject(new Error('Konum doğrulanamadı. İl ve ilçeyi elle seçerek devam edebilirsiniz.'));
+                    }
+                },
+                {
+                    enableHighAccuracy: false,
+                    timeout: 12000,
+                    maximumAge: 300000
+                }
+            );
+        });
     }
 
     window.TrakasKonum = {
@@ -122,6 +260,7 @@
         konumMetni: konumMetni,
         teslimatBilgi: teslimatBilgi,
         teslimatKisa: teslimatKisa,
-        aramaMetni: aramaMetni
+        aramaMetni: aramaMetni,
+        konumuDogrula: konumuDogrula
     };
 })(window);
