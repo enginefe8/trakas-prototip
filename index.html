@@ -10,6 +10,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="kategoriler.js"></script>
+    <script src="konumlar.js"></script>
     <style>
         body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
         ::-webkit-scrollbar { width: 6px; height: 4px; }
@@ -51,10 +52,10 @@
                 <div id="ilan-sayaci" class="text-xs font-semibold text-slate-400 uppercase tracking-wider"></div>
             </div>
 
-            <!-- KESKİN ARAMA KUTUSU -->
+            <!-- KESKİN ARAMA VE ŞEHİR FİLTRE KUTUSU -->
             <div class="relative z-40">
-                <div class="flex flex-col sm:flex-row bg-white rounded-md overflow-visible border border-slate-700 shadow-lg">
-                    <div class="flex-grow relative flex items-center px-4 py-3 sm:py-0">
+                <div class="flex flex-col lg:flex-row bg-white rounded-md overflow-visible border border-slate-700 shadow-lg">
+                    <div class="flex-grow relative flex items-center px-4 py-3 lg:py-0">
                         <svg class="w-4 h-4 text-slate-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                         </svg>
@@ -64,21 +65,33 @@
                             oninput="aramaOnerileriGoster(this.value)"
                             onkeydown="if(event.key==='Enter'){ document.getElementById('arama-onerileri').classList.add('hidden'); filtreleVeAra(); }"
                             autocomplete="off"
-                            placeholder="Ürün, marka, model veya beden ara... (Örn: iPhone 16, PS5, Nike Air Force)"
+                            placeholder="Ürün, marka, model veya ilçe ara... (Örn: iPhone 13, PS5, Nike Air Force)"
                             class="w-full bg-transparent outline-none text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400 py-1.5"
                         >
                         <div id="arama-onerileri" class="absolute w-full bg-white shadow-xl rounded-md mt-1 hidden max-h-60 overflow-y-auto border border-slate-300 top-full left-0 z-50"></div>
                     </div>
 
-                    <div class="sm:border-l border-t sm:border-t-0 border-slate-200 flex items-center">
-                        <select id="siralama-filtresi" onchange="filtreleVeAra()" class="w-full sm:w-44 bg-slate-50 px-3.5 py-3 text-xs font-bold text-slate-700 outline-none cursor-pointer">
-                            <option value="varsayilan">Önce Vitrin & Yeni</option>
-                            <option value="fiyat_artan">Değer: Düşükten Yükseğe</option>
-                            <option value="fiyat_azalan">Değer: Yüksekten Düşüğe</option>
-                        </select>
+                    <div class="grid grid-cols-2 lg:flex border-t lg:border-t-0 lg:border-l border-slate-200">
+                        <div class="flex items-center border-r border-slate-200 bg-slate-50 px-2.5">
+                            <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <select id="sehir-filtresi" onchange="filtreleVeAra()" class="w-full lg:w-36 bg-transparent py-3 text-xs font-bold text-slate-700 outline-none cursor-pointer">
+                                <option value="">Tüm Şehirler</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-center bg-slate-50">
+                            <select id="siralama-filtresi" onchange="filtreleVeAra()" class="w-full lg:w-44 bg-transparent px-3 py-3 text-xs font-bold text-slate-700 outline-none cursor-pointer">
+                                <option value="varsayilan">Önce Vitrin & Yeni</option>
+                                <option value="fiyat_artan">Değer: Düşükten Yükseğe</option>
+                                <option value="fiyat_azalan">Değer: Yüksekten Düşüğe</option>
+                            </select>
+                        </div>
                     </div>
 
-                    <button onclick="filtreleVeAra()" class="bg-[#facc15] hover:bg-[#eab308] text-[#0b1120] px-7 py-3 font-extrabold text-xs uppercase tracking-wider transition-colors sm:rounded-r-md cursor-pointer">
+                    <button onclick="filtreleVeAra()" class="bg-[#facc15] hover:bg-[#eab308] text-[#0b1120] px-7 py-3 font-extrabold text-xs uppercase tracking-wider transition-colors lg:rounded-r-md cursor-pointer">
                         ARA
                     </button>
                 </div>
@@ -194,10 +207,14 @@
         }
 
         function ilanAramaMetni(ilan) {
+            const konumParcasi = (window.TrakasKonum && typeof TrakasKonum.aramaMetni === 'function')
+                ? TrakasKonum.aramaMetni(ilan)
+                : [ilan.sehir || '', ilan.ilce || '', ilan.teslimat_tipi || ''].join(' ');
+
             if (window.TrakasKategori && typeof TrakasKategori.aramaMetniOlustur === 'function') {
-                return turkceTemizle(TrakasKategori.aramaMetniOlustur(ilan) + ' ' + (ilan.takas_tercihi || ''));
+                return turkceTemizle(TrakasKategori.aramaMetniOlustur(ilan) + ' ' + (ilan.takas_tercihi || '') + ' ' + konumParcasi);
             }
-            return turkceTemizle([ilan.baslik, ilan.aciklama, ilan.kategori, ilan.alt_kategori, ilan.takas_tercihi].join(' '));
+            return turkceTemizle([ilan.baslik, ilan.aciklama, ilan.kategori, ilan.alt_kategori, ilan.takas_tercihi, konumParcasi].join(' '));
         }
 
         function anaKategoriSeridiniCiz() {
@@ -235,11 +252,11 @@
                 return;
             }
 
-            // Her alt kategorideki aktif ilan sayısını hesapla
+            const seciliSehir = document.getElementById('sehir-filtresi').value;
             const sayimlar = {};
             let anaKatToplam = 0;
             tumIlanlarVeritabani.forEach(ilan => {
-                if (ilan.kategori === anaKat) {
+                if (ilan.kategori === anaKat && (!seciliSehir || ilan.sehir === seciliSehir)) {
                     anaKatToplam++;
                     if (ilan.alt_kategori) {
                         sayimlar[ilan.alt_kategori] = (sayimlar[ilan.alt_kategori] || 0) + 1;
@@ -262,6 +279,10 @@
 
         async function sitemiCalistir() {
             anaKategoriSeridiniCiz();
+            if (window.TrakasKonum && typeof TrakasKonum.sehirSelectDoldur === 'function') {
+                TrakasKonum.sehirSelectDoldur(document.getElementById('sehir-filtresi'), '', 'Tüm Şehirler', false);
+            }
+
             const { data: { session } } = await _supabase.auth.getSession();
             aktifSession = session;
             menuOlustur();
@@ -467,6 +488,7 @@
             document.getElementById('arama-kutusu').value = '';
             document.getElementById('kategori-filtresi').value = '';
             document.getElementById('alt-kategori-filtresi').value = '';
+            document.getElementById('sehir-filtresi').value = '';
             document.getElementById('siralama-filtresi').value = 'varsayilan';
             anaKategoriSeridiniCiz();
             altKategoriSeridiniCiz('');
@@ -484,12 +506,16 @@
             const arananKelimeler = turkceTemizle(hamArama).split(/\s+/).filter(Boolean);
             const kategori = document.getElementById('kategori-filtresi').value;
             const altKategori = document.getElementById('alt-kategori-filtresi').value;
+            const sehir = document.getElementById('sehir-filtresi').value;
             const siralama = document.getElementById('siralama-filtresi').value;
+
+            if (kategori) altKategoriSeridiniCiz(kategori);
 
             // Aktif filtre bilgi çubuğu
             const filtreBari = document.getElementById('aktif-filtre-bari');
             const filtreMetin = document.getElementById('aktif-filtre-metin');
             const etiketler = [];
+            if (sehir) etiketler.push(`<span class="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-sm text-[10px] font-extrabold uppercase">${guvenliMetin(sehir)}</span>`);
             if (kategori) etiketler.push(`<span class="bg-[#0f172a] text-[#facc15] px-2 py-0.5 rounded-sm text-[10px] font-extrabold uppercase">${guvenliMetin(kategori)}</span>`);
             if (altKategori) etiketler.push(`<span class="bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-sm text-[10px] font-extrabold uppercase">${guvenliMetin(altKategori)}</span>`);
             if (hamArama) etiketler.push(`<span class="bg-slate-100 text-slate-800 border border-slate-200 px-2 py-0.5 rounded-sm text-[10px] font-bold">"${guvenliMetin(hamArama)}"</span>`);
@@ -502,6 +528,7 @@
             }
 
             let filtrelenmis = tumIlanlarVeritabani.filter(ilan => {
+                const matchesSehir = !sehir || ilan.sehir === sehir;
                 const matchesKategori = !kategori || ilan.kategori === kategori;
                 const matchesAltKategori = !altKategori || ilan.alt_kategori === altKategori;
                 let matchesArama = true;
@@ -509,7 +536,7 @@
                     const metin = ilanAramaMetni(ilan);
                     matchesArama = arananKelimeler.every(k => metin.includes(k));
                 }
-                return matchesKategori && matchesAltKategori && matchesArama;
+                return matchesSehir && matchesKategori && matchesAltKategori && matchesArama;
             });
 
             // Vitrin ilanları her zaman en üstte, ardından seçili sıralama
@@ -537,7 +564,7 @@
                 vitrin.innerHTML = `
                     <div class="col-span-full flex flex-col items-center justify-center py-16 px-4 text-center bg-white rounded-md border border-slate-200">
                         <h3 class="font-extrabold text-slate-900 text-base uppercase tracking-wide mb-1">İlan Bulunamadı</h3>
-                        <p class="text-slate-500 text-sm mb-4">Farklı bir arama terimi veya kategori deneyin.</p>
+                        <p class="text-slate-500 text-sm mb-4">Farklı bir şehir, arama terimi veya kategori deneyin.</p>
                         <button onclick="filtreleriSifirla()" class="bg-[#0f172a] hover:bg-black text-[#facc15] px-5 py-2.5 rounded font-extrabold text-xs uppercase tracking-wider cursor-pointer transition-colors">
                             Tüm İlanları Göster
                         </button>
@@ -560,6 +587,27 @@
 
                 const ozetHtml = ozetler.length > 0
                     ? `<div class="flex flex-wrap gap-1 mb-2.5">${ozetler.map(et => `<span class="bg-slate-100 border border-slate-200/80 text-slate-700 px-1.5 py-0.5 rounded-sm text-[10px] font-bold leading-tight">${guvenliMetin(et)}</span>`).join('')}</div>`
+                    : '';
+
+                const konumStr = (window.TrakasKonum && typeof TrakasKonum.konumMetni === 'function')
+                    ? TrakasKonum.konumMetni(ilan)
+                    : [ilan.sehir, ilan.ilce].filter(Boolean).join(' / ');
+
+                const teslimatKisa = (window.TrakasKonum && typeof TrakasKonum.teslimatKisa === 'function')
+                    ? TrakasKonum.teslimatKisa(ilan.teslimat_tipi)
+                    : (ilan.teslimat_tipi || 'Yüz Yüze');
+
+                const konumHtml = konumStr
+                    ? `<div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-500 mb-2.5">
+                            <span class="flex items-center gap-1 truncate">
+                                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <span class="truncate">${guvenliMetin(konumStr)}</span>
+                            </span>
+                            <span class="text-[10px] font-bold text-slate-400 flex-shrink-0">${guvenliMetin(teslimatKisa)}</span>
+                       </div>`
                     : '';
 
                 html += `
@@ -596,6 +644,7 @@
                             ${guvenliMetin(ilan.baslik)}
                         </h3>
                         ${ozetHtml}
+                        ${konumHtml}
                         ${ilan.takas_tercihi ? `
                             <p class="text-[11px] text-slate-500 font-medium line-clamp-1 mb-2.5">
                                 <span class="font-bold text-slate-700">Takas:</span> ${guvenliMetin(ilan.takas_tercihi)}
