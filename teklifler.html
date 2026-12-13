@@ -41,7 +41,7 @@
                     Takas Paneli <span class="text-[#facc15]">.</span>
                 </h1>
                 <p class="text-slate-400 font-medium text-xs sm:text-sm mt-1">
-                    Gelen ve giden takas tekliflerini buradan anlık yönet.
+                    Gelen ve giden takas tekliflerini, buluşma planlarını ve teslimat durumunu buradan yönet.
                 </p>
             </div>
             <div id="canli-durum" class="w-fit flex items-center gap-2 bg-emerald-950/70 text-emerald-400 px-3 py-1.5 rounded-sm text-[11px] font-bold tracking-wider uppercase border border-emerald-800/80">
@@ -65,10 +65,10 @@
 
             <!-- SEKMELER -->
             <div class="grid grid-cols-2 sm:inline-flex gap-1 p-1 bg-white border border-slate-300 rounded-md mb-6 w-full sm:w-auto shadow-xs">
-                <button onclick="sekmeDegistir('gelen')" id="tab-gelen" class="sm:px-7 py-2.5 min-h-[42px] text-xs font-extrabold uppercase tracking-wider rounded transition-colors focus:outline-none bg-[#0f172a] text-[#facc15] cursor-pointer">
+                <button onclick="sekmeDegistir('gelen')" id="tab-gelen" class="sm:px-7 py-2.5 min-h-[44px] text-xs font-extrabold uppercase tracking-wider rounded transition-colors focus:outline-none bg-[#0f172a] text-[#facc15] cursor-pointer">
                     Gelen <span id="gelen-sayac" class="ml-1.5 px-1.5 py-0.5 rounded-sm bg-white/15 text-[10px]">0</span>
                 </button>
-                <button onclick="sekmeDegistir('giden')" id="tab-giden" class="sm:px-7 py-2.5 min-h-[42px] text-xs font-extrabold uppercase tracking-wider rounded transition-colors focus:outline-none text-slate-600 hover:bg-slate-100 cursor-pointer">
+                <button onclick="sekmeDegistir('giden')" id="tab-giden" class="sm:px-7 py-2.5 min-h-[44px] text-xs font-extrabold uppercase tracking-wider rounded transition-colors focus:outline-none text-slate-600 hover:bg-slate-100 cursor-pointer">
                     Giden <span id="giden-sayac" class="ml-1.5 px-1.5 py-0.5 rounded-sm bg-slate-200 text-slate-700 text-[10px]">0</span>
                 </button>
             </div>
@@ -92,11 +92,10 @@
         </div>
     </footer>
 
-    <!-- MODAL -->
+    <!-- BİLGİ MODALI -->
     <div id="ozel-modal" class="hidden fixed inset-0 z-[999] flex items-center justify-center px-4">
         <div class="absolute inset-0 bg-slate-950/75" onclick="modalKapat()"></div>
         <div id="ozel-modal-kutu" class="relative bg-white p-6 rounded-md border border-slate-300 shadow-2xl w-full max-w-sm transform scale-95 opacity-0 transition-all duration-200">
-            <div id="modal-ikon" class="hidden"></div>
             <h3 id="modal-baslik" class="text-base font-extrabold text-slate-900 mb-2 uppercase tracking-wide">Bilgi</h3>
             <p id="modal-mesaj" class="text-slate-600 font-medium text-sm mb-6 leading-relaxed"></p>
             <button id="modal-btn-ana" onclick="modalKapat()" class="w-full bg-[#0f172a] text-[#facc15] font-extrabold px-4 py-3 min-h-[44px] rounded hover:bg-black transition-colors uppercase text-xs tracking-wider cursor-pointer">Tamam</button>
@@ -111,6 +110,59 @@
         let benimEmailim = "";
         let tumSistemIlanlari = [];
         let gecerliSekme = 'gelen';
+        let modalOnayFonk = null;
+
+        function guvenliMetin(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function tarihSaatFormatla(isoStr) {
+            if (!isoStr) return '';
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return '';
+            return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }) + ' ' +
+                   d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function durumRozetSinifi(durum) {
+            if (durum === 'Bekliyor') return 'bg-amber-100 text-amber-800 border-amber-300';
+            if (durum === 'Kabul Edildi') return 'bg-sky-100 text-sky-800 border-sky-300';
+            if (durum === 'Tamamlandı') return 'bg-emerald-100 text-emerald-800 border-emerald-300';
+            return 'bg-red-100 text-red-700 border-red-300';
+        }
+
+        function bulusmaOzetKutusuHtml(t) {
+            if (t.durum !== 'Kabul Edildi') return '';
+            const bDurum = t.bulusma_durumu || 'Planlanmadı';
+
+            if (bDurum === 'Onaylandı' && t.bulusma_yeri) {
+                return `
+                    <div class="mx-4 sm:mx-5 mb-4 p-3 rounded bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-extrabold text-emerald-700 uppercase tracking-wider block">Buluşma Onaylandı • 4 Haneli Kod Hazır</span>
+                            <span class="font-bold text-slate-900">${guvenliMetin(tarihSaatFormatla(t.bulusma_tarihi))} — ${guvenliMetin(t.bulusma_yeri)}</span>
+                        </div>
+                        <span class="bg-emerald-600 text-white px-2 py-0.5 rounded-sm text-[10px] font-extrabold uppercase">${guvenliMetin(t.bulusma_teslimat || 'Yüz Yüze')}</span>
+                    </div>`;
+            }
+
+            if (bDurum === 'Onay Bekliyor' && t.bulusma_yeri) {
+                return `
+                    <div class="mx-4 sm:mx-5 mb-4 p-3 rounded bg-amber-50 border border-amber-200 text-xs">
+                        <span class="text-[10px] font-extrabold text-amber-700 uppercase tracking-wider block">Buluşma Planı Onay Bekliyor</span>
+                        <span class="font-bold text-slate-900">${guvenliMetin(tarihSaatFormatla(t.bulusma_tarihi))} — ${guvenliMetin(t.bulusma_yeri)}</span>
+                    </div>`;
+            }
+
+            return `
+                <div class="mx-4 sm:mx-5 mb-4 p-3 rounded bg-sky-50 border border-sky-200 text-xs">
+                    <span class="text-[10px] font-extrabold text-sky-700 uppercase tracking-wider block">Sıradaki Adım</span>
+                    <span class="font-semibold text-slate-700">Sohbete geçip buluşma yeri ve saatini belirleyin.</span>
+                </div>`;
+        }
 
         async function sitemiCalistir() {
             const { data: { session } } = await _supabase.auth.getSession();
@@ -133,15 +185,15 @@
             const sGiden = document.getElementById('giden-sayac');
 
             if (sekme === 'gelen') {
-                bGelen.className = "sm:px-7 py-2.5 min-h-[42px] text-xs font-extrabold uppercase tracking-wider rounded transition-colors focus:outline-none bg-[#0f172a] text-[#facc15] cursor-pointer";
-                bGiden.className = "sm:px-7 py-2.5 min-h-[42px] text-xs font-extrabold uppercase tracking-wider rounded transition-colors focus:outline-none text-slate-600 hover:bg-slate-100 cursor-pointer";
+                bGelen.className = "sm:px-7 py-2.5 min-h-[44px] text-xs font-extrabold uppercase tracking-wider rounded transition-colors focus:outline-none bg-[#0f172a] text-[#facc15] cursor-pointer";
+                bGiden.className = "sm:px-7 py-2.5 min-h-[44px] text-xs font-extrabold uppercase tracking-wider rounded transition-colors focus:outline-none text-slate-600 hover:bg-slate-100 cursor-pointer";
                 sGelen.className = "ml-1.5 px-1.5 py-0.5 rounded-sm bg-white/15 text-[10px]";
                 sGiden.className = "ml-1.5 px-1.5 py-0.5 rounded-sm bg-slate-200 text-slate-700 text-[10px]";
                 iGelen.classList.remove('hidden');
                 iGiden.classList.add('hidden');
             } else {
-                bGiden.className = "sm:px-7 py-2.5 min-h-[42px] text-xs font-extrabold uppercase tracking-wider rounded transition-colors focus:outline-none bg-[#0f172a] text-[#facc15] cursor-pointer";
-                bGelen.className = "sm:px-7 py-2.5 min-h-[42px] text-xs font-extrabold uppercase tracking-wider rounded transition-colors focus:outline-none text-slate-600 hover:bg-slate-100 cursor-pointer";
+                bGiden.className = "sm:px-7 py-2.5 min-h-[44px] text-xs font-extrabold uppercase tracking-wider rounded transition-colors focus:outline-none bg-[#0f172a] text-[#facc15] cursor-pointer";
+                bGelen.className = "sm:px-7 py-2.5 min-h-[44px] text-xs font-extrabold uppercase tracking-wider rounded transition-colors focus:outline-none text-slate-600 hover:bg-slate-100 cursor-pointer";
                 sGiden.className = "ml-1.5 px-1.5 py-0.5 rounded-sm bg-white/15 text-[10px]";
                 sGelen.className = "ml-1.5 px-1.5 py-0.5 rounded-sm bg-slate-200 text-slate-700 text-[10px]";
                 iGiden.classList.remove('hidden');
@@ -151,7 +203,8 @@
 
         async function verileriCekVeCiz() {
             try {
-                const { data: gidenler } = await _supabase.from('teklifler').select('*').eq('teklif_veren_email', benimEmailim).order('created_at', { ascending: false });
+                const { data: gidenlerData } = await _supabase.from('teklifler').select('*').eq('teklif_veren_email', benimEmailim).order('created_at', { ascending: false });
+                const gidenler = gidenlerData || [];
 
                 const { data: ilanlarim } = await _supabase.from('ilanlar').select('id').eq('sahip_email', benimEmailim);
                 const benimIlanIdleri = ilanlarim ? ilanlarim.map(i => i.id) : [];
@@ -197,13 +250,30 @@
                 const sunulanIlan = tumSistemIlanlari.find(i => i.id === t.teklif_edilen_ilan_id);
                 if (!benimIlan) return;
 
-                const isim = t.teklif_veren_email.split('@')[0].toUpperCase();
+                const isim = guvenliMetin(t.teklif_veren_email.split('@')[0].toUpperCase());
                 const durum = t.durum;
-                const nakit = t.teklif_nakit || 0;
-                const nakitStr = Number(nakit).toLocaleString('tr-TR');
-                const durumSinif = durum === 'Bekliyor'
-                    ? 'bg-amber-100 text-amber-800 border-amber-300'
-                    : (durum === 'Reddedildi' ? 'bg-red-100 text-red-700 border-red-300' : 'bg-emerald-100 text-emerald-800 border-emerald-300');
+                const nakit = Number(t.teklif_nakit) || 0;
+                const nakitStr = nakit.toLocaleString('tr-TR');
+                const sohbetUrl = `mesajlar.html?ilan_id=${encodeURIComponent(t.ilan_id)}&kiminle=${encodeURIComponent(t.teklif_veren_email)}`;
+
+                let altAksiyon = "";
+                if (durum === 'Bekliyor') {
+                    altAksiyon = `
+                        <button onclick="teklifCevapla('${t.id}', 'Kabul Edildi', '${sohbetUrl}')" class="flex-1 bg-[#0f172a] hover:bg-black text-[#facc15] py-3 min-h-[44px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer">Kabul Et</button>
+                        <button onclick="teklifCevapla('${t.id}', 'Reddedildi')" class="flex-1 bg-white hover:bg-red-50 text-red-600 border border-red-300 py-3 min-h-[44px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer">Reddet</button>`;
+                } else if (durum === 'Kabul Edildi') {
+                    altAksiyon = `
+                        <a href="${sohbetUrl}" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 min-h-[44px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors flex items-center justify-center">
+                            Sohbete & Buluşma Planına Git →
+                        </a>`;
+                } else if (durum === 'Tamamlandı') {
+                    altAksiyon = `
+                        <a href="${sohbetUrl}" class="w-full bg-[#0f172a] hover:bg-black text-[#facc15] py-3 min-h-[44px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors flex items-center justify-center">
+                            ${t.teklif_veren_puan ? `Takas Tamamlandı • Puanınız: ★ ${t.teklif_veren_puan}/5` : 'Takas Tamamlandı — Karşı Tarafı Puanla ★'}
+                        </a>`;
+                } else {
+                    altAksiyon = `<p class="text-xs font-semibold text-slate-500 text-center w-full py-1">${guvenliMetin(t.iptal_sebebi || 'Bu teklif sonlandırıldı.')}</p>`;
+                }
 
                 html += `
                 <div class="offer-card bg-white border border-slate-200 hover:border-slate-400 rounded-md overflow-hidden shadow-xs flex flex-col">
@@ -211,16 +281,16 @@
                         <div class="text-xs font-semibold text-slate-500">
                             <span class="font-extrabold text-slate-900">${isim}</span> sana teklif gönderdi
                         </div>
-                        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-sm border uppercase tracking-wider ${durumSinif}">${durum}</span>
+                        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-sm border uppercase tracking-wider ${durumRozetSinifi(durum)}">${guvenliMetin(durum)}</span>
                     </div>
 
                     <div class="p-4 sm:p-5 flex flex-col md:flex-row items-stretch md:items-center gap-3 sm:gap-4">
                         <div class="flex-1 min-w-0 bg-[#0f172a] p-4 rounded border border-slate-800">
                             <span class="text-[10px] font-extrabold text-[#facc15] uppercase tracking-wider mb-2.5 block">Sana Sunulan</span>
                             <div class="flex items-center gap-3">
-                                <img src="${sunulanIlan?.resim_url?.split(',')[0] || ''}" onerror="this.style.display='none'" class="w-14 h-14 rounded-sm object-cover bg-slate-800 flex-shrink-0 border border-slate-700">
+                                <img src="${guvenliMetin(sunulanIlan?.resim_url?.split(',')[0] || '')}" onerror="this.style.display='none'" class="w-14 h-14 rounded-sm object-cover bg-slate-800 flex-shrink-0 border border-slate-700">
                                 <div class="min-w-0 flex-1">
-                                    <h4 class="text-white font-bold text-sm leading-snug truncate">${sunulanIlan?.baslik || 'Eşya Belirtilmemiş'}</h4>
+                                    <h4 class="text-white font-bold text-sm leading-snug truncate">${guvenliMetin(sunulanIlan?.baslik || 'Eşya Belirtilmemiş')}</h4>
                                 </div>
                             </div>
                             ${nakit > 0 ? `<div class="mt-3 py-1.5 px-2.5 bg-emerald-500/15 rounded-sm text-emerald-400 font-extrabold text-xs tracking-wide border border-emerald-500/30 inline-flex items-center gap-1.5">+ ${nakitStr} ₺ Nakit Fark</div>` : ''}
@@ -233,21 +303,18 @@
                         <div class="flex-1 min-w-0 bg-slate-50 p-4 rounded border border-slate-200">
                             <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider mb-2.5 block md:text-right">İstediği İlanın</span>
                             <div class="flex items-center md:flex-row-reverse gap-3">
-                                <img src="${benimIlan.resim_url?.split(',')[0] || ''}" onerror="this.style.display='none'" class="w-14 h-14 rounded-sm object-cover bg-slate-200 flex-shrink-0 border border-slate-300">
+                                <img src="${guvenliMetin(benimIlan.resim_url?.split(',')[0] || '')}" onerror="this.style.display='none'" class="w-14 h-14 rounded-sm object-cover bg-slate-200 flex-shrink-0 border border-slate-300">
                                 <div class="min-w-0 flex-1 md:text-right">
-                                    <h4 class="text-slate-900 font-bold text-sm leading-snug truncate">${benimIlan.baslik}</h4>
+                                    <h4 class="text-slate-900 font-bold text-sm leading-snug truncate">${guvenliMetin(benimIlan.baslik)}</h4>
                                 </div>
                             </div>
                         </div>
                     </div>
 
+                    ${bulusmaOzetKutusuHtml(t)}
+
                     <div class="px-4 sm:px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row gap-2.5">
-                        ${durum === 'Bekliyor' ? `
-                            <button onclick="teklifCevapla('${t.id}', 'Kabul Edildi')" class="flex-1 bg-[#0f172a] hover:bg-black text-[#facc15] py-3 min-h-[44px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer">Kabul Et</button>
-                            <button onclick="teklifCevapla('${t.id}', 'Reddedildi')" class="flex-1 bg-white hover:bg-red-50 text-red-600 border border-red-300 py-3 min-h-[44px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer">Reddet</button>
-                        ` : `
-                            <button onclick="window.location.href='sohbetler.html'" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 min-h-[44px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer">Mesajlara Git →</button>
-                        `}
+                        ${altAksiyon}
                     </div>
                 </div>`;
             });
@@ -267,12 +334,30 @@
                 const benimSunulanIlan = tumSistemIlanlari.find(i => i.id === t.teklif_edilen_ilan_id);
                 if (!karsiIlan) return;
 
-                const isim = karsiIlan.sahip_email.split('@')[0].toUpperCase();
-                const nakit = t.teklif_nakit || 0;
-                const nakitStr = Number(nakit).toLocaleString('tr-TR');
-                const durumSinif = t.durum === 'Bekliyor'
-                    ? 'bg-sky-100 text-sky-800 border-sky-300'
-                    : (t.durum === 'Reddedildi' ? 'bg-red-100 text-red-700 border-red-300' : 'bg-emerald-100 text-emerald-800 border-emerald-300');
+                const isim = guvenliMetin(karsiIlan.sahip_email.split('@')[0].toUpperCase());
+                const nakit = Number(t.teklif_nakit) || 0;
+                const nakitStr = nakit.toLocaleString('tr-TR');
+                const sohbetUrl = `mesajlar.html?ilan_id=${encodeURIComponent(t.ilan_id)}&kiminle=${encodeURIComponent(karsiIlan.sahip_email)}`;
+
+                let altAksiyon = "";
+                if (t.durum === 'Bekliyor') {
+                    altAksiyon = `
+                        <button onclick="teklifGeriCek('${t.id}')" class="w-full bg-white hover:bg-red-50 text-red-600 border border-red-200 py-3 min-h-[44px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+                            Teklifi Geri Çek
+                        </button>`;
+                } else if (t.durum === 'Kabul Edildi') {
+                    altAksiyon = `
+                        <a href="${sohbetUrl}" class="w-full bg-[#0f172a] hover:bg-black text-[#facc15] py-3 min-h-[44px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors flex items-center justify-center">
+                            Sohbete & Buluşma Planına Git →
+                        </a>`;
+                } else if (t.durum === 'Tamamlandı') {
+                    altAksiyon = `
+                        <a href="${sohbetUrl}" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 min-h-[44px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors flex items-center justify-center">
+                            ${t.ilan_sahibi_puan ? `Takas Tamamlandı • Puanınız: ★ ${t.ilan_sahibi_puan}/5` : 'Takas Tamamlandı — İlan Sahibini Puanla ★'}
+                        </a>`;
+                } else {
+                    altAksiyon = `<p class="text-xs font-semibold text-slate-500 text-center w-full py-1">${guvenliMetin(t.iptal_sebebi || 'Bu teklif sonlandırıldı.')}</p>`;
+                }
 
                 html += `
                 <div class="offer-card bg-white border border-slate-200 hover:border-slate-400 rounded-md overflow-hidden shadow-xs flex flex-col">
@@ -280,16 +365,16 @@
                         <div class="text-xs font-semibold text-slate-500">
                             <span class="font-extrabold text-slate-900">${isim}</span> kullanıcısına ilettin
                         </div>
-                        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-sm border uppercase tracking-wider ${durumSinif}">${t.durum}</span>
+                        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-sm border uppercase tracking-wider ${durumRozetSinifi(t.durum)}">${guvenliMetin(t.durum)}</span>
                     </div>
 
                     <div class="p-4 sm:p-5 flex flex-col md:flex-row items-stretch md:items-center gap-3 sm:gap-4">
                         <div class="flex-1 min-w-0 bg-slate-50 p-4 rounded border border-slate-200">
                             <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider mb-2.5 block">Senin Sunduğun</span>
                             <div class="flex items-center gap-3">
-                                <img src="${benimSunulanIlan?.resim_url?.split(',')[0] || ''}" onerror="this.style.display='none'" class="w-14 h-14 rounded-sm object-cover bg-slate-200 flex-shrink-0 border border-slate-300">
+                                <img src="${guvenliMetin(benimSunulanIlan?.resim_url?.split(',')[0] || '')}" onerror="this.style.display='none'" class="w-14 h-14 rounded-sm object-cover bg-slate-200 flex-shrink-0 border border-slate-300">
                                 <div class="min-w-0 flex-1">
-                                    <h4 class="text-slate-800 font-bold text-sm leading-snug truncate">${benimSunulanIlan?.baslik || 'Eski Teklif'}</h4>
+                                    <h4 class="text-slate-800 font-bold text-sm leading-snug truncate">${guvenliMetin(benimSunulanIlan?.baslik || 'Eski Teklif')}</h4>
                                 </div>
                             </div>
                             ${nakit > 0 ? `<div class="mt-3 py-1 px-2.5 bg-slate-200/80 rounded-sm text-slate-700 font-bold text-xs inline-block">+ ${nakitStr} ₺ Nakit Fark</div>` : ''}
@@ -302,31 +387,54 @@
                         <div class="flex-1 min-w-0 bg-[#0f172a] p-4 rounded border border-slate-800">
                             <span class="text-[10px] font-extrabold text-[#facc15] uppercase tracking-wider mb-2.5 block md:text-right">Talip Olduğun İlan</span>
                             <div class="flex items-center md:flex-row-reverse gap-3">
-                                <img src="${karsiIlan.resim_url?.split(',')[0] || ''}" onerror="this.style.display='none'" class="w-14 h-14 rounded-sm object-cover bg-slate-800 flex-shrink-0 border border-slate-700">
+                                <img src="${guvenliMetin(karsiIlan.resim_url?.split(',')[0] || '')}" onerror="this.style.display='none'" class="w-14 h-14 rounded-sm object-cover bg-slate-800 flex-shrink-0 border border-slate-700">
                                 <div class="min-w-0 flex-1 md:text-right">
-                                    <h4 class="text-white font-bold text-sm leading-snug truncate">${karsiIlan.baslik}</h4>
+                                    <h4 class="text-white font-bold text-sm leading-snug truncate">${guvenliMetin(karsiIlan.baslik)}</h4>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    ${t.durum !== 'Bekliyor' ? `
+                    ${bulusmaOzetKutusuHtml(t)}
+
                     <div class="px-4 sm:px-5 py-3.5 bg-slate-50 border-t border-slate-200">
-                        <button onclick="window.location.href='sohbetler.html'" class="w-full bg-[#0f172a] hover:bg-black text-[#facc15] py-3 min-h-[44px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer">Sohbete Git →</button>
-                    </div>` : ''}
+                        ${altAksiyon}
+                    </div>
                 </div>`;
             });
             alan.innerHTML = html;
         }
 
-        async function teklifCevapla(id, durum) {
+        async function teklifCevapla(id, durum, sohbetUrl = null) {
             document.getElementById('yukleniyor').classList.remove('hidden');
             document.getElementById('panel-alani').classList.add('hidden');
             try {
-                await _supabase.from('teklifler').update({ durum: durum }).eq('id', id);
-                if (durum === 'Kabul Edildi') modalAc("Harika!", "Teklifi kabul ettin. Şimdi sohbet zamanı!", "basarili");
+                const { error } = await _supabase.from('teklifler').update({ durum: durum }).eq('id', id);
+                if (error) throw error;
                 await verileriCekVeCiz();
-            } catch (e) { console.error(e); }
+                if (durum === 'Kabul Edildi' && sohbetUrl) {
+                    modalAc("Teklif Kabul Edildi!", "Şimdi sohbete geçip buluşma yerini ve saatini planlayabilirsiniz.", () => {
+                        window.location.href = sohbetUrl;
+                    }, "Sohbete & Plana Git →");
+                }
+            } catch (e) {
+                console.error(e);
+                await verileriCekVeCiz();
+                modalAc("Hata", "İşlem yapılamadı: " + e.message);
+            }
+        }
+
+        async function teklifGeriCek(id) {
+            try {
+                const { error } = await _supabase.rpc('takas_iptal_et', {
+                    p_teklif_id: String(id),
+                    p_sebep: 'Teklif gönderen tarafından geri çekildi'
+                });
+                if (error) throw error;
+                await verileriCekVeCiz();
+            } catch (e) {
+                modalAc("Hata", "Teklif geri çekilemedi: " + e.message);
+            }
         }
 
         function canliTakibiBaslat() {
@@ -364,7 +472,7 @@
             const mobileMenu = document.getElementById('mobile-menu');
             const user = session.user;
             const meta = user.user_metadata || {};
-            const gorunenIsim = meta.ad_soyad ? meta.ad_soyad : user.email.split('@')[0];
+            const gorunenIsim = guvenliMetin(meta.ad_soyad ? meta.ad_soyad : user.email.split('@')[0]);
 
             menuDiv.innerHTML = `
                 <a href="profil.html" class="text-[#facc15] font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 hover:text-yellow-300">
@@ -398,16 +506,26 @@
         }
 
         function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
-        function modalAc(baslik, mesaj, tip) {
+
+        function modalAc(baslik, mesaj, onayFonk = null, btnMetin = "Tamam") {
             document.getElementById('modal-baslik').innerText = baslik;
             document.getElementById('modal-mesaj').innerText = mesaj;
+            document.getElementById('modal-btn-ana').innerText = btnMetin;
+            modalOnayFonk = onayFonk;
             document.getElementById('ozel-modal').classList.remove('hidden');
             setTimeout(() => { document.getElementById('ozel-modal-kutu').classList.remove('scale-95', 'opacity-0'); }, 10);
         }
+
         function modalKapat() {
             document.getElementById('ozel-modal-kutu').classList.add('scale-95', 'opacity-0');
             setTimeout(() => { document.getElementById('ozel-modal').classList.add('hidden'); }, 200);
+            if (modalOnayFonk) {
+                const fn = modalOnayFonk;
+                modalOnayFonk = null;
+                fn();
+            }
         }
+
         async function cikisYap() { await _supabase.auth.signOut(); window.location.href = 'index.html'; }
 
         sitemiCalistir();
