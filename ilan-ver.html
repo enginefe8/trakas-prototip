@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="kategoriler.js"></script>
     <style>
         body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
         ::-webkit-scrollbar { width: 6px; height: 4px; }
@@ -38,7 +39,7 @@
                     Yeni İlan Ver <span class="text-[#facc15]">.</span>
                 </h1>
                 <p class="text-slate-400 font-medium text-xs sm:text-sm mt-1">
-                    Takaslamak istediğin ürünün bilgilerini ve net fotoğraflarını ekle, hemen teklif almaya başla.
+                    Kategori ve ürün detaylarını eksiksiz gir, doğru alıcılardan hızlıca teklif al.
                 </p>
             </div>
             <a href="index.html" class="w-fit text-xs font-bold text-slate-300 hover:text-white uppercase tracking-wider flex items-center gap-1.5 transition-colors">
@@ -65,11 +66,65 @@
 
         <form id="ilan-formu" onsubmit="ilanYayinla(event)" class="space-y-5">
 
-            <!-- BÖLÜM 1: TEMEL BİLGİLER -->
+            <!-- BÖLÜM 1: KATEGORİ VE ÜRÜN ÖZELLİKLERİ -->
+            <div class="bg-white rounded-md border border-slate-200 p-5 sm:p-6">
+                <h2 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider pb-3 mb-5 border-b border-slate-100 flex items-center gap-2">
+                    <span class="w-1.5 h-4 bg-[#facc15] inline-block rounded-xs"></span>
+                    Kategori ve Özellikler
+                </h2>
+
+                <div class="space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                        <div>
+                            <label for="kategori" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
+                                Ana Kategori <span class="text-red-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <select
+                                    id="kategori"
+                                    required
+                                    onchange="anaKategoriDegisti()"
+                                    class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 appearance-none cursor-pointer pr-10 transition-colors"
+                                >
+                                    <option value="" disabled selected>Ana Kategori Seçin</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="alt_kategori" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
+                                Alt Kategori <span class="text-red-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <select
+                                    id="alt_kategori"
+                                    required
+                                    disabled
+                                    onchange="altKategoriDegisti()"
+                                    class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 appearance-none cursor-pointer pr-10 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                                >
+                                    <option value="" disabled selected>Önce ana kategori seçin</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DİNAMİK ÖZELLİKLER BURAYA ÇİZİLİR -->
+                    <div id="dinamik-ozellikler-alani" class="hidden"></div>
+                </div>
+            </div>
+
+            <!-- BÖLÜM 2: TEMEL İLAN BİLGİLERİ -->
             <div class="bg-white rounded-md border border-slate-200 p-5 sm:p-6">
                 <h2 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider pb-3 mb-5 border-b border-slate-100 flex items-center gap-2">
                     <span class="w-1.5 h-4 bg-[#0f172a] inline-block rounded-xs"></span>
-                    İlan Bilgileri
+                    İlan Detayları
                 </h2>
 
                 <div class="space-y-5">
@@ -84,51 +139,26 @@
                                 required
                                 minlength="5"
                                 maxlength="100"
-                                placeholder="Örn: Temiz iPhone 13 Pro 256GB"
+                                placeholder="Örn: Kutulu iPhone 13 Pro 256GB — Takaslı"
                                 class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400 transition-colors"
                             >
                         </div>
 
                         <div>
-                            <label for="kategori" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
-                                Kategori <span class="text-red-600">*</span>
+                            <label for="deger" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
+                                Tahmini Takas Değeri (₺) <span class="text-red-600">*</span>
                             </label>
-                            <div class="relative">
-                                <select
-                                    id="kategori"
-                                    required
-                                    class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 appearance-none cursor-pointer pr-10 transition-colors"
-                                >
-                                    <option value="" disabled selected>Kategori Seçin</option>
-                                    <option value="Elektronik">Elektronik</option>
-                                    <option value="Giyim & Aksesuar">Giyim & Aksesuar</option>
-                                    <option value="Araç">Araç</option>
-                                    <option value="Ev & Yaşam">Ev & Yaşam</option>
-                                    <option value="Eğlence & Hobi">Eğlence & Hobi</option>
-                                    <option value="Diğer">Diğer</option>
-                                </select>
-                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
-                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path></svg>
-                                </div>
-                            </div>
+                            <input
+                                type="number"
+                                id="deger"
+                                min="50"
+                                step="1"
+                                inputmode="numeric"
+                                required
+                                placeholder="Örn: 3500 (En az 50 ₺)"
+                                class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-extrabold text-slate-950 placeholder-slate-400 transition-colors"
+                            >
                         </div>
-                    </div>
-
-                    <div>
-                        <label for="deger" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
-                            Tahmini Takas Değeri (₺) <span class="text-red-600">*</span>
-                        </label>
-                        <input
-                            type="number"
-                            id="deger"
-                            min="50"
-                            step="1"
-                            inputmode="numeric"
-                            required
-                            placeholder="Örn: 3500 (En az 50 ₺)"
-                            class="w-full md:w-1/2 bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-extrabold text-slate-950 placeholder-slate-400 transition-colors"
-                        >
-                        <p class="text-[11px] text-slate-500 font-medium mt-1.5">Ürününüzün piyasa değerini gerçekçi yazmanız daha hızlı takas teklifi almanızı sağlar.</p>
                     </div>
 
                     <div>
@@ -151,7 +181,7 @@
                 </div>
             </div>
 
-            <!-- BÖLÜM 2: GÖRSELLER -->
+            <!-- BÖLÜM 3: GÖRSELLER -->
             <div class="bg-white rounded-md border border-slate-200 p-5 sm:p-6">
                 <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
                     <h2 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
@@ -238,7 +268,7 @@
         let benimEmailim = "";
         let yoneticiMi = false;
         let limitDoldu = false;
-        let secilenDosyalar = []; // { file, previewUrl }
+        let secilenDosyalar = [];
 
         function guvenliMetin(str) {
             if (str === null || str === undefined) return '';
@@ -249,6 +279,38 @@
 
         function toggleMobileMenu() {
             document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function anaKategorileriDoldur() {
+            const select = document.getElementById('kategori');
+            if (!window.TrakasKategori) return;
+            const list = TrakasKategori.anaKategoriler();
+            let html = '<option value="" disabled selected>Ana Kategori Seçin</option>';
+            list.forEach(kat => {
+                html += `<option value="${guvenliMetin(kat)}">${guvenliMetin(kat)}</option>`;
+            });
+            select.innerHTML = html;
+        }
+
+        function anaKategoriDegisti() {
+            const anaKat = document.getElementById('kategori').value;
+            const altSelect = document.getElementById('alt_kategori');
+            const ozellikContainer = document.getElementById('dinamik-ozellikler-alani');
+
+            TrakasKategori.altKategoriSelectDoldur(altSelect, anaKat, null);
+
+            if (altSelect.value) {
+                TrakasKategori.formuCiz('dinamik-ozellikler-alani', anaKat, altSelect.value, {});
+            } else {
+                ozellikContainer.innerHTML = '';
+                ozellikContainer.classList.add('hidden');
+            }
+        }
+
+        function altKategoriDegisti() {
+            const anaKat = document.getElementById('kategori').value;
+            const altKat = document.getElementById('alt_kategori').value;
+            TrakasKategori.formuCiz('dinamik-ozellikler-alani', anaKat, altKat, {});
         }
 
         function aciklamaSayacGuncelle(el) {
@@ -309,6 +371,8 @@
 
         async function sayfayiBaslat() {
             try {
+                anaKategorileriDoldur();
+
                 const { data: { session } } = await _supabase.auth.getSession();
                 if (!session) {
                     window.location.href = 'giris.html';
@@ -319,7 +383,6 @@
                 yoneticiMi = (benimEmailim === YONETICI_EMAIL);
                 menuOlustur(session);
 
-                // Aktif ilan sayısını kontrol et
                 const { data: ilanlarim, error } = await _supabase
                     .from('ilanlar')
                     .select('durum')
@@ -494,18 +557,30 @@
                 return;
             }
 
-            const baslik = document.getElementById('baslik').value.trim();
             const kategori = document.getElementById('kategori').value;
+            const altKategori = document.getElementById('alt_kategori').value;
+            const baslik = document.getElementById('baslik').value.trim();
             const deger = Number(document.getElementById('deger').value);
             const aciklama = document.getElementById('aciklama').value.trim();
 
-            if (baslik.length < 5) {
-                modalAc("Eksik Başlık", "İlan başlığı en az 5 karakter olmalıdır.", "uyari");
+            if (!kategori) {
+                modalAc("Kategori Seçin", "Lütfen ana kategori seçin.", "uyari");
                 return;
             }
 
-            if (!kategori) {
-                modalAc("Kategori Seçin", "Lütfen ürününüze uygun bir kategori seçin.", "uyari");
+            if (!altKategori) {
+                modalAc("Alt Kategori Seçin", "Lütfen ürününüzün alt kategorisini seçin.", "uyari");
+                return;
+            }
+
+            const ozSonuc = TrakasKategori.ozellikleriTopla('dinamik-ozellikler-alani');
+            if (!ozSonuc.ok) {
+                modalAc("Eksik Ürün Özelliği", ozSonuc.hata, "uyari");
+                return;
+            }
+
+            if (baslik.length < 5) {
+                modalAc("Eksik Başlık", "İlan başlığı en az 5 karakter olmalıdır.", "uyari");
                 return;
             }
 
@@ -550,6 +625,8 @@
                     .insert([{
                         baslik,
                         kategori,
+                        alt_kategori: altKategori,
+                        ozellikler: ozSonuc.ozellikler,
                         deger,
                         aciklama,
                         resim_url: yuklenenUrller.join(','),
@@ -559,7 +636,7 @@
 
                 if (insertErr) throw insertErr;
 
-                modalAc("İlan Yayında", "İlanınız başarıyla yayınlandı. İlanlarım sayfasına yönlendiriliyorsunuz...", "basarili", () => {
+                modalAc("İlan Yayında", "İlanınız tüm özellikleriyle başarıyla yayınlandı. İlanlarım sayfasına yönlendiriliyorsunuz...", "basarili", () => {
                     window.location.href = 'ilanlarim.html';
                 });
 
