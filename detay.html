@@ -110,14 +110,23 @@
                 </div>
 
                 <!-- AKSİYON BUTONLARI -->
-                <div id="aksiyon-alani" class="mt-auto pt-4 border-t border-slate-200 flex gap-2.5 opacity-0 transition-opacity duration-300">
-                    <button id="detay-kalp-btn" onclick="favoriTetikleDetay()" class="kalp-btn-detay w-13 min-w-[52px] min-h-[48px] flex-shrink-0 bg-white border border-slate-300 text-slate-500 rounded flex items-center justify-center hover:bg-slate-50 hover:text-red-600 transition-colors focus:outline-none cursor-pointer">
-                        <svg id="detay-kalp-ikon" class="w-5 h-5 text-gray-400 transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
-                    </button>
+                <div id="aksiyon-alani" class="mt-auto pt-4 border-t border-slate-200 flex flex-col gap-2.5 opacity-0 transition-opacity duration-300">
+                    <div class="flex gap-2.5">
+                        <button id="detay-kalp-btn" onclick="favoriTetikleDetay()" class="kalp-btn-detay w-13 min-w-[52px] min-h-[48px] flex-shrink-0 bg-white border border-slate-300 text-slate-500 rounded flex items-center justify-center hover:bg-slate-50 hover:text-red-600 transition-colors focus:outline-none cursor-pointer" title="Favorilere Ekle">
+                            <svg id="detay-kalp-ikon" class="w-5 h-5 text-gray-400 transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </button>
 
-                    <button id="teklif-btn" onclick="teklifHazirlaModalAc()" class="flex-grow bg-[#facc15] hover:bg-[#eab308] text-[#0b1120] py-3.5 min-h-[48px] rounded font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors flex justify-center items-center gap-2 cursor-pointer">
-                        Takas Teklifi Gönder
-                    </button>
+                        <button id="teklif-btn" onclick="teklifHazirlaModalAc()" class="flex-grow bg-[#facc15] hover:bg-[#eab308] text-[#0b1120] py-3.5 min-h-[48px] rounded font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors flex justify-center items-center gap-2 cursor-pointer">
+                            Takas Teklifi Gönder
+                        </button>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button id="sikayet-btn" onclick="sikayetModalAc()" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 hover:text-red-600 uppercase tracking-wider py-1 transition-colors cursor-pointer">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg>
+                            <span id="sikayet-btn-metin">İlanı Şikayet Et</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div id="kendi-ilanin-uyarisi" class="mt-auto pt-4 border-t border-slate-200 hidden">
@@ -200,6 +209,55 @@
         </div>
     </div>
 
+    <!-- ŞİKAYET ET MODALI -->
+    <div id="sikayet-modal" class="hidden fixed inset-0 z-[1000] flex items-center justify-center px-4 py-4">
+        <div class="absolute inset-0 bg-slate-950/85" onclick="sikayetModalKapat()"></div>
+        <div id="sikayet-modal-kutu" class="relative bg-white rounded-md shadow-2xl w-full max-w-md max-h-[90dvh] overflow-y-auto transform scale-95 opacity-0 transition-all duration-200 border border-slate-300">
+
+            <div class="bg-[#0f172a] px-5 py-4 flex items-center justify-between border-b border-slate-800">
+                <div>
+                    <span class="text-[10px] font-extrabold text-red-400 uppercase tracking-wider">Güvenlik Bildirimi</span>
+                    <h3 class="text-base font-extrabold text-white tracking-tight mt-0.5">İlanı Şikayet Et</h3>
+                </div>
+                <button type="button" onclick="sikayetModalKapat()" class="text-slate-400 hover:text-white p-1.5 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form onsubmit="sikayetGonder(event)" class="p-5 space-y-4">
+                <div>
+                    <label for="sikayet-sebep" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Şikayet Sebebi <span class="text-red-600">*</span></label>
+                    <div class="relative">
+                        <select id="sikayet-sebep" required class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-bold text-slate-900 appearance-none cursor-pointer pr-10">
+                            <option value="" disabled selected>Bir sebep seçin</option>
+                            <option value="Sahte veya troll ilan">Sahte veya troll ilan</option>
+                            <option value="Yanıltıcı fotoğraf / bilgi">Yanıltıcı fotoğraf veya bilgi</option>
+                            <option value="Uygunsuz veya yasaklı ürün">Uygunsuz veya yasaklı ürün</option>
+                            <option value="Dolandırıcılık şüphesi">Dolandırıcılık şüphesi</option>
+                            <option value="Spam / tekrar ilan">Spam veya tekrar ilan</option>
+                            <option value="Diğer">Diğer</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="sikayet-detay" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Ek Açıklama <span class="text-slate-400 font-medium normal-case">(İsteğe bağlı)</span></label>
+                    <textarea id="sikayet-detay" rows="3" maxlength="300" placeholder="Kısa bir not ekleyebilirsiniz..." class="w-full bg-slate-50 border border-slate-300 p-3 rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-medium text-slate-900 placeholder-slate-400 resize-none transition-colors"></textarea>
+                </div>
+
+                <div class="flex gap-2.5 pt-2">
+                    <button type="button" onclick="sikayetModalKapat()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-4 py-3.5 min-h-[46px] rounded transition-colors uppercase text-xs tracking-wider border border-slate-200 cursor-pointer">İptal</button>
+                    <button type="submit" id="final-sikayet-btn" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-extrabold px-4 py-3.5 min-h-[46px] rounded transition-colors uppercase text-xs tracking-wider flex justify-center items-center gap-2 cursor-pointer">
+                        Bildirimi Gönder
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         const supabaseUrl = 'https://ivnazhfahtjcdspclkis.supabase.co';
         const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2bmF6aGZhaHRqY2RzcGNsa2lzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMyMTgxNzEsImV4cCI6MjA4ODc5NDE3MX0.Z2bKgccAQX8dgex99cQL-GLpTYU1vhb-0BqWiuIMhxU';
@@ -212,6 +270,7 @@
         let ilanVerisi = null;
         let resimDizisi = [];
         let isFavoriMi = false;
+        let sikayetEdildiMi = false;
 
         async function sayfaYukle() {
             if (!ilanId) { window.location.href = 'index.html'; return; }
@@ -231,6 +290,15 @@
             if (aktifSession) {
                 const { data: favData } = await _supabase.from('favoriler').select('id').eq('ilan_id', ilanId).eq('kullanici_email', aktifSession.user.email);
                 if (favData && favData.length > 0) isFavoriMi = true;
+
+                if (aktifSession.user.email !== ilanVerisi.sahip_email) {
+                    const { data: sikayetData } = await _supabase
+                        .from('sikayetler')
+                        .select('id')
+                        .eq('ilan_id', ilanId)
+                        .eq('sikayet_eden_email', aktifSession.user.email);
+                    if (sikayetData && sikayetData.length > 0) sikayetEdildiMi = true;
+                }
             }
 
             ekraniDoldur();
@@ -368,6 +436,7 @@
             } else {
                 document.getElementById('aksiyon-alani').classList.remove('opacity-0');
                 kalpGorselGuncelle();
+                if (sikayetEdildiMi) sikayetButonuKilitle();
             }
         }
 
@@ -427,6 +496,79 @@
                 ikon.classList.add('text-gray-400');
                 ikon.setAttribute('fill', 'none');
                 btn.classList.remove('border-red-300', 'bg-red-50');
+            }
+        }
+
+        // --- ŞİKAYET ET İŞLEMLERİ ---
+        function sikayetButonuKilitle() {
+            const btn = document.getElementById('sikayet-btn');
+            const metin = document.getElementById('sikayet-btn-metin');
+            btn.disabled = true;
+            btn.className = "inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider py-1 cursor-not-allowed";
+            metin.innerText = "Şikayetiniz İletildi ✓";
+        }
+
+        function sikayetModalAc() {
+            if (!aktifSession) {
+                modalAc("Giriş Gerekli", "İlanı şikayet etmek için giriş yapmanız gerekiyor.", "uyari", true, () => window.location.href = 'giris.html');
+                document.getElementById('modal-btn-ana').innerText = "Giriş Yap";
+                return;
+            }
+
+            if (sikayetEdildiMi) return;
+
+            document.getElementById('sikayet-sebep').value = "";
+            document.getElementById('sikayet-detay').value = "";
+            document.getElementById('sikayet-modal').classList.remove('hidden');
+            setTimeout(() => { document.getElementById('sikayet-modal-kutu').classList.remove('scale-95', 'opacity-0'); }, 10);
+        }
+
+        function sikayetModalKapat() {
+            document.getElementById('sikayet-modal-kutu').classList.add('scale-95', 'opacity-0');
+            setTimeout(() => { document.getElementById('sikayet-modal').classList.add('hidden'); }, 200);
+        }
+
+        async function sikayetGonder(event) {
+            event.preventDefault();
+            const sebep = document.getElementById('sikayet-sebep').value;
+            const detay = document.getElementById('sikayet-detay').value.trim();
+
+            if (!sebep) return;
+
+            const btn = document.getElementById('final-sikayet-btn');
+            btn.disabled = true;
+            btn.innerText = "Gönderiliyor...";
+
+            try {
+                const { error } = await _supabase.from('sikayetler').insert([{
+                    ilan_id: Number(ilanId),
+                    sikayet_eden_email: aktifSession.user.email,
+                    sebep: sebep,
+                    detay: detay || null
+                }]);
+
+                if (error) {
+                    if (error.code === '23505') {
+                        sikayetEdildiMi = true;
+                        sikayetButonuKilitle();
+                        sikayetModalKapat();
+                        modalAc("Zaten Bildirildi", "Bu ilanı daha önce şikayet ettiniz. İnceleme listemize alındı.", "uyari");
+                        return;
+                    }
+                    throw error;
+                }
+
+                sikayetEdildiMi = true;
+                sikayetButonuKilitle();
+                sikayetModalKapat();
+                modalAc("Bildiriminiz Alındı", "Şikayetiniz ekibimize iletildi. İlan en kısa sürede incelenecektir.", "basarili");
+
+            } catch (err) {
+                console.error("Şikayet hatası:", err);
+                modalAc("Hata", "Bildirim gönderilemedi: " + err.message, "hata");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Bildirimi Gönder";
             }
         }
 
@@ -526,6 +668,7 @@
         function modalAc(baslik, mesaj, tip, isIptal = false, onayFonk = null) {
             document.getElementById('modal-baslik').innerText = baslik;
             document.getElementById('modal-mesaj').innerText = mesaj;
+            document.getElementById('modal-btn-ana').innerText = "Tamam";
             modalOnayFonk = onayFonk;
             document.getElementById('ozel-modal').classList.remove('hidden');
             setTimeout(() => { document.getElementById('ozel-modal-kutu').classList.remove('scale-95', 'opacity-0'); }, 10);
