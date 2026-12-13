@@ -10,6 +10,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="kategoriler.js"></script>
+    <script src="konumlar.js"></script>
     <style>
         body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
         ::-webkit-scrollbar { width: 6px; height: 4px; }
@@ -39,7 +40,7 @@
                     Yeni İlan Ver <span class="text-[#facc15]">.</span>
                 </h1>
                 <p class="text-slate-400 font-medium text-xs sm:text-sm mt-1">
-                    Kategori ve ürün detaylarını eksiksiz gir, doğru alıcılardan hızlıca teklif al.
+                    Kategori, konum ve ürün detaylarını eksiksiz gir, doğru alıcılardan hızlıca teklif al.
                 </p>
             </div>
             <a href="index.html" class="w-fit text-xs font-bold text-slate-300 hover:text-white uppercase tracking-wider flex items-center gap-1.5 transition-colors">
@@ -181,11 +182,76 @@
                 </div>
             </div>
 
-            <!-- BÖLÜM 3: GÖRSELLER -->
+            <!-- BÖLÜM 3: KONUM VE TESLİMAT -->
+            <div class="bg-white rounded-md border border-slate-200 p-5 sm:p-6">
+                <h2 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider pb-3 mb-5 border-b border-slate-100 flex items-center gap-2">
+                    <span class="w-1.5 h-4 bg-[#facc15] inline-block rounded-xs"></span>
+                    Konum ve Teslimat Tercihi
+                </h2>
+
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                        <div>
+                            <label for="sehir" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
+                                İl <span class="text-red-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <select
+                                    id="sehir"
+                                    required
+                                    class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 appearance-none cursor-pointer pr-10 transition-colors"
+                                >
+                                    <option value="" disabled selected>Şehir Seçin</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="ilce" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
+                                İlçe <span class="text-red-600">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="ilce"
+                                required
+                                minlength="2"
+                                maxlength="40"
+                                placeholder="Örn: Nilüfer, Kadıköy, Çankaya"
+                                class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400 transition-colors"
+                            >
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="teslimat_tipi" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
+                            Takas / Teslimat Şekli <span class="text-red-600">*</span>
+                        </label>
+                        <div class="relative md:w-1/2">
+                            <select
+                                id="teslimat_tipi"
+                                required
+                                onchange="teslimatAciklamaGuncelle()"
+                                class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 appearance-none cursor-pointer pr-10 transition-colors"
+                            ></select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                        </div>
+                        <p id="teslimat-not" class="text-[11px] text-slate-500 font-medium mt-1.5">
+                            Aynı şehirde AVM, metro çıkışı veya işlek bir kafe gibi kamuya açık noktada elden takas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BÖLÜM 4: GÖRSELLER -->
             <div class="bg-white rounded-md border border-slate-200 p-5 sm:p-6">
                 <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
                     <h2 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                        <span class="w-1.5 h-4 bg-[#facc15] inline-block rounded-xs"></span>
+                        <span class="w-1.5 h-4 bg-[#0f172a] inline-block rounded-xs"></span>
                         Ürün Görselleri <span class="text-red-600">*</span>
                     </h2>
                     <span id="gorsel-sayac" class="text-[11px] font-bold text-slate-500">0 / 8 fotoğraf</span>
@@ -292,6 +358,25 @@
             select.innerHTML = html;
         }
 
+        function konumAlanlariniDoldur() {
+            if (!window.TrakasKonum) return;
+            TrakasKonum.sehirSelectDoldur(document.getElementById('sehir'), '', 'Şehir Seçin', true);
+            TrakasKonum.teslimatSelectDoldur(document.getElementById('teslimat_tipi'), 'Yüz Yüze');
+            teslimatAciklamaGuncelle();
+        }
+
+        function teslimatAciklamaGuncelle() {
+            const secim = document.getElementById('teslimat_tipi').value;
+            const notEl = document.getElementById('teslimat-not');
+            if (secim === 'Yüz Yüze veya Kargo') {
+                notEl.className = "text-[11px] text-amber-700 font-semibold mt-1.5";
+                notEl.innerText = "Not: Trakas kargo aracılığı veya ödeme güvencesi sunmaz. Şehir dışı gönderimler tarafların sorumluluğundadır.";
+            } else {
+                notEl.className = "text-[11px] text-slate-500 font-medium mt-1.5";
+                notEl.innerText = "Aynı şehirde AVM, metro çıkışı veya işlek bir kafe gibi kamuya açık noktada elden takas.";
+            }
+        }
+
         function anaKategoriDegisti() {
             const anaKat = document.getElementById('kategori').value;
             const altSelect = document.getElementById('alt_kategori');
@@ -372,6 +457,7 @@
         async function sayfayiBaslat() {
             try {
                 anaKategorileriDoldur();
+                konumAlanlariniDoldur();
 
                 const { data: { session } } = await _supabase.auth.getSession();
                 if (!session) {
@@ -562,6 +648,11 @@
             const baslik = document.getElementById('baslik').value.trim();
             const deger = Number(document.getElementById('deger').value);
             const aciklama = document.getElementById('aciklama').value.trim();
+            const sehir = document.getElementById('sehir').value;
+            const ilce = window.TrakasKonum
+                ? TrakasKonum.ilceTemizle(document.getElementById('ilce').value)
+                : document.getElementById('ilce').value.trim();
+            const teslimatTipi = document.getElementById('teslimat_tipi').value || 'Yüz Yüze';
 
             if (!kategori) {
                 modalAc("Kategori Seçin", "Lütfen ana kategori seçin.", "uyari");
@@ -591,6 +682,16 @@
 
             if (aciklama.length < 15) {
                 modalAc("Kısa Açıklama", "Ürün açıklaması en az 15 karakter olmalıdır.", "uyari");
+                return;
+            }
+
+            if (!sehir) {
+                modalAc("Şehir Seçin", "Lütfen ürünün bulunduğu ili seçin.", "uyari");
+                return;
+            }
+
+            if (ilce.length < 2) {
+                modalAc("İlçe Eksik", "Lütfen ürünün bulunduğu ilçeyi yazın.", "uyari");
                 return;
             }
 
@@ -629,6 +730,9 @@
                         ozellikler: ozSonuc.ozellikler,
                         deger,
                         aciklama,
+                        sehir,
+                        ilce,
+                        teslimat_tipi: teslimatTipi,
                         resim_url: yuklenenUrller.join(','),
                         sahip_email: benimEmailim,
                         durum: 'Aktif'
@@ -636,7 +740,7 @@
 
                 if (insertErr) throw insertErr;
 
-                modalAc("İlan Yayında", "İlanınız tüm özellikleriyle başarıyla yayınlandı. İlanlarım sayfasına yönlendiriliyorsunuz...", "basarili", () => {
+                modalAc("İlan Yayında", "İlanınız konum ve ürün özellikleriyle başarıyla yayınlandı. İlanlarım sayfasına yönlendiriliyorsunuz...", "basarili", () => {
                     window.location.href = 'ilanlarim.html';
                 });
 
