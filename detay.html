@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="kategoriler.js"></script>
     <style>
         body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
         ::-webkit-scrollbar { width: 6px; height: 5px; }
@@ -66,6 +67,7 @@
                 <div id="detay-alani" class="opacity-0 transition-opacity duration-300">
                     <div class="flex flex-wrap items-center gap-2 mb-3">
                         <span id="ilan-kategori" class="bg-[#0f172a] text-[#facc15] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-sm">Yükleniyor...</span>
+                        <span id="ilan-alt-kategori" class="hidden bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-sm"></span>
                         <span id="vitrin-rozet" class="hidden bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-sm">★ Vitrin İlanı</span>
                     </div>
 
@@ -79,6 +81,9 @@
                         </div>
                         <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider bg-slate-800/80 px-2.5 py-1 rounded-sm">Takasa Açık</span>
                     </div>
+
+                    <!-- DİNAMİK ÜRÜN ÖZELLİKLERİ TABLOSU (VARSA OTOMATİK ÇİZİLİR) -->
+                    <div id="ozellikler-tablosu-alani"></div>
 
                     <!-- TAKAS TERCİHİ (VARSA) -->
                     <div id="takas-tercihi-kutu" class="hidden bg-slate-50 border border-slate-200 rounded p-3.5 mb-5">
@@ -404,8 +409,20 @@
             document.getElementById('ilan-kategori').innerText = ilanVerisi.kategori || "Diğer";
             document.getElementById('ilan-no').innerText = "İlan #" + ilanVerisi.id;
 
+            if (ilanVerisi.alt_kategori && ilanVerisi.alt_kategori.trim() !== "") {
+                const altEl = document.getElementById('ilan-alt-kategori');
+                altEl.innerText = ilanVerisi.alt_kategori;
+                altEl.classList.remove('hidden');
+            }
+
             if (ilanVerisi.vitrin_bitis && new Date(ilanVerisi.vitrin_bitis).getTime() > Date.now()) {
                 document.getElementById('vitrin-rozet').classList.remove('hidden');
+            }
+
+            // Ürün Özellikleri tablosu
+            const ozellikAlani = document.getElementById('ozellikler-tablosu-alani');
+            if (ozellikAlani && window.TrakasKategori) {
+                ozellikAlani.innerHTML = TrakasKategori.detayTablosuHtml(ilanVerisi);
             }
 
             if (ilanVerisi.takas_tercihi && ilanVerisi.takas_tercihi.trim() !== "") {
