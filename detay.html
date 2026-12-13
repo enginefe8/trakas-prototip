@@ -10,6 +10,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="kategoriler.js"></script>
+    <script src="konumlar.js"></script>
     <style>
         body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
         ::-webkit-scrollbar { width: 6px; height: 5px; }
@@ -74,12 +75,44 @@
                     <h1 id="ilan-baslik" class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-950 tracking-tight leading-snug mb-5">Yükleniyor...</h1>
 
                     <!-- FİYAT KUTUSU -->
-                    <div class="bg-[#0f172a] border border-slate-800 rounded p-4 mb-5 flex items-center justify-between gap-4">
+                    <div class="bg-[#0f172a] border border-slate-800 rounded p-4 mb-4 flex items-center justify-between gap-4">
                         <div>
                             <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Tahmini Takas Değeri</p>
                             <span id="ilan-deger" class="text-2xl sm:text-3xl font-black text-[#facc15] tracking-tight">-- ₺</span>
                         </div>
                         <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider bg-slate-800/80 px-2.5 py-1 rounded-sm">Takasa Açık</span>
+                    </div>
+
+                    <!-- KONUM VE TESLİMAT BANDI -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
+                        <div class="flex items-center gap-2.5 bg-slate-50 border border-slate-200 rounded px-3.5 py-2.5">
+                            <svg class="w-4 h-4 text-[#0f172a] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <div class="min-w-0">
+                                <p class="text-[9px] font-extrabold text-slate-400 uppercase tracking-wider">Konum</p>
+                                <p id="ilan-konum" class="text-xs font-extrabold text-slate-900 truncate">Belirtilmemiş</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2.5 bg-slate-50 border border-slate-200 rounded px-3.5 py-2.5">
+                            <svg class="w-4 h-4 text-[#0f172a] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                            </svg>
+                            <div class="min-w-0">
+                                <p class="text-[9px] font-extrabold text-slate-400 uppercase tracking-wider">Teslimat Şekli</p>
+                                <p id="ilan-teslimat" class="text-xs font-extrabold text-slate-900 truncate">Yüz Yüze</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KARGO GÜVENLİK UYARISI (SADECE KARGO AÇIK İLANLARDA GÖRÜNÜR) -->
+                    <div id="kargo-uyari-kutusu" class="hidden bg-amber-50 border border-amber-200 rounded px-3.5 py-2.5 mb-5 flex items-start gap-2">
+                        <svg class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        <p class="text-[11px] font-semibold text-amber-900 leading-snug">
+                            Trakas kargo aracılığı veya ödeme güvencesi sunmaz. Şehir dışı gönderimler tarafların sorumluluğundadır; yüksek değerli ürünlerde yüz yüze buluşma önerilir.
+                        </p>
                     </div>
 
                     <!-- DİNAMİK ÜRÜN ÖZELLİKLERİ TABLOSU (VARSA OTOMATİK ÇİZİLİR) -->
@@ -417,6 +450,22 @@
 
             if (ilanVerisi.vitrin_bitis && new Date(ilanVerisi.vitrin_bitis).getTime() > Date.now()) {
                 document.getElementById('vitrin-rozet').classList.remove('hidden');
+            }
+
+            // Konum ve Teslimat Şekli
+            const konumYazi = (window.TrakasKonum && TrakasKonum.konumMetni)
+                ? TrakasKonum.konumMetni(ilanVerisi)
+                : [ilanVerisi.sehir, ilanVerisi.ilce].filter(Boolean).join(' / ');
+            document.getElementById('ilan-konum').innerText = konumYazi || "Belirtilmemiş";
+
+            const teslimatTipi = ilanVerisi.teslimat_tipi || "Yüz Yüze";
+            const teslimatEtiket = (window.TrakasKonum && TrakasKonum.teslimatBilgi)
+                ? TrakasKonum.teslimatBilgi(teslimatTipi).label
+                : teslimatTipi;
+            document.getElementById('ilan-teslimat').innerText = teslimatEtiket;
+
+            if (teslimatTipi === 'Yüz Yüze veya Kargo') {
+                document.getElementById('kargo-uyari-kutusu').classList.remove('hidden');
             }
 
             // Ürün Özellikleri tablosu
