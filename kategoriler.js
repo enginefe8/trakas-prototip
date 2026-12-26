@@ -1,5 +1,5 @@
 /* =========================================================================
-   TRAKAS — MERKEZİ KATEGORİ, ALT KATEGORİ VE DİNAMİK ÖZELLİK MOTORU
+   TRAKAS — MERKEZİ KATEGORİ, ALT KATEGORİ VE BAĞIMLI MARKA/MODEL MOTORU
    Tüm sayfalar (ilan-ver, ilan-duzenle, detay, index) bu dosyayı kullanır.
    ========================================================================= */
 
@@ -29,19 +29,227 @@
     ];
 
     const CINSIYET = ['Erkek', 'Kadın', 'Unisex'];
-
     const BEDEN_UST = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', 'Standart'];
     const BEDEN_ALT = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '28', '30', '32', '34', '36', '38', '40', '42'];
     const AYAKKABI_NO = ['35', '36', '37', '38', '39', '40', '40.5', '41', '42', '42.5', '43', '44', '45', '46', '47'];
+
+    // --- MARKA -> MODEL SÖZLÜKLERİ ---
+
+    const MODELLER_TELEFON = {
+        'Apple': ['iPhone 17 Pro Max', 'iPhone 17 Pro', 'iPhone 17 Air', 'iPhone 17', 'iPhone 16 Pro Max', 'iPhone 16 Pro', 'iPhone 16 Plus', 'iPhone 16', 'iPhone 16e', 'iPhone 15 Pro Max', 'iPhone 15 Pro', 'iPhone 15 Plus', 'iPhone 15', 'iPhone 14 Pro Max', 'iPhone 14 Pro', 'iPhone 14 Plus', 'iPhone 14', 'iPhone 13 Pro Max', 'iPhone 13 Pro', 'iPhone 13', 'iPhone 13 Mini', 'iPhone 12 Pro Max', 'iPhone 12 Pro', 'iPhone 12', 'iPhone 11', 'iPhone SE (3. Nesil)'],
+        'Samsung': ['Galaxy S26 Ultra', 'Galaxy S26+', 'Galaxy S26', 'Galaxy S25 Ultra', 'Galaxy S25+', 'Galaxy S25', 'Galaxy S24 Ultra', 'Galaxy S24+', 'Galaxy S24', 'Galaxy S24 FE', 'Galaxy S23 Ultra', 'Galaxy S23', 'Galaxy S23 FE', 'Galaxy S22', 'Galaxy Z Fold 6', 'Galaxy Z Flip 6', 'Galaxy A56', 'Galaxy A55', 'Galaxy A54', 'Galaxy A35', 'Galaxy A25', 'Galaxy A15', 'Galaxy M34'],
+        'Xiaomi': ['Xiaomi 15 Ultra', 'Xiaomi 15', 'Xiaomi 14 Ultra', 'Xiaomi 14', 'Xiaomi 14T Pro', 'Xiaomi 14T', 'Xiaomi 13T Pro', 'Xiaomi 13T', 'Redmi Note 14 Pro+', 'Redmi Note 14 Pro', 'Redmi Note 14', 'Redmi Note 13 Pro+', 'Redmi Note 13 Pro', 'Redmi Note 13', 'Redmi Note 12 Pro', 'Redmi 14C', 'Redmi 13C'],
+        'Huawei': ['Pura 70 Ultra', 'Pura 70 Pro', 'Pura 70', 'Mate 60 Pro', 'P60 Pro', 'P50 Pro', 'Nova 12s', 'Nova 12i', 'Nova 11', 'Nova Y91'],
+        'Oppo': ['Reno 12 Pro', 'Reno 12', 'Reno 11 F', 'Reno 11', 'Find X7 Ultra', 'A78', 'A60', 'A58', 'A38'],
+        'Realme': ['GT 6', 'GT 6T', '12 Pro+', '12 Pro', '12+', '11 Pro', 'C67', 'C65', 'C55', 'C53'],
+        'Honor': ['Magic 7 Pro', 'Magic 6 Pro', 'Honor 200 Pro', 'Honor 200', 'Honor 90', 'X9b', 'X8b', 'X7b'],
+        'Poco': ['F6 Pro', 'F6', 'F5 Pro', 'F5', 'X7 Pro', 'X6 Pro', 'X6', 'X5 Pro', 'M6 Pro', 'C65'],
+        'OnePlus': ['OnePlus 13', 'OnePlus 12', 'OnePlus 12R', 'OnePlus 11', 'Nord 4', 'Nord 3', 'Nord CE 4'],
+        'Nothing': ['Phone (3)', 'Phone (2a) Plus', 'Phone (2a)', 'Phone (2)', 'Phone (1)', 'CMF Phone 1'],
+        'Vivo': ['X100 Pro', 'V40', 'V30', 'V29', 'Y36', 'Y28', 'Y27'],
+        'Tecno': ['Camon 30 Pro', 'Camon 30', 'Camon 20 Pro', 'Pova 6 Pro', 'Spark 20 Pro+', 'Spark 20'],
+        'General Mobile': ['GM Phoenix 5G', 'GM 24 Pro', 'GM 23', 'GM 23 SE', 'GM 22 Plus']
+    };
+
+    const MODELLER_BILGISAYAR = {
+        'Apple': ['MacBook Air M4', 'MacBook Air M3', 'MacBook Air M2', 'MacBook Air M1', 'MacBook Pro M4', 'MacBook Pro M3', 'MacBook Pro M2', 'MacBook Pro M1', 'iPad Pro', 'iPad Air', 'iPad (10. Nesil)', 'iPad Mini', 'iMac', 'Mac Mini'],
+        'Asus': ['ROG Strix', 'ROG Zephyrus', 'TUF Gaming A15', 'TUF Gaming F15', 'Zenbook', 'Vivobook', 'ExpertBook', 'TUF Gaming Monitör'],
+        'Lenovo': ['Legion Pro', 'Legion 5', 'LOQ', 'IdeaPad Gaming 3', 'IdeaPad Slim', 'ThinkPad', 'Yoga', 'Tab P11 / P12', 'Tab M11'],
+        'HP': ['Victus 16', 'Victus 15', 'Omen', 'Pavilion', 'Envy', 'Spectre', 'ProBook', 'EliteBook'],
+        'Dell': ['XPS 13 / 15', 'Alienware', 'G15 Gaming', 'Inspiron', 'Latitude', 'Vostro', 'UltraSharp Monitör'],
+        'MSI': ['Katana', 'Cyborg', 'Thin GF63', 'Pulse', 'Raider', 'Stealth', 'Modern', 'Prestige'],
+        'Acer': ['Nitro 16', 'Nitro 5', 'Nitro V15', 'Predator Helios', 'Aspire 5', 'Aspire 3', 'Swift'],
+        'Monster': ['Abra A5', 'Abra A7', 'Tulpar T5', 'Tulpar T7', 'Semruk', 'Huma'],
+        'Casper': ['Excalibur G770', 'Excalibur G870', 'Excalibur G911', 'Nirvana X600', 'Nirvana C550', 'Nirvana C370', 'Via Tablet'],
+        'Huawei': ['MateBook D16', 'MateBook D15', 'MateBook D14', 'MateBook 14', 'MateBook X Pro', 'MatePad Pro', 'MatePad 11.5', 'MatePad SE'],
+        'Samsung': ['Galaxy Tab S10 Ultra', 'Galaxy Tab S10+', 'Galaxy Tab S9', 'Galaxy Tab S9 FE', 'Galaxy Tab A9+', 'Galaxy Tab A9', 'Galaxy Book', 'Odyssey Monitör'],
+        'LG': ['UltraGear Monitör', 'UltraWide Monitör', 'LG Gram'],
+        'Microsoft': ['Surface Pro', 'Surface Laptop', 'Surface Go'],
+        'Logitech': ['G Pro X Superlight', 'G502', 'G305', 'MX Master 3S', 'MX Keys', 'G29 / G923'],
+        'Razer': ['Blade 15 / 16', 'DeathAdder V3', 'Viper V3', 'BlackWidow', 'Huntsman']
+    };
+
+    const MODELLER_KONSOL = {
+        'Sony PlayStation': ['PS5 Pro', 'PS5 Slim (Diskli)', 'PS5 Slim (Digital)', 'PS5 (Standart)', 'PS5 (Digital)', 'PS4 Pro', 'PS4 Slim', 'PS4', 'PlayStation Portal', 'PS VR2', 'DualSense Kontrolcü'],
+        'Microsoft Xbox': ['Xbox Series X', 'Xbox Series S (1TB)', 'Xbox Series S (512GB)', 'Xbox One X', 'Xbox One S', 'Xbox Wireless Controller'],
+        'Nintendo': ['Switch 2', 'Switch OLED', 'Switch (V2)', 'Switch Lite', 'Pro Controller / Joy-Con'],
+        'Steam / Valve': ['Steam Deck OLED', 'Steam Deck LCD'],
+        'Asus ROG': ['ROG Ally X', 'ROG Ally Z1 Extreme', 'ROG Ally Z1'],
+        'Logitech': ['G29 Direksiyon Seti', 'G923 Direksiyon Seti', 'G Pro X', 'G733'],
+        'Razer': ['Kishi', 'Wolverine', 'BlackShark V2', 'Kraken'],
+        'SteelSeries': ['Arctis Nova Pro', 'Arctis Nova 7', 'Apex Pro', 'Aerox / Rival'],
+        'HyperX': ['Cloud III', 'Cloud II', 'Cloud Alpha', 'QuadCast']
+    };
+
+    const MODELLER_KULAKLIK = {
+        'Apple': ['AirPods 4', 'AirPods 4 (ANC)', 'AirPods Pro 2', 'AirPods Pro', 'AirPods 3', 'AirPods 2', 'AirPods Max'],
+        'Samsung': ['Galaxy Buds 3 Pro', 'Galaxy Buds 3', 'Galaxy Buds 2 Pro', 'Galaxy Buds 2', 'Galaxy Buds FE'],
+        'Sony': ['WH-1000XM5', 'WH-1000XM4', 'WF-1000XM5', 'WH-CH720N', 'WH-CH520', 'LinkBuds S', 'SRS-XB Hoparlör'],
+        'JBL': ['Tune 520BT', 'Tune 510BT', 'Tune 720BT', 'Tune Beam / Flex', 'Flip 6', 'Charge 5', 'Go 4 / Go 3', 'Clip 5 / Clip 4', 'Xtreme 4 / 3', 'PartyBox'],
+        'Marshall': ['Major V', 'Major IV', 'Minor IV / III', 'Emberton II', 'Acton III', 'Stanmore III'],
+        'Beats': ['Studio Pro', 'Studio 3', 'Solo 4', 'Solo 3', 'Studio Buds+', 'Fit Pro'],
+        'Bose': ['QuietComfort Ultra', 'QuietComfort 45', 'SoundLink Flex', 'SoundLink Revolve'],
+        'Anker Soundcore': ['Space One', 'Q30', 'Q20i', 'Liberty 4 NC', 'R50i', 'Motion+ / Motion Boom'],
+        'Sennheiser': ['Momentum 4', 'Accentum', 'HD 450BT', 'CX Plus'],
+        'Xiaomi': ['Redmi Buds 5 Pro', 'Redmi Buds 5', 'Redmi Buds 4 Pro', 'Redmi Buds 4 Lite'],
+        'Huawei': ['FreeBuds Pro 3', 'FreeBuds 6i', 'FreeBuds 5i', 'FreeBuds SE 2', 'FreeClip'],
+        'HyperX': ['Cloud III', 'Cloud II', 'Cloud Alpha', 'Cloud Stinger'],
+        'Razer': ['BlackShark V2 Pro', 'BlackShark V2 X', 'Barracuda X', 'Kraken V3'],
+        'SteelSeries': ['Arctis Nova Pro', 'Arctis Nova 7', 'Arctis Nova 1', 'Arctis 7+']
+    };
+
+    const MODELLER_SAAT = {
+        'Apple': ['Watch Ultra 2', 'Watch Ultra', 'Watch Series 10', 'Watch Series 9', 'Watch Series 8', 'Watch Series 7', 'Watch SE (2. Nesil)', 'Watch SE'],
+        'Samsung': ['Galaxy Watch Ultra', 'Galaxy Watch 7', 'Galaxy Watch 6 Classic', 'Galaxy Watch 6', 'Galaxy Watch 5 Pro', 'Galaxy Watch 5', 'Galaxy Watch 4', 'Galaxy Fit 3'],
+        'Huawei': ['Watch GT 5 Pro', 'Watch GT 5', 'Watch GT 4', 'Watch GT 3 Pro', 'Watch GT 3', 'Watch Fit 3', 'Watch Fit 2', 'Watch Ultimate', 'Band 9'],
+        'Xiaomi': ['Watch S3', 'Watch 2 Pro', 'Watch 2', 'Redmi Watch 4', 'Redmi Watch 3', 'Smart Band 9', 'Smart Band 8'],
+        'Garmin': ['Fenix 8 / 7', 'Forerunner 965', 'Forerunner 265 / 255', 'Instinct 2', 'Venu 3', 'Epix'],
+        'Amazfit': ['GTR 4', 'GTS 4', 'T-Rex 3 / 2', 'Balance', 'Active', 'Bip 5'],
+        'Honor': ['Watch 4', 'Watch GS 3', 'Band 9'],
+        'Oppo': ['Watch X', 'Watch Free', 'Band 2']
+    };
+
+    const MODELLER_KAMERA_TV = {
+        'Sony': ['A7 IV', 'A7 III', 'A6700', 'A6400', 'A6000', 'ZV-E10', 'ZV-1', 'Bravia TV'],
+        'Canon': ['EOS R50', 'EOS R10', 'EOS R6', 'EOS M50 Mark II', 'EOS 250D', 'EOS 2000D', 'EOS 90D', 'PowerShot G7 X'],
+        'Nikon': ['Z50', 'Z6 II', 'Z30', 'D7500', 'D5600', 'D3500'],
+        'Fujifilm': ['X-T5', 'X-T4', 'X-T30 II', 'X-S20', 'X100VI', 'X100V', 'Instax Mini'],
+        'GoPro': ['Hero 13 Black', 'Hero 12 Black', 'Hero 11 Black', 'Hero 10 Black', 'Hero 9 Black', 'Max 360'],
+        'DJI': ['Mini 4 Pro', 'Mini 3 Pro', 'Mini 3', 'Mini 2 SE', 'Air 3', 'Mavic 3', 'Avata 2', 'Osmo Pocket 3', 'Osmo Action 5 Pro / 4', 'Osmo Mobile 6'],
+        'LG': ['OLED C4 / C3', 'QNED 4K TV', 'NanoCell 4K TV', 'UHD 4K TV'],
+        'Samsung': ['Neo QLED TV', 'QLED 4K TV', 'OLED TV', 'Crystal UHD TV', 'The Freestyle Projeksiyon'],
+        'Philips': ['Ambilight OLED', 'Ambilight The One', 'LED 4K TV'],
+        'TCL': ['C755 / C745 Mini-LED', 'C655 / C645 QLED', 'P735 / P635 4K TV'],
+        'Xiaomi': ['TV A Pro', 'TV P1', 'Smart Projector 2']
+    };
+
+    const MODELLER_OTOMOBIL = {
+        'Renault': ['Clio', 'Megane', 'Taliant', 'Austral', 'Captur', 'Symbol', 'Fluence', 'Kadjar', 'Koleos', 'Scenic', 'Kangoo', 'Broadway'],
+        'Fiat': ['Egea Sedan', 'Egea Cross', 'Egea Hatchback', 'Linea', 'Punto', '500 / 500X', 'Panda', 'Doblo', 'Fiorino', 'Albea', 'Palio'],
+        'Volkswagen': ['Golf', 'Polo', 'Passat', 'Tiguan', 'T-Roc', 'Taigo', 'T-Cross', 'Jetta', 'Arteon', 'Touareg', 'Caddy', 'Transporter'],
+        'Ford': ['Focus', 'Fiesta', 'Puma', 'Kuga', 'Mondeo', 'EcoSport', 'Courier', 'Connect', 'Ranger', 'Mustang'],
+        'Toyota': ['Corolla', 'Corolla Cross', 'C-HR', 'Yaris', 'Yaris Cross', 'RAV4', 'Auris', 'Avensis', 'Hilux'],
+        'Honda': ['Civic', 'City', 'Jazz', 'HR-V', 'CR-V', 'ZR-V', 'Accord'],
+        'Hyundai': ['i20', 'i10', 'i30', 'Bayon', 'Kona', 'Tucson', 'Elantra', 'Accent Blue', 'Accent Era', 'Getz', 'Santa Fe'],
+        'Opel': ['Corsa', 'Astra', 'Mokka', 'Crossland', 'Grandland', 'Insignia', 'Combo', 'Vectra'],
+        'Peugeot': ['208', '2008', '308', '3008', '408', '508', '5008', '301', 'Rifter', 'Partner'],
+        'BMW': ['1 Serisi', '2 Serisi', '3 Serisi', '4 Serisi', '5 Serisi', '7 Serisi', 'X1', 'X2', 'X3', 'X5', 'iX1', 'i4'],
+        'Mercedes-Benz': ['A Serisi', 'B Serisi', 'C Serisi', 'CLA', 'E Serisi', 'GLA', 'GLB', 'GLC', 'GLE', 'S Serisi', 'Vito'],
+        'Audi': ['A1', 'A3', 'A4', 'A5', 'A6', 'Q2', 'Q3', 'Q5', 'Q7', 'Q8', 'e-tron'],
+        'Skoda': ['Octavia', 'Superb', 'Fabia', 'Scala', 'Kamiq', 'Karoq', 'Kodiaq', 'Rapid'],
+        'Seat': ['Leon', 'Ibiza', 'Arona', 'Ateca', 'Tarraco'],
+        'Citroen': ['C3', 'C3 Aircross', 'C4', 'C4 X', 'C5 Aircross', 'C-Elysee', 'Ami', 'Berlingo'],
+        'Dacia': ['Duster', 'Sandero', 'Sandero Stepway', 'Jogger', 'Logan', 'Spring', 'Lodgy'],
+        'Kia': ['Sportage', 'Stonic', 'Rio', 'Picanto', 'Ceed', 'XCeed', 'Cerato', 'Niro', 'Sorento'],
+        'Nissan': ['Qashqai', 'Juke', 'X-Trail', 'Micra', 'Navara', 'Note'],
+        'Volvo': ['XC40', 'XC60', 'XC90', 'S60', 'S90', 'V40', 'EX30'],
+        'Togg': ['T10X V1', 'T10X V2', 'T10F'],
+        'Chery': ['Omoda 5', 'Tiggo 7 Pro', 'Tiggo 8 Pro'],
+        'BYD': ['Atto 3', 'Seal U', 'Dolphin', 'Seal', 'Han'],
+        'Cupra': ['Formentor', 'Leon', 'Born', 'Terramar'],
+        'Tofaş': ['Şahin', 'Doğan', 'Kartal', 'Serçe']
+    };
+
+    const MODELLER_MOTOSIKLET = {
+        'Honda': ['PCX 125', 'Forza 250', 'Dio 110', 'Activa 125', 'ADV 350', 'CB250R', 'CBR250R', 'CBR650R', 'CB650R', 'NC750X', 'Africa Twin', 'CRF 250L / Rally', 'CL250'],
+        'Yamaha': ['NMAX 125 / 155', 'XMAX 250', 'MT-25', 'MT-07', 'MT-09', 'YZF-R25', 'YZF-R7', 'Tracer 7 / 9', 'Tenere 700', 'RayZR', 'Delight'],
+        'Suzuki': ['GSX-250R', 'GSX-R600', 'GSX-S750', 'V-Strom 250 / 650', 'Burgman', 'Address 125', 'Hayabusa'],
+        'Kawasaki': ['Ninja 250 / 400 / 500', 'Ninja ZX-6R', 'Z400', 'Z650', 'Z900', 'Versys 650'],
+        'BMW': ['G 310 R / GS', 'F 750 / 850 GS', 'R 1250 GS', 'R 1300 GS', 'S 1000 RR', 'C 400 X / GT'],
+        'Ducati': ['Monster', 'Panigale V2 / V4', 'Multistrada', 'Scrambler', 'Diavel'],
+        'KTM': ['250 Duke', '390 Duke', '790 Duke', 'RC 250 / 390', '250 / 390 Adventure'],
+        'Bajaj': ['Pulsar NS200', 'Pulsar RS200', 'Pulsar N250', 'Dominar 250', 'Dominar 400'],
+        'TVS': ['Raider 125', 'Apache RTR 200', 'Jupiter 125', 'Ntorq 125'],
+        'CFMoto': ['250NK', '250SR', '450SR', '450NK', '450MT', '250CL-X', '700CL-X', '800MT'],
+        'Mondial': ['Drift L 125', 'Wing 50', 'Turismo 50', 'Lavinia Pro', 'Nevada 250', 'X-Treme Max 200'],
+        'Arora': ['Cappucino 50 / 125', 'Mojito Pro', 'Freedom 50', 'Safari', 'Verano', 'Max T'],
+        'RKS': ['Spontini 110', 'Bitter 50', 'Blazer 50', 'Freccia 150', 'Newlight 125', 'RT 250', 'A250'],
+        'Vespa': ['Primavera 50 / 125 / 150', 'Sprint 50 / 125 / 150', 'GTS 125 / 300'],
+        'Kymco': ['Agility 125', 'People S', 'DTX 250', 'X-Town 250', 'AK 550'],
+        'Sym': ['Jet X 125', 'Fiddle IV', 'Symphony', 'Joymax Z+', 'ADX 125'],
+        'Hero': ['Dash 125', 'Xpulse 200', 'Pleasure']
+    };
+
+    const MODELLER_BISIKLET = {
+        'Bianchi': ['Magma', 'Snap', 'Touring', 'Aspid', 'Aria'],
+        'Carraro': ['Sportive 224 / 225 / 227', 'Force 950 / 970', 'Daytona', 'Race 022 / 052', 'Flexi'],
+        'Salcano': ['NG 650', 'NG 750', 'City Fun', 'City Life', 'XRS', 'Astro'],
+        'Kron': ['XC 100', 'XC 150', 'TX 150', 'RC 1000', 'Fold'],
+        'Bisan': ['MTX 7050 / 7300', 'TRX 8100', 'RX 9200', 'Grand Tour'],
+        'Corelli': ['Snoop', 'Trivor', 'Felix', 'KR 100 / 200'],
+        'Mosso': ['Legarda', 'Wildfire', 'Cavalier', 'Marine'],
+        'Scott': ['Aspect', 'Scale', 'Sub Cross', 'Speedster'],
+        'Trek': ['Marlin 5 / 6 / 7', 'FX 1 / 2 / 3', 'Domane', 'Dual Sport'],
+        'Decathlon / Btwin': ['Rockrider ST 100 / 530 / 540', 'Riverside 120 / 500', 'Triban RC 120 / 500', 'Tilt Katlanır'],
+        'Xiaomi': ['Electric Scooter 4 Pro', 'Electric Scooter 4', 'Mi Scooter Pro 2', 'Mi Scooter 3', 'Mi Essential'],
+        'Segway Ninebot': ['Max G2', 'Max G30P / G30LP', 'F2 Pro', 'F2', 'E2', 'D28E / D38E'],
+        'Onvo': ['OV-007', 'OV-011', 'OV-012', 'OV-012 X Plus', 'OV-110', 'RX-4 / RX-5'],
+        'Navee': ['N65', 'V40', 'V50', 'S65']
+    };
+
+    const MODELLER_AYAKKABI = {
+        'Nike': ['Air Force 1', 'Dunk Low', 'Dunk High', 'Air Jordan 1', 'Air Jordan 4', 'Air Max 90', 'Air Max 97', 'Air Max 270', 'Blazer Mid', 'Pegasus', 'Vomero 5', 'Court Vision', 'Cortez'],
+        'Adidas': ['Samba', 'Gazelle', 'Spezial', 'Campus 00s', 'Stan Smith', 'Superstar', 'Forum Low', 'Ultraboost', 'Yeezy 350', 'Ozweego', 'Adi2000'],
+        'New Balance': ['530', '550', '9060', '2002R', '327', '574', '990v6', '1906R'],
+        'Puma': ['Suede', 'Palermo', 'RS-X', 'Cali', 'Slipstream', 'CA Pro', 'Mayze', 'Future Rider'],
+        'Vans': ['Old Skool', 'Sk8-Hi', 'Knu Skool', 'Authentic', 'Era', 'Slip-On'],
+        'Converse': ['Chuck Taylor All Star', 'Chuck 70', 'Run Star Hike', 'Run Star Motion', 'One Star'],
+        'Timberland': ['6-Inch Premium Bot', 'Euro Sprint', 'Field Trekker', 'Killington'],
+        'Salomon': ['XT-6', 'Speedcross', 'ACS Pro', 'X Ultra'],
+        'Skechers': ['Arch Fit', 'Uno', 'D\'Lites', 'Go Walk', 'Summits'],
+        'Asics': ['Gel-Kayano 14', 'Gel-NYC', 'Gel-1130', 'Gel-Nimbus', 'Gel-Quantum'],
+        'Under Armour': ['Charged Pursuit', 'Hovr', 'Curry', 'Assert'],
+        'Lacoste': ['L001', 'L003', 'Carnaby', 'Powercourt', 'Lerond'],
+        'Tommy Hilfiger': ['Essential Leather', 'Runner', 'Cup Sole', 'Chelsea Bot'],
+        'Zara': ['Sneaker', 'Loafer', 'Bot', 'Topuklu'],
+        'Bershka': ['Chunky Sneaker', 'Skate', 'Bot'],
+        'Dr. Martens': ['1460 Bot', '1461 Oxford', 'Jadon Platform']
+    };
+
+    const MODELLER_EV_ALETLERI = {
+        'Dyson': ['V15 Detect', 'V12 Detect Slim', 'V11', 'V8', 'Gen5detect', 'Airwrap', 'Supersonic', 'Airstrait', 'Purifier'],
+        'Philips': ['Airfryer XXL', 'Airfryer 3000 / 5000', 'LatteGo Kahve Makinesi', 'Marathon Ultimate', 'SpeedPro Max', 'Azur Ütü', 'Lumea'],
+        'Arçelik': ['Telve Türk Kahvesi', 'Imperium Süpürge', 'Gurme Şef', 'Buharlı Ütü', 'Çay Makinesi'],
+        'Bosch': ['Unlimited 7 / 8 Süpürge', 'Serie 4 / 6 / 8', 'Tassimo', 'Blender Seti'],
+        'Siemens': ['EQ.6 Plus', 'EQ.300', 'iQ300 / iQ500'],
+        'Tefal': ['Easy Fry Airfryer', 'X-Force Flex Süpürge', 'Ultimate Pure Ütü', 'Ingenio', 'Actifry'],
+        'Karaca': ['Hatır Hüp / Plus', 'Cookplus', 'Çaysever', 'Mutfak Şefi', 'Süpürge'],
+        'Fakir': ['Kaave', 'Veyron', 'Robert Robot Süpürge', 'Buharlı Ütü'],
+        'Xiaomi': ['Robot Vacuum S10+ / S20+', 'Robot Vacuum X10+ / X20+', 'Smart Air Fryer', 'G10 Plus Süpürge', 'Air Purifier'],
+        'Roborock': ['S8 Pro Ultra', 'S8', 'Q Revo', 'Q7 Max', 'S7 MaxV', 'Dyad Pro'],
+        'Delonghi': ['Magnifica S', 'Magnifica Evo', 'Dedica', 'Dinamica', 'Eletta'],
+        'Nespresso': ['Essenza Mini', 'Pixie', 'CitiZ', 'Lattissima One', 'Vertuo Pop'],
+        'Korkmaz': ['Kahvekolik', 'Çaytema', 'Tostkolik', 'Blender Seti'],
+        'Vestel': ['Sade Türk Kahvesi', 'Lightfry', 'Şarjlı Süpürge', 'Çay Makinesi']
+    };
+
+    const MODELLER_MUZIK = {
+        'Fender': ['Stratocaster', 'Telecaster', 'Jazz Bass', 'Precision Bass', 'CD-60S Akustik'],
+        'Squier': ['Affinity Stratocaster', 'Affinity Telecaster', 'Sonic Stratocaster', 'Classic Vibe'],
+        'Gibson': ['Les Paul Standard', 'Les Paul Studio', 'SG Standard', 'ES-335'],
+        'Epiphone': ['Les Paul Standard', 'Les Paul Special', 'SG', 'Casino', 'DR-100'],
+        'Yamaha': ['C40 Klasik', 'C70 Klasik', 'F310 Akustik', 'Pacifica 112V', 'P-45 / P-145 Piyano', 'PSR-E373 Klavye', 'HS5 / HS8 Monitör'],
+        'Ibanez': ['GRG170DX', 'RG350DXZ', 'RG421', 'GSR200 Bas', 'AW54 Akustik'],
+        'Cort': ['X100', 'G110', 'CR200', 'AD810 Akustik', 'Action Bas'],
+        'Roland': ['FP-10', 'FP-30X', 'TD-07 / TD-17 Davul', 'Cube Amfi'],
+        'Casio': ['CDP-S110', 'PX-S1100', 'CT-S300', 'CT-X700'],
+        'Marshall': ['MG15G', 'MG30GFX', 'DSL40CR', 'Code 25 / 50'],
+        'Focusrite': ['Scarlett Solo', 'Scarlett 2i2', 'Scarlett 4i4']
+    };
+
+    // --- KATEGORİ ŞEMASI ---
 
     const TRAKAS_KATEGORILER = {
         'Elektronik': {
             'Cep Telefonu': [
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: ['Apple', 'Samsung', 'Xiaomi', 'Huawei', 'Oppo', 'Realme', 'Honor', 'Poco', 'OnePlus', 'Nothing', 'Vivo', 'Tecno', 'General Mobile']
+                    options: Object.keys(MODELLER_TELEFON)
                 },
-                { key: 'Model', label: 'Model', type: 'text', required: true, placeholder: 'Örn: iPhone 13 Pro / Galaxy S23', maxlength: 60 },
+                {
+                    key: 'Model', label: 'Model', type: 'select', required: true, allowOther: true,
+                    dependsOn: 'Marka', modelsByBrand: MODELLER_TELEFON, placeholder: 'Model adını yazın...'
+                },
                 {
                     key: 'Depolama', label: 'Depolama', type: 'select', required: false, allowOther: true,
                     options: ['32 GB', '64 GB', '128 GB', '256 GB', '512 GB', '1 TB']
@@ -56,17 +264,23 @@
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: ['Apple', 'Asus', 'Lenovo', 'HP', 'Dell', 'MSI', 'Acer', 'Monster', 'Casper', 'Huawei', 'Samsung', 'LG', 'Microsoft', 'Logitech', 'Razer']
+                    options: Object.keys(MODELLER_BILGISAYAR)
                 },
-                { key: 'Model', label: 'Model / Teknik Özellik', type: 'text', required: true, placeholder: 'Örn: MacBook Air M2 16GB / RTX 4060', maxlength: 70 },
+                {
+                    key: 'Model', label: 'Model / Seri', type: 'select', required: true, allowOther: true,
+                    dependsOn: 'Marka', modelsByBrand: MODELLER_BILGISAYAR, placeholder: 'Model / teknik özellik yazın...'
+                },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
             ],
             'Oyun Konsolu & Ekipman': [
                 {
                     key: 'Marka', label: 'Marka / Platform', type: 'select', required: true, allowOther: true,
-                    options: ['Sony PlayStation', 'Microsoft Xbox', 'Nintendo', 'Steam / Valve', 'Asus ROG', 'Logitech', 'Razer', 'SteelSeries', 'HyperX']
+                    options: Object.keys(MODELLER_KONSOL)
                 },
-                { key: 'Model', label: 'Model / Sürüm', type: 'text', required: true, placeholder: 'Örn: PS5 Slim Digital / Xbox Series S', maxlength: 60 },
+                {
+                    key: 'Model', label: 'Model / Sürüm', type: 'select', required: true, allowOther: true,
+                    dependsOn: 'Marka', modelsByBrand: MODELLER_KONSOL, placeholder: 'Model / sürüm yazın...'
+                },
                 { key: 'İçerik', label: 'Kutu / Aksesuar', type: 'text', required: false, placeholder: 'Örn: 2 Kol + 3 Oyun', maxlength: 60 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
             ],
@@ -77,17 +291,23 @@
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: ['Apple', 'Samsung', 'Sony', 'JBL', 'Marshall', 'Beats', 'Bose', 'Anker Soundcore', 'Sennheiser', 'Xiaomi', 'Huawei', 'HyperX', 'Razer', 'SteelSeries']
+                    options: Object.keys(MODELLER_KULAKLIK)
                 },
-                { key: 'Model', label: 'Model', type: 'text', required: true, placeholder: 'Örn: AirPods Pro 2 / WH-1000XM5', maxlength: 60 },
+                {
+                    key: 'Model', label: 'Model', type: 'select', required: true, allowOther: true,
+                    dependsOn: 'Marka', modelsByBrand: MODELLER_KULAKLIK, placeholder: 'Model adını yazın...'
+                },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
             ],
             'Akıllı Saat & Bileklik': [
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: ['Apple', 'Samsung', 'Huawei', 'Xiaomi', 'Garmin', 'Amazfit', 'Honor', 'Oppo']
+                    options: Object.keys(MODELLER_SAAT)
                 },
-                { key: 'Model', label: 'Model / Kasa Boyutu', type: 'text', required: true, placeholder: 'Örn: Watch Series 9 45mm', maxlength: 60 },
+                {
+                    key: 'Model', label: 'Model', type: 'select', required: true, allowOther: true,
+                    dependsOn: 'Marka', modelsByBrand: MODELLER_SAAT, placeholder: 'Model / kasa boyutunu yazın...'
+                },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
             ],
             'Kamera & TV': [
@@ -97,9 +317,12 @@
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: ['Sony', 'Canon', 'Nikon', 'Fujifilm', 'GoPro', 'DJI', 'LG', 'Samsung', 'Philips', 'TCL', 'Xiaomi']
+                    options: Object.keys(MODELLER_KAMERA_TV)
                 },
-                { key: 'Model', label: 'Model', type: 'text', required: true, placeholder: 'Örn: Sony A6400 / DJI Mini 3', maxlength: 60 },
+                {
+                    key: 'Model', label: 'Model', type: 'select', required: true, allowOther: true,
+                    dependsOn: 'Marka', modelsByBrand: MODELLER_KAMERA_TV, placeholder: 'Model adını yazın...'
+                },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
             ],
             'Diğer Elektronik': [
@@ -113,9 +336,12 @@
             'Otomobil': [
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: ['Renault', 'Fiat', 'Volkswagen', 'Ford', 'Toyota', 'Honda', 'Hyundai', 'Opel', 'Peugeot', 'BMW', 'Mercedes-Benz', 'Audi', 'Skoda', 'Seat', 'Citroen', 'Dacia', 'Kia', 'Nissan', 'Volvo', 'Togg', 'Chery', 'BYD', 'Cupra', 'Tofaş']
+                    options: Object.keys(MODELLER_OTOMOBIL)
                 },
-                { key: 'Model', label: 'Model / Seri', type: 'text', required: true, placeholder: 'Örn: Clio 1.0 TCe Touch / Civic 1.6', maxlength: 60 },
+                {
+                    key: 'Model', label: 'Model / Seri', type: 'select', required: true, allowOther: true,
+                    dependsOn: 'Marka', modelsByBrand: MODELLER_OTOMOBIL, placeholder: 'Model / seri yazın...'
+                },
                 { key: 'Yıl', label: 'Model Yılı', type: 'number', required: true, min: 1960, max: 2027, placeholder: 'Örn: 2020' },
                 { key: 'Kilometre', label: 'Kilometre', type: 'number', required: true, min: 0, max: 2000000, placeholder: 'Örn: 85000' },
                 {
@@ -130,9 +356,12 @@
             'Motosiklet': [
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: ['Honda', 'Yamaha', 'Suzuki', 'Kawasaki', 'BMW', 'Ducati', 'KTM', 'Bajaj', 'TVS', 'CFMoto', 'Mondial', 'Arora', 'RKS', 'Vespa', 'Kymco', 'Sym', 'Hero']
+                    options: Object.keys(MODELLER_MOTOSIKLET)
                 },
-                { key: 'Model', label: 'Model', type: 'text', required: true, placeholder: 'Örn: PCX 125 / MT-25 / NK 250', maxlength: 60 },
+                {
+                    key: 'Model', label: 'Model', type: 'select', required: true, allowOther: true,
+                    dependsOn: 'Marka', modelsByBrand: MODELLER_MOTOSIKLET, placeholder: 'Model adını yazın...'
+                },
                 { key: 'Yıl', label: 'Model Yılı', type: 'number', required: true, min: 1970, max: 2027, placeholder: 'Örn: 2023' },
                 { key: 'Kilometre', label: 'Kilometre', type: 'number', required: true, min: 0, max: 500000, placeholder: 'Örn: 12500' },
                 {
@@ -147,9 +376,12 @@
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: ['Bianchi', 'Carraro', 'Salcano', 'Kron', 'Bisan', 'Corelli', 'Mosso', 'Scott', 'Trek', 'Decathlon / Btwin', 'Xiaomi', 'Segway Ninebot', 'Onvo', 'Navee']
+                    options: Object.keys(MODELLER_BISIKLET)
                 },
-                { key: 'Model', label: 'Model / Jant', type: 'text', required: false, placeholder: 'Örn: 28 Jant / Mi Scooter Pro 2', maxlength: 60 },
+                {
+                    key: 'Model', label: 'Model / Jant', type: 'select', required: false, allowOther: true,
+                    dependsOn: 'Marka', modelsByBrand: MODELLER_BISIKLET, placeholder: 'Model veya jant yazın...'
+                },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ],
             'Yedek Parça & Aksesuar': [
@@ -166,9 +398,12 @@
             'Ayakkabı': [
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: ['Nike', 'Adidas', 'New Balance', 'Puma', 'Vans', 'Converse', 'Timberland', 'Salomon', 'Skechers', 'Asics', 'Under Armour', 'Lacoste', 'Tommy Hilfiger', 'Zara', 'Bershka', 'Dr. Martens']
+                    options: Object.keys(MODELLER_AYAKKABI)
                 },
-                { key: 'Model', label: 'Model', type: 'text', required: false, placeholder: 'Örn: Air Force 1 / Samba / 530', maxlength: 50 },
+                {
+                    key: 'Model', label: 'Model', type: 'select', required: false, allowOther: true,
+                    dependsOn: 'Marka', modelsByBrand: MODELLER_AYAKKABI, placeholder: 'Model adını yazın...'
+                },
                 { key: 'Numara', label: 'Numara', type: 'select', required: true, allowOther: true, options: AYAKKABI_NO },
                 { key: 'Cinsiyet', label: 'Cinsiyet', type: 'select', required: true, options: CINSIYET },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GIYIM }
@@ -246,9 +481,12 @@
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: ['Dyson', 'Philips', 'Arçelik', 'Bosch', 'Siemens', 'Tefal', 'Karaca', 'Fakir', 'Xiaomi', 'Roborock', 'Delonghi', 'Nespresso', 'Korkmaz', 'Vestel']
+                    options: Object.keys(MODELLER_EV_ALETLERI)
                 },
-                { key: 'Model', label: 'Model', type: 'text', required: false, placeholder: 'Örn: V15 Detect / Airfryer XXL', maxlength: 60 },
+                {
+                    key: 'Model', label: 'Model', type: 'select', required: false, allowOther: true,
+                    dependsOn: 'Marka', modelsByBrand: MODELLER_EV_ALETLERI, placeholder: 'Model adını yazın...'
+                },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
             ],
             'Mobilya & Dekorasyon': [
@@ -288,9 +526,12 @@
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: false, allowOther: true,
-                    options: ['Fender', 'Squier', 'Gibson', 'Epiphone', 'Yamaha', 'Ibanez', 'Cort', 'Roland', 'Casio', 'Marshall', 'Focusrite']
+                    options: Object.keys(MODELLER_MUZIK)
                 },
-                { key: 'Model', label: 'Model', type: 'text', required: false, placeholder: 'Örn: Stratocaster / C40', maxlength: 60 },
+                {
+                    key: 'Model', label: 'Model', type: 'select', required: false, allowOther: true,
+                    dependsOn: 'Marka', modelsByBrand: MODELLER_MUZIK, placeholder: 'Model adını yazın...'
+                },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ],
             'Spor & Outdoor': [
@@ -329,6 +570,9 @@
             ]
         }
     };
+
+    // Aktif çizilen formların kategori bağlamı (Marka -> Model bağımlılığı için)
+    const _formBaglam = {};
 
     // --- YARDIMCI FONKSİYONLAR ---
 
@@ -381,7 +625,6 @@
         return TRAKAS_KATEGORILER[anaKat][altKat] || [];
     }
 
-    // Alt kategori dropdown'unu doldurur (ilan-ver ve ilan-duzenle için)
     function altKategoriSelectDoldur(selectEl, anaKat, seciliAltKat) {
         if (!selectEl) return;
         const altlar = altKategoriler(anaKat);
@@ -398,9 +641,75 @@
         });
         selectEl.innerHTML = html;
 
-        // Sadece 1 alt kategori varsa (ör. Diğer -> Genel) otomatik seç
         if (!seciliAltKat && altlar.length === 1) {
             selectEl.value = altlar[0];
+        }
+    }
+
+    // Bağımlı Model select'ini üstteki Marka seçimine göre doldurur
+    function _bagimliSelectDoldur(selectEl, digerInput, alan, ustDeger, mevcutDeger) {
+        if (!selectEl) return;
+        const mevcut = mevcutDeger ? String(mevcutDeger).trim() : '';
+
+        if (!ustDeger) {
+            selectEl.disabled = true;
+            selectEl.innerHTML = '<option value="" disabled selected>Önce ' + guvenliMetin((alan.dependsOn || 'marka').toLocaleLowerCase('tr-TR')) + ' seçin</option>';
+            if (digerInput) {
+                digerInput.classList.add('hidden');
+                digerInput.required = false;
+                digerInput.value = '';
+            }
+            return;
+        }
+
+        const modeller = (ustDeger !== '__DIGER__' && alan.modelsByBrand && Array.isArray(alan.modelsByBrand[ustDeger]))
+            ? alan.modelsByBrand[ustDeger]
+            : [];
+
+        selectEl.disabled = false;
+
+        // Özel marka ("Diğer") veya preset listesi olmayan marka -> elle yazma kutusu doğrudan açılır
+        if (modeller.length === 0) {
+            let html = '';
+            if (!alan.required) {
+                html += '<option value="" ' + (!mevcut && ustDeger !== '__DIGER__' ? 'selected' : '') + '>Belirtmek istemiyorum</option>';
+            }
+            html += '<option value="__DIGER__" selected>Diğer (Elle Yaz)</option>';
+            selectEl.innerHTML = html;
+
+            if (digerInput) {
+                digerInput.classList.remove('hidden');
+                digerInput.value = mevcut;
+                digerInput.required = Boolean(alan.required);
+            }
+            return;
+        }
+
+        // Bilinen marka -> marka modelleri + Diğer (Elle Yaz)
+        const listedeVarMi = mevcut !== '' && modeller.indexOf(mevcut) !== -1;
+        const digerSeciliMi = mevcut !== '' && !listedeVarMi;
+
+        const bosEtiket = alan.required ? 'Model Seçin' : 'Seçiniz (İsteğe bağlı)';
+        let html = '<option value="" ' + (!mevcut ? 'selected' : '') + '>' + guvenliMetin(bosEtiket) + '</option>';
+
+        modeller.forEach(function (m) {
+            const sel = (mevcut === m) ? 'selected' : '';
+            html += '<option value="' + guvenliMetin(m) + '" ' + sel + '>' + guvenliMetin(m) + '</option>';
+        });
+
+        html += '<option value="__DIGER__" ' + (digerSeciliMi ? 'selected' : '') + '>Diğer (Elle Yaz)</option>';
+        selectEl.innerHTML = html;
+
+        if (digerInput) {
+            if (digerSeciliMi) {
+                digerInput.classList.remove('hidden');
+                digerInput.value = mevcut;
+                digerInput.required = Boolean(alan.required);
+            } else {
+                digerInput.classList.add('hidden');
+                digerInput.value = '';
+                digerInput.required = false;
+            }
         }
     }
 
@@ -411,6 +720,7 @@
 
         const alanlar = alanlariGetir(anaKat, altKat);
         const mevcut = parseOzellikler(mevcutOzellikler);
+        _formBaglam[containerId] = { anaKat: anaKat, altKat: altKat };
 
         if (alanlar.length === 0) {
             container.innerHTML = '';
@@ -443,12 +753,20 @@
             html += `<div>`;
             html += `<label for="${inputId}" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">${guvenliMetin(alan.label)} ${zorunluBadge}</label>`;
 
-            if (alan.type === 'select') {
+            if (alan.type === 'select' && alan.dependsOn) {
+                html += `<div class="relative">`;
+                html += `<select id="${inputId}" data-ozellik-idx="${idx}" data-ozellik-key="${guvenliMetin(alan.key)}" data-ozellik-label="${guvenliMetin(alan.label)}" data-ozellik-req="${alan.required ? '1' : '0'}" data-depends-on="${guvenliMetin(alan.dependsOn)}" data-diger-hedef="${digerId}" ${alan.required ? 'required' : ''} disabled onchange="TrakasKategori._selectDegisti(this, '${guvenliMetin(containerId)}')" class="w-full bg-white border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 appearance-none cursor-pointer pr-10 transition-colors disabled:bg-slate-100 disabled:text-slate-500 disabled:opacity-75 disabled:cursor-not-allowed">`;
+                html += `<option value="" disabled selected>Önce ${guvenliMetin(alan.dependsOn.toLocaleLowerCase('tr-TR'))} seçin</option>`;
+                html += `</select>`;
+                html += `<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500"><svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path></svg></div>`;
+                html += `</div>`;
+                html += `<input type="text" id="${digerId}" value="" maxlength="60" placeholder="${guvenliMetin(alan.placeholder || (alan.label + ' yazın...'))}" class="hidden mt-2 w-full bg-white border border-[#0f172a] px-3.5 py-2.5 min-h-[44px] rounded outline-none text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400">`;
+            } else if (alan.type === 'select') {
                 const seceneklerdeVarMi = mevcutDeger !== '' && alan.options.indexOf(mevcutDeger) !== -1;
                 const digerSeciliMi = Boolean(alan.allowOther && mevcutDeger !== '' && !seceneklerdeVarMi);
 
                 html += `<div class="relative">`;
-                html += `<select id="${inputId}" data-ozellik-key="${guvenliMetin(alan.key)}" data-ozellik-label="${guvenliMetin(alan.label)}" data-ozellik-req="${alan.required ? '1' : '0'}" data-diger-hedef="${digerId}" ${alan.required ? 'required' : ''} onchange="TrakasKategori._digerKontrol(this)" class="w-full bg-white border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 appearance-none cursor-pointer pr-10 transition-colors">`;
+                html += `<select id="${inputId}" data-ozellik-idx="${idx}" data-ozellik-key="${guvenliMetin(alan.key)}" data-ozellik-label="${guvenliMetin(alan.label)}" data-ozellik-req="${alan.required ? '1' : '0'}" data-diger-hedef="${digerId}" ${alan.required ? 'required' : ''} onchange="TrakasKategori._selectDegisti(this, '${guvenliMetin(containerId)}')" class="w-full bg-white border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 appearance-none cursor-pointer pr-10 transition-colors">`;
                 html += `<option value="" ${!mevcutDeger ? 'selected' : ''}>Seçiniz</option>`;
 
                 alan.options.forEach(function (opt) {
@@ -465,7 +783,7 @@
                 html += `</div>`;
 
                 if (alan.allowOther) {
-                    html += `<input type="text" id="${digerId}" value="${digerSeciliMi ? guvenliMetin(mevcutDeger) : ''}" maxlength="50" placeholder="${guvenliMetin(alan.label)} yazın..." ${digerSeciliMi && alan.required ? 'required' : ''} class="${digerSeciliMi ? '' : 'hidden'} mt-2 w-full bg-white border border-[#0f172a] px-3.5 py-2.5 min-h-[42px] rounded outline-none text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400">`;
+                    html += `<input type="text" id="${digerId}" value="${digerSeciliMi ? guvenliMetin(mevcutDeger) : ''}" maxlength="50" placeholder="${guvenliMetin(alan.label)} yazın..." ${digerSeciliMi && alan.required ? 'required' : ''} class="${digerSeciliMi ? '' : 'hidden'} mt-2 w-full bg-white border border-[#0f172a] px-3.5 py-2.5 min-h-[44px] rounded outline-none text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400">`;
                 }
             } else if (alan.type === 'number') {
                 const temizSayi = mevcutDeger.replace(/[^\d]/g, '');
@@ -479,6 +797,23 @@
 
         html += `</div></div>`;
         container.innerHTML = html;
+
+        // İlk yüklemede bağımlı alanları (ör. Marka -> Model) mevcut değerlerle eşitle
+        alanlar.forEach(function (alan, idx) {
+            if (!alan.dependsOn) return;
+            const depSelect = document.getElementById('ozellik_' + idx);
+            const depDiger = document.getElementById('ozellik_diger_' + idx);
+            const tumAlanlar = container.querySelectorAll('[data-ozellik-key]');
+            let ustDeger = '';
+            for (let i = 0; i < tumAlanlar.length; i++) {
+                if (tumAlanlar[i].getAttribute('data-ozellik-key') === alan.dependsOn) {
+                    ustDeger = tumAlanlar[i].value || '';
+                    break;
+                }
+            }
+            const mevcutModel = mevcut[alan.key] !== undefined && mevcut[alan.key] !== null ? String(mevcut[alan.key]) : '';
+            _bagimliSelectDoldur(depSelect, depDiger, alan, ustDeger, mevcutModel);
+        });
     }
 
     function _digerKontrol(selectEl) {
@@ -498,6 +833,25 @@
             digerInput.required = false;
             digerInput.value = '';
         }
+    }
+
+    function _selectDegisti(selectEl, containerId) {
+        _digerKontrol(selectEl);
+
+        const container = document.getElementById(containerId);
+        const baglam = _formBaglam[containerId];
+        if (!container || !baglam) return;
+
+        const kaynakKey = selectEl.getAttribute('data-ozellik-key');
+        const alanlar = alanlariGetir(baglam.anaKat, baglam.altKat);
+
+        alanlar.forEach(function (alan, idx) {
+            if (alan.dependsOn === kaynakKey) {
+                const depSelect = document.getElementById('ozellik_' + idx);
+                const depDiger = document.getElementById('ozellik_diger_' + idx);
+                _bagimliSelectDoldur(depSelect, depDiger, alan, selectEl.value, '');
+            }
+        });
     }
 
     // Formdaki tüm dinamik özellikleri toplar ve doğrular
@@ -526,7 +880,7 @@
 
             if (!deger) {
                 if (zorunlu) {
-                    return { ok: false, hata: 'Lütfen "' + label + '" bilgisini doldurun.' };
+                    return { ok: false, hata: 'Lütfen "' + label + '" bilgisini seçin.' };
                 }
                 continue;
             }
@@ -537,7 +891,6 @@
         return { ok: true, ozellikler: sonuc };
     }
 
-    // İlan kartlarında (index.html) görünecek en önemli 2-3 kısa rozeti üretir
     function ozetEtiketleri(ilan, maks) {
         const limit = maks || 3;
         const etiketler = [];
@@ -560,7 +913,6 @@
         return etiketler;
     }
 
-    // Arama kutusu için başlık + açıklama + kategori + tüm özellik değerlerini birleştirir
     function aramaMetniOlustur(ilan) {
         if (!ilan) return '';
         const parcalar = [
@@ -579,7 +931,6 @@
         return parcalar.join(' ').toLocaleLowerCase('tr-TR');
     }
 
-    // detay.html için Sahibinden/Dolap tarzı 2 sütunlu özellik tablosu HTML'i üretir
     function detayTablosuHtml(ilan) {
         if (!ilan) return '';
         const oz = parseOzellikler(ilan.ozellikler);
@@ -626,6 +977,7 @@
         aramaMetniOlustur: aramaMetniOlustur,
         detayTablosuHtml: detayTablosuHtml,
         parseOzellikler: parseOzellikler,
-        _digerKontrol: _digerKontrol
+        _digerKontrol: _digerKontrol,
+        _selectDegisti: _selectDegisti
     };
 })(window);
