@@ -214,7 +214,6 @@
                         onclick="gpsKonumDogrula()"
                         class="bg-[#0f172a] hover:bg-black text-[#facc15] px-4 py-2.5 min-h-[44px] rounded font-extrabold text-[11px] uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 flex-shrink-0 cursor-pointer"
                     >
-                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         <span>GPS ile Doğrula</span>
                     </button>
                 </div>
@@ -229,7 +228,7 @@
                                 <select
                                     id="sehir"
                                     required
-                                    onchange="elleKonumDegisti('sehir')"
+                                    onchange="sehirDegisti()"
                                     class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 appearance-none cursor-pointer pr-10 transition-colors"
                                 >
                                     <option value="" disabled selected>Şehir Seçin</option>
@@ -244,16 +243,20 @@
                             <label for="ilce" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">
                                 İlçe <span class="text-red-600">*</span>
                             </label>
-                            <input
-                                type="text"
-                                id="ilce"
-                                required
-                                minlength="2"
-                                maxlength="40"
-                                oninput="elleKonumDegisti('ilce')"
-                                placeholder="Örn: Nilüfer, Kadıköy, Çankaya"
-                                class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400 transition-colors"
-                            >
+                            <div class="relative">
+                                <select
+                                    id="ilce"
+                                    required
+                                    disabled
+                                    onchange="elleKonumDegisti('ilce')"
+                                    class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 appearance-none cursor-pointer pr-10 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                                >
+                                    <option value="" disabled selected>Önce il seçin</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path></svg>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -398,9 +401,18 @@
         function konumAlanlariniDoldur() {
             if (!window.TrakasKonum) return;
             TrakasKonum.sehirSelectDoldur(document.getElementById('sehir'), '', 'Şehir Seçin', true);
+            TrakasKonum.ilceSelectDoldur(document.getElementById('ilce'), '', '', 'İlçe Seçin', true);
             TrakasKonum.teslimatSelectDoldur(document.getElementById('teslimat_tipi'), 'Yüz Yüze');
             teslimatAciklamaGuncelle();
             gpsArayuzunuGuncelle();
+        }
+
+        function sehirDegisti() {
+            const sehir = document.getElementById('sehir').value;
+            if (window.TrakasKonum && typeof TrakasKonum.ilceSelectDoldur === 'function') {
+                TrakasKonum.ilceSelectDoldur(document.getElementById('ilce'), sehir, '', 'İlçe Seçin', true);
+            }
+            elleKonumDegisti('sehir');
         }
 
         function gpsArayuzunuGuncelle(ozelMesaj, ozelTip) {
@@ -443,17 +455,19 @@
 
             try {
                 const sonuc = await TrakasKonum.konumuDogrula();
-                document.getElementById('sehir').value = sonuc.sehir;
-                if (sonuc.ilce) {
-                    document.getElementById('ilce').value = sonuc.ilce;
-                }
+                const sehirEl = document.getElementById('sehir');
+                const ilceEl = document.getElementById('ilce');
+
+                sehirEl.value = sonuc.sehir;
+                const eslesenIlce = TrakasKonum.ilceSelectDoldur(ilceEl, sonuc.sehir, sonuc.ilce || '', 'İlçe Seçin', true);
+
                 konumDogrulandi = true;
                 dogrulananSehir = sonuc.sehir;
-                dogrulananIlce = sonuc.ilce || "";
+                dogrulananIlce = eslesenIlce || "";
 
-                if (!sonuc.ilce) {
-                    gpsArayuzunuGuncelle(`İl (${sonuc.sehir}) doğrulandı. İlçe otomatik alınamadı, lütfen ilçenizi elle yazın.`);
-                    document.getElementById('ilce').focus();
+                if (!eslesenIlce) {
+                    gpsArayuzunuGuncelle(`İl (${sonuc.sehir}) doğrulandı. İlçe otomatik eşleşmedi, lütfen ilçenizi listeden seçin.`);
+                    ilceEl.focus();
                 } else {
                     gpsArayuzunuGuncelle();
                 }
@@ -470,9 +484,7 @@
         function elleKonumDegisti(alan) {
             if (!konumDogrulandi) return;
             const guncelSehir = document.getElementById('sehir').value;
-            const guncelIlce = window.TrakasKonum
-                ? TrakasKonum.ilceTemizle(document.getElementById('ilce').value)
-                : document.getElementById('ilce').value.trim();
+            const guncelIlce = document.getElementById('ilce').value;
 
             if (alan === 'sehir' && guncelSehir !== dogrulananSehir) {
                 konumDogrulandi = false;
@@ -482,7 +494,7 @@
                 return;
             }
 
-            if (alan === 'ilce' && dogrulananIlce && guncelIlce.toLocaleLowerCase('tr-TR') !== dogrulananIlce.toLocaleLowerCase('tr-TR')) {
+            if (alan === 'ilce' && dogrulananIlce && guncelIlce !== dogrulananIlce) {
                 konumDogrulandi = false;
                 dogrulananSehir = "";
                 dogrulananIlce = "";
@@ -774,9 +786,7 @@
             const deger = Number(document.getElementById('deger').value);
             const aciklama = document.getElementById('aciklama').value.trim();
             const sehir = document.getElementById('sehir').value;
-            const ilce = window.TrakasKonum
-                ? TrakasKonum.ilceTemizle(document.getElementById('ilce').value)
-                : document.getElementById('ilce').value.trim();
+            const ilce = document.getElementById('ilce').value;
             const teslimatTipi = document.getElementById('teslimat_tipi').value || 'Yüz Yüze';
 
             if (!kategori) {
@@ -815,8 +825,8 @@
                 return;
             }
 
-            if (ilce.length < 2) {
-                modalAc("İlçe Eksik", "Lütfen ürünün bulunduğu ilçeyi yazın.", "uyari");
+            if (!ilce) {
+                modalAc("İlçe Seçin", "Lütfen ürünün bulunduğu ilçeyi listeden seçin.", "uyari");
                 return;
             }
 
