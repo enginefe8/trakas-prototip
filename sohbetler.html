@@ -15,8 +15,6 @@
         ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
         .mesaj-giden { background-color: #0f172a; color: #ffffff; border-bottom-right-radius: 2px; }
         .mesaj-gelen { background-color: #ffffff; color: #0f172a; border-bottom-left-radius: 2px; }
-        .star-btn { transition: color 0.15s, transform 0.15s; cursor: pointer; color: #cbd5e1; }
-        .star-btn:hover, .star-btn.active { color: #facc15; transform: scale(1.08); }
     </style>
 </head>
 <body class="bg-[#f1f5f9] h-[100dvh] flex flex-col overflow-hidden w-full text-slate-900 antialiased">
@@ -37,11 +35,14 @@
     <!-- SOHBET ANA ALANI -->
     <main class="flex-1 flex max-w-7xl mx-auto w-full p-0 md:p-4 gap-0 md:gap-4 overflow-hidden min-h-0">
 
-        <!-- SOL PANEL: SOHBET LİSTESİ (JS .md:w-1/3 seçicisi korundu) -->
-        <div class="w-full md:w-1/3 bg-white md:rounded-md border-r md:border border-slate-200 flex flex-col h-full overflow-hidden">
+        <!-- SOL PANEL: SOHBET LİSTESİ -->
+        <div id="sohbet-listesi-panel" class="w-full md:w-1/3 bg-white md:rounded-md border-r md:border border-slate-200 flex flex-col h-full overflow-hidden">
             <div class="px-4 py-3.5 border-b border-slate-800 bg-[#0f172a] flex-shrink-0 flex items-center justify-between">
                 <h2 class="text-sm font-extrabold text-white tracking-wider uppercase">Mesajlarım</h2>
-                <span class="text-[10px] font-bold text-[#facc15] uppercase tracking-wider">Canlı</span>
+                <span class="text-[10px] font-bold text-[#facc15] uppercase tracking-wider flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Canlı
+                </span>
             </div>
 
             <div id="sohbet-listesi" class="flex-grow overflow-y-auto p-2 space-y-1.5 bg-white">
@@ -56,21 +57,20 @@
         </div>
 
         <!-- SAĞ PANEL: AKTİF SOHBET -->
-        <div class="hidden md:flex flex-col w-full md:w-2/3 bg-white md:rounded-md md:border border-slate-200 h-full overflow-hidden relative" id="sohbet-alani">
+        <div id="sohbet-alani" class="hidden md:flex flex-col w-full md:w-2/3 bg-white md:rounded-md md:border border-slate-200 h-full overflow-hidden relative">
 
             <div id="sohbet-bos" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-50 z-10 px-6 text-center">
                 <div class="w-16 h-16 bg-[#0f172a] text-[#facc15] rounded-md flex items-center justify-center mb-4">
                     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
                 </div>
                 <h3 class="text-base font-extrabold text-slate-900 uppercase tracking-wider">Trakas Mesajlaşma</h3>
-                <p class="text-xs text-slate-500 font-medium mt-1.5">Görüşmeye başlamak için soldan bir sohbet seçin.</p>
+                <p class="text-xs text-slate-500 font-medium mt-1.5">Görüşmeye ve buluşma planına geçmek için soldan bir sohbet seçin.</p>
             </div>
 
             <!-- SOHBET ÜST BİLGİ -->
             <div id="sohbet-header" class="px-3 py-2.5 md:px-4 md:py-3 border-b border-slate-200 bg-white flex justify-between items-center z-0 flex-shrink-0 gap-2 w-full">
-
                 <div class="flex items-center gap-2.5 md:gap-3 flex-1 min-w-0">
-                    <button onclick="solaDon()" class="md:hidden text-slate-700 hover:text-slate-950 bg-slate-100 hover:bg-slate-200 rounded flex-shrink-0 p-2 min-w-[38px] min-h-[38px] flex items-center justify-center cursor-pointer">
+                    <button type="button" onclick="solaDon()" class="md:hidden text-slate-700 hover:text-slate-950 bg-slate-100 hover:bg-slate-200 rounded flex-shrink-0 p-2 min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer" title="Listeye Dön">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path></svg>
                     </button>
                     <div class="w-10 h-10 md:w-11 md:h-11 bg-slate-100 rounded-sm overflow-hidden border border-slate-200 flex-shrink-0">
@@ -80,32 +80,56 @@
                         <h3 id="header-ilan-baslik" class="font-extrabold text-slate-900 tracking-tight text-xs md:text-sm truncate w-full">--</h3>
                         <p class="text-[11px] font-semibold text-slate-500 truncate w-full mt-0.5">
                             <span id="header-karsi-isim" class="font-bold text-slate-900">--</span>
-                            <span class="hidden md:inline"> ile görüşüyorsunuz</span>
+                            <span id="header-konum-bilgi" class="text-slate-400"></span>
                         </p>
                     </div>
                 </div>
 
-                <div id="header-sag-kisim" class="flex-shrink-0 flex items-center"></div>
+                <a id="header-ilan-link" href="index.html" target="_blank" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 px-3 py-2 min-h-[38px] rounded text-[11px] font-extrabold uppercase tracking-wider flex items-center gap-1 flex-shrink-0 transition-colors">
+                    <span>İlan</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
 
+            <!-- KOMPAKT TAKAS & BULUŞMA KONTROL ÇUBUĞU -->
+            <div id="takas-cubugu" class="hidden bg-slate-50 border-b border-slate-200 px-3 md:px-4 py-2.5 flex-shrink-0 z-10">
+                <div class="flex items-center justify-between gap-2">
+                    <button type="button" onclick="detayCekmeceToggle()" class="flex items-center gap-2.5 min-w-0 flex-1 text-left py-1 cursor-pointer focus:outline-none">
+                        <span id="cubuk-durum-nokta" class="w-2.5 h-2.5 rounded-full bg-amber-400 flex-shrink-0"></span>
+                        <div class="min-w-0 flex-1">
+                            <p id="cubuk-baslik" class="text-xs font-extrabold text-slate-900 truncate">Takas Durumu</p>
+                            <p id="cubuk-alt" class="text-[11px] font-medium text-slate-500 truncate">Detaylar için dokunun</p>
+                        </div>
+                        <svg id="cekmece-ok" class="w-4 h-4 text-slate-400 flex-shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+
+                    <div id="cubuk-aksiyon-alani" class="flex items-center gap-1.5 flex-shrink-0"></div>
+                </div>
+
+                <!-- AÇILIR DETAY ÇEKMECESİ -->
+                <div id="takas-detay-cekmece" class="hidden mt-3 pt-3 border-t border-slate-200 space-y-3 text-xs">
+                    <div id="cekmece-icerik"></div>
+                </div>
             </div>
 
             <!-- MESAJ LİSTESİ -->
             <div id="mesajlar-kutusu" class="flex-grow p-3 sm:p-4 overflow-y-auto bg-[#f1f5f9] flex flex-col gap-2.5 min-h-0 relative"></div>
 
             <!-- MESAJ GÖNDERME FORMU (iOS zoom engeli + safe-area) -->
-            <form id="mesaj-gonderme-formu" onsubmit="mesajGonder(event)" class="hidden px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:p-3.5 border-t border-slate-200 bg-white flex items-center gap-2 flex-shrink-0 z-20">
+            <form id="mesaj-gonderme-formu" onsubmit="mesajGonder(event)" class="hidden px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:p-3.5 border-t border-slate-200 bg-white flex items-center gap-2 flex-shrink-0 z-20">
                 <input
                     type="text"
                     id="mesaj-input"
                     required
                     autocomplete="off"
                     placeholder="Mesajınızı yazın..."
-                    class="flex-grow min-w-0 bg-slate-100 border border-slate-300 px-3.5 py-2.5 min-h-[44px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-medium text-slate-900 placeholder-slate-400 transition-colors"
+                    onfocus="setTimeout(() => { const k = document.getElementById('mesajlar-kutusu'); k.scrollTop = k.scrollHeight; }, 250)"
+                    class="flex-grow min-w-0 bg-slate-100 border border-slate-300 px-3.5 py-2.5 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-medium text-slate-900 placeholder-slate-400 transition-colors"
                 >
                 <button
                     type="submit"
                     id="gonder-btn"
-                    class="bg-[#0f172a] hover:bg-black text-[#facc15] px-4 md:px-6 min-h-[44px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors flex-shrink-0 flex items-center justify-center cursor-pointer"
+                    class="bg-[#0f172a] hover:bg-black text-[#facc15] px-4 md:px-6 min-h-[46px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors flex-shrink-0 flex items-center justify-center cursor-pointer"
                 >
                     <span class="hidden md:inline">Gönder</span>
                     <svg class="w-5 h-5 md:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
@@ -115,52 +139,220 @@
         </div>
     </main>
 
-    <!-- KURUMSAL MODAL -->
-    <div id="ozel-modal" class="hidden fixed inset-0 z-[999] flex items-center justify-center px-4">
+    <!-- MODAL 1: BULUŞMA PLANLA -->
+    <div id="bulusma-modal" class="hidden fixed inset-0 z-[1000] flex items-end sm:items-center justify-center sm:px-4">
+        <div class="absolute inset-0 bg-slate-950/80" onclick="katmanGizle('bulusma-modal')"></div>
+        <div class="relative bg-white rounded-t-xl sm:rounded-md shadow-2xl w-full max-w-md max-h-[88dvh] overflow-y-auto border border-slate-300 pb-[env(safe-area-inset-bottom)]">
+            <div class="bg-[#0f172a] px-5 py-4 flex items-center justify-between border-b border-slate-800 sticky top-0 z-10">
+                <div>
+                    <span class="text-[10px] font-extrabold text-[#facc15] uppercase tracking-wider">Adım 1 / 2</span>
+                    <h3 class="text-base font-extrabold text-white tracking-tight mt-0.5">Buluşma Planla</h3>
+                </div>
+                <button type="button" onclick="katmanGizle('bulusma-modal')" class="text-slate-400 hover:text-white p-1.5 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form onsubmit="bulusmaPlaniGonder(event)" class="p-5 space-y-4">
+                <div class="bg-slate-50 border border-slate-200 rounded p-3 text-[11px] font-medium text-slate-600 leading-relaxed">
+                    <strong class="text-slate-900">Güvenli Buluşma Kuralı:</strong> AVM girişi, metro/tramvay durağı veya işlek bir kafe gibi kamuya açık bir yer seçin. Plan karşı tarafça onaylandığında <strong>4 haneli Takas Kodu</strong> oluşur.
+                </div>
+
+                <div>
+                    <label for="plan-teslimat" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Teslimat Yöntemi</label>
+                    <div class="relative">
+                        <select id="plan-teslimat" onchange="planTeslimatDegisti()" class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 appearance-none pr-10">
+                            <option value="Yüz Yüze">Yüz Yüze (Elden Takas — Önerilen)</option>
+                            <option value="Kargo">Kargo ile Takas (Tarafların Sorumluluğunda)</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="plan-kargo-uyari" class="hidden bg-amber-50 border border-amber-200 rounded p-3 text-[11px] font-semibold text-amber-900 leading-snug">
+                    Trakas kargo aracılığı veya ödeme güvencesi sunmaz. Şehir dışı kargo gönderimlerinde sorumluluk tamamen taraflara aittir.
+                </div>
+
+                <div>
+                    <label for="plan-yer" id="plan-yer-label" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Buluşma Noktası <span class="text-red-600">*</span></label>
+                    <input type="text" id="plan-yer" required minlength="3" maxlength="160" placeholder="Örn: Kent Meydanı AVM — Ana Giriş Kafe" class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 placeholder-slate-400">
+                </div>
+
+                <div>
+                    <label for="plan-tarih" id="plan-tarih-label" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Tarih ve Saat <span class="text-red-600">*</span></label>
+                    <input type="datetime-local" id="plan-tarih" required class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 appearance-none">
+                </div>
+
+                <div class="flex gap-2.5 pt-2">
+                    <button type="button" onclick="katmanGizle('bulusma-modal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 min-h-[46px] rounded text-xs uppercase tracking-wider cursor-pointer">İptal</button>
+                    <button type="submit" id="plan-gonder-btn" class="flex-1 bg-[#0f172a] hover:bg-black text-[#facc15] font-extrabold py-3.5 min-h-[46px] rounded text-xs uppercase tracking-wider cursor-pointer">Planı Gönder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: 4 HANELİ TAKAS KODU DOĞRULAMA -->
+    <div id="kod-modal" class="hidden fixed inset-0 z-[1000] flex items-end sm:items-center justify-center sm:px-4">
+        <div class="absolute inset-0 bg-slate-950/80" onclick="katmanGizle('kod-modal')"></div>
+        <div class="relative bg-white rounded-t-xl sm:rounded-md shadow-2xl w-full max-w-sm max-h-[88dvh] overflow-y-auto border border-slate-300 pb-[env(safe-area-inset-bottom)]">
+            <div class="bg-[#0f172a] px-5 py-4 flex items-center justify-between border-b border-slate-800">
+                <div>
+                    <span class="text-[10px] font-extrabold text-[#facc15] uppercase tracking-wider">Adım 2 / 2</span>
+                    <h3 class="text-base font-extrabold text-white tracking-tight mt-0.5">Takası Tamamla</h3>
+                </div>
+                <button type="button" onclick="katmanGizle('kod-modal')" class="text-slate-400 hover:text-white p-1.5 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form onsubmit="takasKodunuOnayla(event)" class="p-5 space-y-4">
+                <p class="text-xs font-medium text-slate-600 leading-relaxed">
+                    Ürünleri yüz yüze inceleyip anlaştıysanız, <strong>ilan sahibinin ekranındaki 4 haneli Takas Kodunu</strong> aşağıya girin. Onaylandığında iki ilan da otomatik olarak <strong>Takaslandı</strong> durumuna geçer.
+                </p>
+
+                <div>
+                    <label for="takas-kodu-input" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5 text-center">4 Haneli Takas Kodu</label>
+                    <input
+                        type="text"
+                        id="takas-kodu-input"
+                        inputmode="numeric"
+                        pattern="[0-9]{4}"
+                        maxlength="4"
+                        required
+                        autocomplete="one-time-code"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4)"
+                        placeholder="0000"
+                        class="w-full bg-slate-50 border-2 border-slate-300 focus:border-[#0f172a] focus:bg-white py-3.5 min-h-[56px] rounded text-center text-2xl font-black tracking-[0.5em] text-slate-950 outline-none"
+                    >
+                </div>
+
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" onclick="katmanGizle('kod-modal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 min-h-[46px] rounded text-xs uppercase tracking-wider cursor-pointer">Vazgeç</button>
+                    <button type="submit" id="kod-onayla-btn" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 min-h-[46px] rounded text-xs uppercase tracking-wider cursor-pointer">Onayla & Bitir</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: PUANLAMA & YORUM -->
+    <div id="puan-modal" class="hidden fixed inset-0 z-[1000] flex items-end sm:items-center justify-center sm:px-4">
+        <div class="absolute inset-0 bg-slate-950/80" onclick="katmanGizle('puan-modal')"></div>
+        <div class="relative bg-white rounded-t-xl sm:rounded-md shadow-2xl w-full max-w-sm max-h-[88dvh] overflow-y-auto border border-slate-300 pb-[env(safe-area-inset-bottom)]">
+            <div class="bg-[#0f172a] px-5 py-4 flex items-center justify-between border-b border-slate-800">
+                <div>
+                    <span class="text-[10px] font-extrabold text-[#facc15] uppercase tracking-wider">Güven Skoru</span>
+                    <h3 class="text-base font-extrabold text-white tracking-tight mt-0.5">Takası Değerlendir</h3>
+                </div>
+                <button type="button" onclick="katmanGizle('puan-modal')" class="text-slate-400 hover:text-white p-1.5 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form onsubmit="puanGonder(event)" class="p-5 space-y-4">
+                <p class="text-xs font-medium text-slate-600 text-center">Takas deneyiminiz nasıldı? Verdiğiniz puan karşı tarafın profil güven skoruna yansır.</p>
+
+                <div class="flex items-center justify-center gap-2 py-2">
+                    <button type="button" onclick="puanSec(1)" data-p="1" class="yildiz-btn w-11 h-11 rounded border border-slate-200 flex items-center justify-center text-2xl text-slate-300 cursor-pointer">★</button>
+                    <button type="button" onclick="puanSec(2)" data-p="2" class="yildiz-btn w-11 h-11 rounded border border-slate-200 flex items-center justify-center text-2xl text-slate-300 cursor-pointer">★</button>
+                    <button type="button" onclick="puanSec(3)" data-p="3" class="yildiz-btn w-11 h-11 rounded border border-slate-200 flex items-center justify-center text-2xl text-slate-300 cursor-pointer">★</button>
+                    <button type="button" onclick="puanSec(4)" data-p="4" class="yildiz-btn w-11 h-11 rounded border border-slate-200 flex items-center justify-center text-2xl text-slate-300 cursor-pointer">★</button>
+                    <button type="button" onclick="puanSec(5)" data-p="5" class="yildiz-btn w-11 h-11 rounded border border-slate-200 flex items-center justify-center text-2xl text-slate-300 cursor-pointer">★</button>
+                </div>
+                <input type="hidden" id="secili-puan" value="5">
+
+                <div>
+                    <label for="puan-yorum" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Kısa Yorum <span class="text-slate-400 font-medium normal-case">(İsteğe bağlı)</span></label>
+                    <textarea id="puan-yorum" rows="3" maxlength="300" placeholder="Örn: Zamanında geldi, ürün anlatıldığı gibiydi." class="w-full bg-slate-50 border border-slate-300 p-3 rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-medium text-slate-900 placeholder-slate-400 resize-none"></textarea>
+                </div>
+
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" onclick="katmanGizle('puan-modal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 min-h-[46px] rounded text-xs uppercase tracking-wider cursor-pointer">Sonra</button>
+                    <button type="submit" id="puan-gonder-btn" class="flex-1 bg-[#0f172a] hover:bg-black text-[#facc15] font-extrabold py-3.5 min-h-[46px] rounded text-xs uppercase tracking-wider cursor-pointer">Puanı Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 4: ANLAŞMAYI İPTAL ET -->
+    <div id="iptal-modal" class="hidden fixed inset-0 z-[1000] flex items-end sm:items-center justify-center sm:px-4">
+        <div class="absolute inset-0 bg-slate-950/80" onclick="katmanGizle('iptal-modal')"></div>
+        <div class="relative bg-white rounded-t-xl sm:rounded-md shadow-2xl w-full max-w-sm max-h-[88dvh] overflow-y-auto border border-slate-300 pb-[env(safe-area-inset-bottom)]">
+            <div class="bg-[#0f172a] px-5 py-4 flex items-center justify-between border-b border-slate-800">
+                <h3 class="text-base font-extrabold text-white tracking-tight">Anlaşmayı İptal Et</h3>
+                <button type="button" onclick="katmanGizle('iptal-modal')" class="text-slate-400 hover:text-white p-1.5 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form onsubmit="anlasmayiIptalEt(event)" class="p-5 space-y-4">
+                <p class="text-xs font-medium text-slate-600 leading-relaxed">
+                    Anlaşmayı iptal ettiğinizde iki ilan da vitrinde <strong>Aktif</strong> olarak kalmaya devam eder.
+                </p>
+                <div>
+                    <label for="iptal-sebep" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">İptal Sebebi</label>
+                    <select id="iptal-sebep" required class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900">
+                        <option value="Takastan vazgeçtim">Takastan vazgeçtim</option>
+                        <option value="Buluşma saati/yeri uyuşmadı">Buluşma saati veya yeri uyuşmadı</option>
+                        <option value="Ürün beklentimi karşılamadı">Ürün beklentimi karşılamadı</option>
+                        <option value="Karşı tarafa ulaşılamadı">Karşı tarafa ulaşılamadı</option>
+                        <option value="Diğer">Diğer</option>
+                    </select>
+                </div>
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" onclick="katmanGizle('iptal-modal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 min-h-[46px] rounded text-xs uppercase tracking-wider cursor-pointer">Vazgeç</button>
+                    <button type="submit" id="iptal-onayla-btn" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-extrabold py-3.5 min-h-[46px] rounded text-xs uppercase tracking-wider cursor-pointer">İptal Et</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 5: SORUN / GELMEDİ BİLDİR -->
+    <div id="sorun-modal" class="hidden fixed inset-0 z-[1000] flex items-end sm:items-center justify-center sm:px-4">
+        <div class="absolute inset-0 bg-slate-950/80" onclick="katmanGizle('sorun-modal')"></div>
+        <div class="relative bg-white rounded-t-xl sm:rounded-md shadow-2xl w-full max-w-sm max-h-[88dvh] overflow-y-auto border border-slate-300 pb-[env(safe-area-inset-bottom)]">
+            <div class="bg-[#0f172a] px-5 py-4 flex items-center justify-between border-b border-slate-800">
+                <div>
+                    <span class="text-[10px] font-extrabold text-red-400 uppercase tracking-wider">Güvenlik Bildirimi</span>
+                    <h3 class="text-base font-extrabold text-white tracking-tight mt-0.5">Sorun / Gelmedi Bildir</h3>
+                </div>
+                <button type="button" onclick="katmanGizle('sorun-modal')" class="text-slate-400 hover:text-white p-1.5 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form onsubmit="sorunBildirGonder(event)" class="p-5 space-y-4">
+                <div>
+                    <label for="sorun-sebep" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Yaşanan Sorun <span class="text-red-600">*</span></label>
+                    <select id="sorun-sebep" required class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900">
+                        <option value="Randevuya gelmedi">Karşı taraf randevuya gelmedi</option>
+                        <option value="Ürün anlatıldığı gibi değildi">Ürün anlatıldığı gibi değildi / kusurlu çıktı</option>
+                        <option value="Uygunsuz davranış / hakaret">Uygunsuz davranış veya hakaret</option>
+                        <option value="Dolandırıcılık şüphesi">Dolandırıcılık şüphesi</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="sorun-detay" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Açıklama</label>
+                    <textarea id="sorun-detay" rows="3" maxlength="300" placeholder="Kısaca ne yaşandığını yazın..." class="w-full bg-slate-50 border border-slate-300 p-3 rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-medium text-slate-900 placeholder-slate-400 resize-none"></textarea>
+                </div>
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" onclick="katmanGizle('sorun-modal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 min-h-[46px] rounded text-xs uppercase tracking-wider cursor-pointer">İptal</button>
+                    <button type="submit" id="sorun-gonder-btn" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-extrabold py-3.5 min-h-[46px] rounded text-xs uppercase tracking-wider cursor-pointer">Bildir</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- BİLGİ MODALI -->
+    <div id="ozel-modal" class="hidden fixed inset-0 z-[1100] flex items-center justify-center px-4">
         <div class="absolute inset-0 bg-slate-950/75" onclick="modalKapat()"></div>
         <div id="ozel-modal-kutu" class="relative bg-white p-6 rounded-md border border-slate-300 shadow-2xl w-full max-w-sm transform scale-95 opacity-0 transition-all duration-200">
             <div class="text-center">
                 <div id="modal-ikon" class="mx-auto flex items-center justify-center h-12 w-12 rounded-md mb-4"></div>
                 <h3 id="modal-baslik" class="text-base font-extrabold text-slate-900 mb-2 uppercase tracking-wide">Bilgi</h3>
                 <p id="modal-mesaj" class="text-slate-600 font-medium text-sm mb-6 leading-relaxed"></p>
-                <div class="flex justify-center gap-2.5">
-                    <button id="modal-btn-ikincil" onclick="modalKapat()" class="hidden flex-1 bg-slate-100 text-slate-800 font-bold px-4 py-3 min-h-[44px] rounded hover:bg-slate-200 transition-colors uppercase text-xs tracking-wider cursor-pointer">İptal</button>
-                    <button id="modal-btn-ana" onclick="modalKapat()" class="flex-1 bg-[#0f172a] text-[#facc15] font-extrabold px-4 py-3 min-h-[44px] rounded hover:bg-black transition-colors uppercase text-xs tracking-wider cursor-pointer">Tamam</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- DEĞERLENDİRME (GÜVEN SKORU) MODALI -->
-    <div id="degerlendirme-modal" class="hidden fixed inset-0 z-[1000] flex items-center justify-center px-4">
-        <div class="absolute inset-0 bg-slate-950/85" onclick="degerlendirmeModalKapat()"></div>
-        <div id="degerlendirme-modal-kutu" class="relative bg-white p-6 rounded-md shadow-2xl w-full max-w-md transform scale-95 opacity-0 transition-all duration-200 border border-slate-300">
-            <div class="text-center mb-5">
-                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-md bg-[#0f172a] text-[#facc15] mb-3">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
-                </div>
-                <h3 class="text-lg font-extrabold text-slate-900 tracking-tight uppercase">Ticareti Değerlendir</h3>
-                <p class="text-slate-500 font-medium text-xs mt-1">Bu puan karşı tarafın Güven Skorunu etkiler.</p>
-            </div>
-            <div class="space-y-5">
-                <div>
-                    <label class="block text-center text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2.5">Güven Puanınız</label>
-                    <div class="flex justify-center gap-2" id="yildiz-alani">
-                        <svg class="w-10 h-10 star-btn" onclick="puanVer(1)" onmouseover="yildizHover(1)" onmouseout="yildizCek()" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                        <svg class="w-10 h-10 star-btn" onclick="puanVer(2)" onmouseover="yildizHover(2)" onmouseout="yildizCek()" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                        <svg class="w-10 h-10 star-btn" onclick="puanVer(3)" onmouseover="yildizHover(3)" onmouseout="yildizCek()" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                        <svg class="w-10 h-10 star-btn" onclick="puanVer(4)" onmouseover="yildizHover(4)" onmouseout="yildizCek()" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                        <svg class="w-10 h-10 star-btn" onclick="puanVer(5)" onmouseover="yildizHover(5)" onmouseout="yildizCek()" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-center text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Deneyiminizi Kısaca Yazın</label>
-                    <textarea id="degerlendirme-yorum" rows="3" placeholder="Zamanında geldi mi? Ürün anlatıldığı gibi miydi?" class="w-full bg-slate-50 border border-slate-300 p-3 rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-medium transition-colors resize-none text-slate-900 placeholder-slate-400"></textarea>
-                </div>
-                <button id="degerlendirme-gonder-btn" onclick="degerlendirmeGonder()" class="w-full bg-[#0f172a] hover:bg-black text-[#facc15] font-extrabold px-4 py-3.5 min-h-[46px] rounded transition-colors uppercase text-xs tracking-wider flex items-center justify-center gap-2 cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    Değerlendirmeyi Gönder
-                </button>
+                <button id="modal-btn-ana" onclick="modalKapat()" class="w-full bg-[#0f172a] text-[#facc15] font-extrabold px-4 py-3 min-h-[44px] rounded hover:bg-black transition-colors uppercase text-xs tracking-wider cursor-pointer">Tamam</button>
             </div>
         </div>
     </div>
@@ -170,12 +362,56 @@
         const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2bmF6aGZhaHRqY2RzcGNsa2lzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMyMTgxNzEsImV4cCI6MjA4ODc5NDE3MX0.Z2bKgccAQX8dgex99cQL-GLpTYU1vhb-0BqWiuIMhxU';
         const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
 
+        const urlParams = new URLSearchParams(window.location.search);
+        const baslangicTeklifId = urlParams.get('teklif_id');
+
         let benimEmailim = "";
         let tumSohbetler = [];
         let aktifTeklifId = null;
         let aktifKarsiEmail = "";
         let realtimeAbonelik = null;
-        let secilenPuan = 0;
+        let teklifRealtime = null;
+        let cekmeceAcik = false;
+        let modalOnayFonk = null;
+
+        function guvenliMetin(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function tarihSaatFormatla(isoStr) {
+            if (!isoStr) return '';
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return '';
+            return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' }) + ' ' +
+                   d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function localDatetimeMin() {
+            const d = new Date();
+            d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+            return d.toISOString().slice(0, 16);
+        }
+
+        function katmanGoster(id) { document.getElementById(id).classList.remove('hidden'); }
+        function katmanGizle(id) { document.getElementById(id).classList.add('hidden'); }
+
+        function detayCekmeceToggle() {
+            cekmeceAcik = !cekmeceAcik;
+            document.getElementById('takas-detay-cekmece').classList.toggle('hidden', !cekmeceAcik);
+            document.getElementById('cekmece-ok').style.transform = cekmeceAcik ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
+        function detayCekmeceAc() {
+            if (!cekmeceAcik) detayCekmeceToggle();
+        }
+
+        function aktifSohbetBul() {
+            if (!aktifTeklifId) return null;
+            return tumSohbetler.find(s => String(s.teklif_id) === String(aktifTeklifId)) || null;
+        }
 
         async function sitemiCalistir() {
             try {
@@ -188,12 +424,29 @@
 
                 await sohbetListesiniCek();
                 await bildirimleriKontrolEt();
+                canliYayinAboneligiBaslat();
+
+                // Teklifler sayfasından ?teklif_id=... ile gelindiyse ilgili sohbeti otomatik aç
+                if (baslangicTeklifId) {
+                    const hedef = tumSohbetler.find(s => String(s.teklif_id) === String(baslangicTeklifId));
+                    if (hedef) {
+                        sohbetiAc(hedef.teklif_id);
+                    }
+                }
+
+                // Mobilde sekmeden geri dönünce verileri sessizce eşitle
+                document.addEventListener('visibilitychange', () => {
+                    if (!document.hidden && benimEmailim) {
+                        sohbetListesiniCek(true);
+                        bildirimleriKontrolEt();
+                    }
+                });
             } catch (err) {
                 console.error("Sistem Başlatma Hatası:", err);
                 document.getElementById('sohbet-listesi').innerHTML = `
                     <div class="p-4 m-2 bg-red-50 border border-red-200 rounded text-center">
-                        <div class="text-red-700 font-extrabold text-xs uppercase tracking-wider mb-1.5 border-b border-red-200 pb-1.5">Kritik Bir Hata Oluştu</div>
-                        <div class="text-xs font-medium text-slate-700 break-words">${err.message}</div>
+                        <div class="text-red-700 font-extrabold text-xs uppercase tracking-wider mb-1.5 border-b border-red-200 pb-1.5">Bir Hata Oluştu</div>
+                        <div class="text-xs font-medium text-slate-700 break-words">${guvenliMetin(err.message)}</div>
                     </div>`;
             }
         }
@@ -219,13 +472,11 @@
                     .is('okundu', false);
                 const okunmamisMesaj = mesajCount || 0;
 
-                const teklifRozetler = document.querySelectorAll('.nav-teklif-badge');
-                teklifRozetler.forEach(el => {
+                document.querySelectorAll('.nav-teklif-badge').forEach(el => {
                     el.innerHTML = bekleyenTeklif > 0 ? `<span class="bg-red-600 text-white rounded px-1.5 py-0.5 text-[10px] ml-1.5 font-bold">${bekleyenTeklif}</span>` : '';
                 });
 
-                const mesajRozetler = document.querySelectorAll('.nav-mesaj-badge');
-                mesajRozetler.forEach(el => {
+                document.querySelectorAll('.nav-mesaj-badge').forEach(el => {
                     el.innerHTML = okunmamisMesaj > 0 ? `<span class="bg-red-600 text-white rounded px-1.5 py-0.5 text-[10px] ml-1.5 font-bold">${okunmamisMesaj}</span>` : '';
                 });
             } catch (err) {
@@ -241,63 +492,81 @@
                     .eq('alici_email', benimEmailim)
                     .is('okundu', false);
             } catch (err) {
-                console.error("Okundu isaretleme hatasi", err);
+                console.error("Okundu işaretleme hatası:", err);
             }
         }
 
-        async function sohbetListesiniCek() {
+        async function sohbetListesiniCek(sessizMi = false) {
             try {
-                const { data: gidenler, error: gidenErr } = await _supabase.from('teklifler')
-                    .select('id, ilan_id, teklif_veren_email, durum, ilan_sahibi_onay, teklif_veren_onay, ilan_sahibi_puan, teklif_veren_puan, teklif_edilen_ilan_id, teklif_nakit')
+                const { data: gidenler, error: gidenErr } = await _supabase
+                    .from('teklifler')
+                    .select('*')
                     .eq('teklif_veren_email', benimEmailim)
-                    .in('durum', ['Kabul Edildi', 'Tamamlandı', 'Bekliyor']);
+                    .in('durum', ['Kabul Edildi', 'Tamamlandı', 'Bekliyor', 'İptal Edildi'])
+                    .order('created_at', { ascending: false });
 
                 if (gidenErr) throw gidenErr;
 
-                const { data: ilanlarim, error: ilanErr } = await _supabase.from('ilanlar').select('id, baslik, resim_url, sahip_email').eq('sahip_email', benimEmailim);
+                const { data: ilanlarim, error: ilanErr } = await _supabase
+                    .from('ilanlar')
+                    .select('id')
+                    .eq('sahip_email', benimEmailim);
                 if (ilanErr) throw ilanErr;
 
                 const benimIlanIdleri = ilanlarim ? ilanlarim.map(i => i.id) : [];
 
                 let gelenler = [];
                 if (benimIlanIdleri.length > 0) {
-                    const { data, error: gelenErr } = await _supabase.from('teklifler')
-                        .select('id, ilan_id, teklif_veren_email, durum, ilan_sahibi_onay, teklif_veren_onay, ilan_sahibi_puan, teklif_veren_puan, teklif_edilen_ilan_id, teklif_nakit')
+                    const { data, error: gelenErr } = await _supabase
+                        .from('teklifler')
+                        .select('*')
                         .in('ilan_id', benimIlanIdleri)
-                        .in('durum', ['Kabul Edildi', 'Tamamlandı', 'Bekliyor']);
+                        .in('durum', ['Kabul Edildi', 'Tamamlandı', 'Bekliyor', 'İptal Edildi'])
+                        .order('created_at', { ascending: false });
                     if (gelenErr) throw gelenErr;
                     gelenler = data || [];
                 }
 
-                const birlesikTeklifler = [...(gidenler || []), ...gelenler];
+                // Tekil teklif listesi (en yeniden eskiye)
+                const teklifMap = new Map();
+                [...(gidenler || []), ...gelenler].forEach(t => teklifMap.set(String(t.id), t));
+                const birlesikTeklifler = Array.from(teklifMap.values())
+                    .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
 
                 if (birlesikTeklifler.length === 0) {
+                    tumSohbetler = [];
                     document.getElementById('sohbet-listesi').innerHTML = `<div class="p-6 text-center text-slate-500 font-bold text-xs uppercase tracking-wider border border-slate-200 rounded m-2 bg-slate-50">Henüz sohbetiniz yok.</div>`;
                     return;
                 }
 
-                const { data: okunmamisData } = await _supabase.from('mesajlar')
+                const { data: okunmamisData } = await _supabase
+                    .from('mesajlar')
                     .select('teklif_id')
                     .eq('alici_email', benimEmailim)
                     .is('okundu', false);
 
                 const okunmamisMap = {};
                 if (okunmamisData) {
-                    okunmamisData.forEach(m => { okunmamisMap[m.teklif_id] = (okunmamisMap[m.teklif_id] || 0) + 1; });
+                    okunmamisData.forEach(m => {
+                        const key = String(m.teklif_id);
+                        okunmamisMap[key] = (okunmamisMap[key] || 0) + 1;
+                    });
                 }
 
-                const tumİlgiliIlanIdleri = [...new Set([
+                const tumIlgiliIlanIdleri = [...new Set([
                     ...birlesikTeklifler.map(t => t.ilan_id),
                     ...birlesikTeklifler.map(t => t.teklif_edilen_ilan_id).filter(id => id != null)
                 ])];
 
-                const { data: tumIlanDetaylari, error: detayErr } = await _supabase.from('ilanlar').select('id, baslik, resim_url, sahip_email').in('id', tumİlgiliIlanIdleri);
+                const { data: tumIlanDetaylari, error: detayErr } = await _supabase
+                    .from('ilanlar')
+                    .select('id, baslik, resim_url, sahip_email, sehir, ilce, teslimat_tipi, durum')
+                    .in('id', tumIlgiliIlanIdleri);
                 if (detayErr) throw detayErr;
 
                 tumSohbetler = birlesikTeklifler.map(teklif => {
-                    const ilan = tumIlanDetaylari?.find(i => i.id === teklif.ilan_id);
-                    const teklifEdilenIlan = tumIlanDetaylari?.find(i => i.id === teklif.teklif_edilen_ilan_id);
-
+                    const ilan = tumIlanDetaylari?.find(i => String(i.id) === String(teklif.ilan_id));
+                    const teklifEdilenIlan = tumIlanDetaylari?.find(i => String(i.id) === String(teklif.teklif_edilen_ilan_id));
                     if (!ilan) return null;
 
                     const isBenimIlanim = ilan.sahip_email === benimEmailim;
@@ -309,43 +578,74 @@
                         is_benim_ilanim: isBenimIlanim,
                         ilan_detay: ilan,
                         teklif_edilen_ilan_detay: teklifEdilenIlan || null,
-                        teklif_nakit: teklif.teklif_nakit || 0,
-                        ilan_sahibi_onay: teklif.ilan_sahibi_onay,
-                        teklif_veren_onay: teklif.teklif_veren_onay,
-                        durum: teklif.durum,
+                        teklif_nakit: Number(teklif.teklif_nakit) || 0,
+                        durum: teklif.durum || 'Bekliyor',
+                        bulusma_yeri: teklif.bulusma_yeri || '',
+                        bulusma_tarihi: teklif.bulusma_tarihi || null,
+                        bulusma_teslimat: teklif.bulusma_teslimat || 'Yüz Yüze',
+                        bulusma_onerici_email: teklif.bulusma_onerici_email || '',
+                        bulusma_durumu: teklif.bulusma_durumu || 'Planlanmadı',
+                        takas_kodu: teklif.takas_kodu || null,
+                        iptal_sebebi: teklif.iptal_sebebi || '',
+                        ilan_sahibi_puan: teklif.ilan_sahibi_puan,
+                        teklif_veren_puan: teklif.teklif_veren_puan,
                         ben_puan_verdim_mi: isBenimIlanim ? (teklif.teklif_veren_puan != null) : (teklif.ilan_sahibi_puan != null),
-                        okunmamis_sayisi: okunmamisMap[teklif.id] || 0
+                        benim_verdigim_puan: isBenimIlanim ? teklif.teklif_veren_puan : teklif.ilan_sahibi_puan,
+                        okunmamis_sayisi: okunmamisMap[String(teklif.id)] || 0
                     };
-                }).filter(s => s !== null);
+                }).filter(Boolean);
 
                 if (tumSohbetler.length === 0) {
-                    document.getElementById('sohbet-listesi').innerHTML = `<div class="p-6 text-center text-slate-500 font-bold text-xs uppercase tracking-wider border border-slate-200 rounded m-2 bg-slate-50">Tüm sohbetlere ait ilanlar silinmiş.</div>`;
+                    document.getElementById('sohbet-listesi').innerHTML = `<div class="p-6 text-center text-slate-500 font-bold text-xs uppercase tracking-wider border border-slate-200 rounded m-2 bg-slate-50">Aktif sohbet bulunamadı.</div>`;
                     return;
                 }
 
                 listeyiCiz();
 
+                const aktifSohbet = aktifSohbetBul();
+                if (aktifSohbet) {
+                    takasCubugunuCiz(aktifSohbet);
+                }
+
             } catch (e) {
-                console.error("Sohbet çekme hatası:", e);
-                document.getElementById('sohbet-listesi').innerHTML = `
-                    <div class="p-4 m-2 bg-red-50 border border-red-200 rounded text-center">
-                        <div class="text-red-700 font-extrabold text-xs uppercase tracking-wider mb-1.5 border-b border-red-200 pb-1.5">Veritabanı Hatası</div>
-                        <div class="text-xs font-medium text-slate-700 break-words">${e.message}</div>
-                    </div>`;
+                if (!sessizMi) {
+                    console.error("Sohbet çekme hatası:", e);
+                    document.getElementById('sohbet-listesi').innerHTML = `
+                        <div class="p-4 m-2 bg-red-50 border border-red-200 rounded text-center">
+                            <div class="text-red-700 font-extrabold text-xs uppercase tracking-wider mb-1.5 border-b border-red-200 pb-1.5">Veritabanı Hatası</div>
+                            <div class="text-xs font-medium text-slate-700 break-words">${guvenliMetin(e.message)}</div>
+                        </div>`;
+                }
             }
+        }
+
+        function sohbetListeRozetiHtml(s) {
+            if (s.durum === 'Tamamlandı') {
+                return `<span class="bg-emerald-950 text-emerald-400 border border-emerald-800 px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase tracking-wider flex-shrink-0">✓ Takaslandı</span>`;
+            }
+            if (s.durum === 'İptal Edildi') {
+                return `<span class="bg-red-50 text-red-600 border border-red-200 px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase tracking-wider flex-shrink-0">İptal</span>`;
+            }
+            if (s.durum === 'Kabul Edildi' && s.bulusma_durumu === 'Onaylandı') {
+                return `<span class="bg-emerald-50 text-emerald-700 border border-emerald-300 px-1.5 py-0.5 rounded-sm text-[9px] font-extrabold uppercase tracking-wider flex-shrink-0">Buluşma Onaylı</span>`;
+            }
+            if (s.durum === 'Kabul Edildi' && s.bulusma_durumu === 'Onay Bekliyor') {
+                return `<span class="bg-amber-50 text-amber-800 border border-amber-300 px-1.5 py-0.5 rounded-sm text-[9px] font-extrabold uppercase tracking-wider flex-shrink-0">Plan Bekliyor</span>`;
+            }
+            if (s.durum === 'Bekliyor') {
+                return `<span class="bg-slate-100 text-slate-600 border border-slate-200 px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase tracking-wider flex-shrink-0">Bekliyor</span>`;
+            }
+            return '';
         }
 
         function listeyiCiz() {
             let html = "";
             tumSohbetler.forEach(sohbet => {
-                const ilkResim = sohbet.ilan_detay.resim_url ? sohbet.ilan_detay.resim_url.split(',')[0] : "";
-                const karsiIsim = sohbet.karsi_email.split('@')[0].toUpperCase();
+                const ilkResim = sohbet.ilan_detay.resim_url ? sohbet.ilan_detay.resim_url.split(',')[0].trim() : "";
+                const karsiIsim = guvenliMetin(sohbet.karsi_email.split('@')[0].toUpperCase());
+                const rozet = sohbetListeRozetiHtml(sohbet);
 
-                const durumRozeti = sohbet.durum === 'Tamamlandı'
-                    ? `<span class="inline-flex items-center gap-1 bg-emerald-950 text-emerald-400 border border-emerald-800 px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase tracking-wider ml-2 flex-shrink-0">✓ Takaslandı</span>`
-                    : '';
-
-                const aktifClass = sohbet.teklif_id == aktifTeklifId
+                const aktifClass = String(sohbet.teklif_id) === String(aktifTeklifId)
                     ? 'bg-slate-100 border-l-4 border-l-[#0f172a] border-slate-300'
                     : 'bg-white border-slate-200 hover:bg-slate-50 hover:border-slate-300';
                 const metinClass = sohbet.okunmamis_sayisi > 0 ? 'text-slate-900 font-bold' : 'text-slate-500 font-medium';
@@ -354,13 +654,16 @@
                     : '';
 
                 html += `
-                <div onclick="sohbetiAc('${sohbet.teklif_id}', '${sohbet.karsi_email}', '${sohbet.ilan_detay.baslik.replace(/'/g, "\\'")}', '${ilkResim}')" class="flex items-center gap-3 p-3 rounded border cursor-pointer transition-colors ${aktifClass} sohbet-item" id="btn-sohbet-${sohbet.teklif_id}">
+                <div onclick="sohbetiAc('${guvenliMetin(sohbet.teklif_id)}')" class="flex items-center gap-3 p-3 rounded border cursor-pointer transition-colors ${aktifClass}" id="btn-sohbet-${guvenliMetin(sohbet.teklif_id)}">
                     <div class="w-11 h-11 rounded-sm bg-slate-200 overflow-hidden flex-shrink-0 border border-slate-300 relative">
-                        ${ilkResim ? `<img src="${ilkResim}" onerror="this.style.display='none'" class="w-full h-full object-cover">` : `<div class="w-full h-full flex items-center justify-center text-[9px] font-bold text-slate-500">YOK</div>`}
+                        ${ilkResim ? `<img src="${guvenliMetin(ilkResim)}" onerror="this.style.display='none'" class="w-full h-full object-cover">` : `<div class="w-full h-full flex items-center justify-center text-[9px] font-bold text-slate-500">YOK</div>`}
                     </div>
                     <div class="flex-grow min-w-0 pr-1">
-                        <h4 class="font-extrabold text-xs sm:text-sm text-slate-900 truncate flex items-center">${karsiIsim}${durumRozeti}</h4>
-                        <p class="text-[11px] ${metinClass} truncate mt-0.5">İlan: ${sohbet.ilan_detay.baslik}</p>
+                        <div class="flex items-center gap-1.5">
+                            <h4 class="font-extrabold text-xs sm:text-sm text-slate-900 truncate">${karsiIsim}</h4>
+                            ${rozet}
+                        </div>
+                        <p class="text-[11px] ${metinClass} truncate mt-0.5">${guvenliMetin(sohbet.ilan_detay.baslik)}</p>
                     </div>
                     ${okunmamisRozet}
                 </div>`;
@@ -368,236 +671,472 @@
             document.getElementById('sohbet-listesi').innerHTML = html;
         }
 
-        async function sohbetiAc(teklifId, karsiEmail, ilanBaslik, ilanResim) {
-            aktifTeklifId = teklifId;
-            aktifKarsiEmail = karsiEmail;
+        async function sohbetiAc(teklifId) {
+            const seciliSohbet = tumSohbetler.find(s => String(s.teklif_id) === String(teklifId));
+            if (!seciliSohbet) return;
 
-            const seciliSohbet = tumSohbetler.find(s => s.teklif_id == teklifId);
-            onayDurumunuGuncelle(seciliSohbet);
+            aktifTeklifId = seciliSohbet.teklif_id;
+            aktifKarsiEmail = seciliSohbet.karsi_email;
+            cekmeceAcik = false;
+            document.getElementById('takas-detay-cekmece').classList.add('hidden');
+            document.getElementById('cekmece-ok').style.transform = 'rotate(0deg)';
 
-            if (seciliSohbet) {
-                seciliSohbet.okunmamis_sayisi = 0;
-                listeyiCiz();
+            seciliSohbet.okunmamis_sayisi = 0;
+            listeyiCiz();
+
+            if (window.innerWidth < 768) {
+                document.getElementById('sohbet-listesi-panel').classList.add('hidden');
             }
-
-            const solPanel = document.querySelector('.md\\:w-1\\/3');
-            if (window.innerWidth < 768) { solPanel.classList.add('hidden'); }
-            document.getElementById('sohbet-alani').classList.remove('hidden');
-            document.getElementById('sohbet-alani').classList.add('flex');
+            const sagPanel = document.getElementById('sohbet-alani');
+            sagPanel.classList.remove('hidden');
+            sagPanel.classList.add('flex');
 
             document.getElementById('sohbet-bos').classList.add('hidden');
-            document.getElementById('header-ilan-baslik').innerText = ilanBaslik;
-            document.getElementById('header-karsi-isim').innerText = karsiEmail.split('@')[0].toUpperCase();
+            document.getElementById('header-ilan-baslik').innerText = seciliSohbet.ilan_detay.baslik;
+            document.getElementById('header-karsi-isim').innerText = seciliSohbet.karsi_email.split('@')[0].toUpperCase();
+            document.getElementById('header-ilan-link').href = `detay.html?id=${encodeURIComponent(seciliSohbet.ilan_detay.id)}`;
 
-            document.getElementById('mesaj-gonderme-formu').classList.remove('hidden');
-            document.getElementById('mesaj-gonderme-formu').classList.add('flex');
+            const konumStr = [seciliSohbet.ilan_detay.sehir, seciliSohbet.ilan_detay.ilce].filter(Boolean).join(' / ');
+            document.getElementById('header-konum-bilgi').innerText = konumStr ? ` • ${konumStr}` : '';
 
-            if (ilanResim) { document.getElementById('header-ilan-resim').src = ilanResim; }
-            else { document.getElementById('header-ilan-resim').src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="none"><rect width="100%" height="100%" fill="%23e2e8f0"/></svg>'; }
+            const ilkResim = seciliSohbet.ilan_detay.resim_url ? seciliSohbet.ilan_detay.resim_url.split(',')[0].trim() : '';
+            document.getElementById('header-ilan-resim').src = ilkResim || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="none"><rect width="100%" height="100%" fill="%23e2e8f0"/></svg>';
+
+            takasCubugunuCiz(seciliSohbet);
+
+            const form = document.getElementById('mesaj-gonderme-formu');
+            form.classList.remove('hidden');
+            form.classList.add('flex');
 
             document.getElementById('mesajlar-kutusu').innerHTML = `<div class="text-center text-xs font-bold text-slate-500 mt-10">Mesajlar yükleniyor...</div>`;
 
-            await mesajlariOkunduIsaretle(teklifId);
+            await mesajlariOkunduIsaretle(aktifTeklifId);
             bildirimleriKontrolEt();
-
-            eskiMesajlariGetir(seciliSohbet);
-            canliYayinAboneligiBaslat();
+            await eskiMesajlariGetir(seciliSohbet);
         }
 
-        function onayDurumunuGuncelle(sohbet) {
-            const isBenimIlanim = sohbet.is_benim_ilanim;
-            const benimOnayim = isBenimIlanim ? sohbet.ilan_sahibi_onay : sohbet.teklif_veren_onay;
-            const karsiOnay = isBenimIlanim ? sohbet.teklif_veren_onay : sohbet.ilan_sahibi_onay;
+        function takasCubugunuCiz(sohbet) {
+            const cubuk = document.getElementById('takas-cubugu');
+            if (!sohbet) {
+                cubuk.classList.add('hidden');
+                return;
+            }
 
-            const sagKisim = document.getElementById('header-sag-kisim');
+            cubuk.classList.remove('hidden');
 
-            if (sohbet.durum === 'Tamamlandı') {
-                if (sohbet.ben_puan_verdim_mi) {
-                    sagKisim.innerHTML = `
-                        <div class="flex items-center gap-2">
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider hidden md:inline">Değerlendirildi</span>
-                            <div class="bg-emerald-50 text-emerald-700 px-2.5 py-1.5 rounded-sm font-extrabold text-[10px] md:text-xs uppercase tracking-wider flex items-center gap-1 border border-emerald-300">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                                <span>Takaslandı</span>
-                            </div>
-                        </div>`;
+            const benSahipMiyim = sohbet.is_benim_ilanim;
+            const durum = sohbet.durum;
+            const bDurum = sohbet.bulusma_durumu || 'Planlanmadı';
+            const nakit = sohbet.teklif_nakit || 0;
+            const nakitMetin = nakit > 0 ? `+ ${nakit.toLocaleString('tr-TR')} ₺` : 'Nakit fark yok';
+
+            const nokta = document.getElementById('cubuk-durum-nokta');
+            const baslik = document.getElementById('cubuk-baslik');
+            const alt = document.getElementById('cubuk-alt');
+            const aksiyonAlani = document.getElementById('cubuk-aksiyon-alani');
+            const cekmece = document.getElementById('cekmece-icerik');
+
+            // 1. Özet satırı + ana aksiyon
+            if (durum === 'Bekliyor') {
+                nokta.className = "w-2.5 h-2.5 rounded-full bg-amber-400 flex-shrink-0";
+                baslik.innerText = "Teklif Onay Bekliyor";
+                alt.innerText = benSahipMiyim ? "Teklifi Teklifler sayfasından kabul edebilirsin" : "İlan sahibinin yanıtı bekleniyor";
+                aksiyonAlani.innerHTML = `<a href="teklifler.html" class="bg-[#0f172a] text-[#facc15] px-3 py-2 min-h-[38px] rounded text-[11px] font-extrabold uppercase tracking-wider flex items-center">Teklifler</a>`;
+            } else if (durum === 'Kabul Edildi' && (bDurum === 'Planlanmadı' || !sohbet.bulusma_yeri)) {
+                nokta.className = "w-2.5 h-2.5 rounded-full bg-sky-500 flex-shrink-0 animate-pulse";
+                baslik.innerText = "Anlaşma Sağlandı — Sıra Buluşmada";
+                alt.innerText = "Buluşma yeri ve saatini belirleyip sabitleyin";
+                aksiyonAlani.innerHTML = `<button type="button" onclick="bulusmaModalAc()" class="bg-[#facc15] hover:bg-[#eab308] text-[#0b1120] px-3.5 py-2 min-h-[38px] rounded text-[11px] font-extrabold uppercase tracking-wider cursor-pointer">Buluşma Planla</button>`;
+            } else if (durum === 'Kabul Edildi' && bDurum === 'Onay Bekliyor') {
+                const benOnerdim = (sohbet.bulusma_onerici_email === benimEmailim);
+                nokta.className = "w-2.5 h-2.5 rounded-full bg-amber-500 flex-shrink-0 animate-pulse";
+                baslik.innerText = benOnerdim ? "Buluşma Planı Onay Bekliyor" : "Buluşma Planı Geldi!";
+                alt.innerText = `${tarihSaatFormatla(sohbet.bulusma_tarihi)} • ${sohbet.bulusma_yeri}`;
+                if (benOnerdim) {
+                    aksiyonAlani.innerHTML = `<button type="button" onclick="bulusmaModalAc()" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-3 py-2 min-h-[38px] rounded text-[11px] font-extrabold uppercase tracking-wider cursor-pointer">Düzenle</button>`;
                 } else {
-                    sagKisim.innerHTML = `
-                        <div class="flex items-center gap-2">
-                            <button onclick="degerlendirmeModalAc()" class="bg-[#facc15] hover:bg-[#eab308] text-[#0b1120] px-3 py-2 rounded font-extrabold text-[10px] md:text-xs uppercase tracking-wider transition-colors flex items-center gap-1 cursor-pointer">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
-                                <span>Değerlendir</span>
-                            </button>
-                            <div class="bg-emerald-50 text-emerald-700 px-2.5 py-2 rounded-sm font-extrabold text-[10px] md:text-xs uppercase tracking-wider items-center gap-1 border border-emerald-300 hidden md:flex">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                                <span>Takaslandı</span>
-                            </div>
-                        </div>`;
+                    aksiyonAlani.innerHTML = `<button type="button" onclick="bulusmaPlaniniOnayla()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 min-h-[38px] rounded text-[11px] font-extrabold uppercase tracking-wider cursor-pointer">Planı Onayla ✓</button>`;
                 }
-            } else if (benimOnayim) {
-                sagKisim.innerHTML = `
-                    <div class="bg-amber-50 text-amber-800 px-2.5 py-1.5 rounded-sm font-bold text-[10px] uppercase tracking-wider text-right border border-amber-300 leading-tight">
-                        Karşı Onay<br><span class="font-extrabold">Bekleniyor</span>
-                    </div>`;
-            } else if (karsiOnay) {
-                sagKisim.innerHTML = `
-                    <button onclick="onayVer()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded font-extrabold text-[10px] md:text-xs uppercase tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                        <span class="hidden sm:inline">Karşısı Onayladı — Sıra Sende</span>
-                        <span class="sm:hidden">Sıra Sende</span>
-                    </button>`;
+            } else if (durum === 'Kabul Edildi' && bDurum === 'Onaylandı') {
+                nokta.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 flex-shrink-0";
+                baslik.innerText = `Buluşma Onaylandı • ${tarihSaatFormatla(sohbet.bulusma_tarihi)}`;
+                alt.innerText = sohbet.bulusma_yeri;
+                if (benSahipMiyim) {
+                    aksiyonAlani.innerHTML = `
+                        <button type="button" onclick="detayCekmeceAc()" class="bg-[#0f172a] text-[#facc15] border border-slate-700 px-3 py-2 min-h-[38px] rounded text-[11px] font-black tracking-widest cursor-pointer" title="Buluşmada karşı tarafa söyleyin">
+                            KOD: ${guvenliMetin(sohbet.takas_kodu || '----')}
+                        </button>`;
+                } else {
+                    aksiyonAlani.innerHTML = `<button type="button" onclick="kodModalAc()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 min-h-[38px] rounded text-[11px] font-extrabold uppercase tracking-wider cursor-pointer">Kodu Gir & Bitir</button>`;
+                }
+            } else if (durum === 'Tamamlandı') {
+                nokta.className = "w-2.5 h-2.5 rounded-full bg-emerald-600 flex-shrink-0";
+                baslik.innerText = "Takas Başarıyla Tamamlandı ✓";
+                alt.innerText = sohbet.ben_puan_verdim_mi
+                    ? `Verdiğiniz puan: ★ ${sohbet.benim_verdigim_puan}/5`
+                    : "Karşı tarafı puanlayarak güven skoruna katkı sağla";
+                aksiyonAlani.innerHTML = sohbet.ben_puan_verdim_mi
+                    ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded text-[11px] font-extrabold">★ ${sohbet.benim_verdigim_puan}/5</span>`
+                    : `<button type="button" onclick="puanModalAc()" class="bg-[#facc15] hover:bg-[#eab308] text-[#0b1120] px-3.5 py-2 min-h-[38px] rounded text-[11px] font-extrabold uppercase tracking-wider cursor-pointer">Puan Ver ★</button>`;
             } else {
-                sagKisim.innerHTML = `
-                    <button onclick="onayVer()" class="bg-[#0f172a] hover:bg-black text-[#facc15] px-3 py-2 rounded font-extrabold text-[10px] md:text-xs uppercase tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                        <span class="hidden sm:inline">Takası Onayla</span>
-                        <span class="sm:hidden">Onayla</span>
-                    </button>`;
+                nokta.className = "w-2.5 h-2.5 rounded-full bg-red-500 flex-shrink-0";
+                baslik.innerText = "Anlaşma İptal Edildi";
+                alt.innerText = sohbet.iptal_sebebi || "İlanlar aktif kalmaya devam ediyor";
+                aksiyonAlani.innerHTML = "";
             }
-        }
 
-        async function onayVer() {
-            const sohbet = tumSohbetler.find(s => s.teklif_id == aktifTeklifId);
-            const isBenimIlanim = sohbet.is_benim_ilanim;
-
-            const guncellemeData = isBenimIlanim ? { ilan_sahibi_onay: true } : { teklif_veren_onay: true };
-
-            document.getElementById('header-sag-kisim').innerHTML = '<span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">İşleniyor...</span>';
-
-            try {
-                const { error } = await _supabase.from('teklifler').update(guncellemeData).eq('id', aktifTeklifId);
-                if (error) throw error;
-
-                const { data: guncelTeklif } = await _supabase.from('teklifler').select('*').eq('id', aktifTeklifId).single();
-
-                if (guncelTeklif.ilan_sahibi_onay && guncelTeklif.teklif_veren_onay) {
-                    finalKapatma(guncelTeklif.ilan_id, aktifTeklifId, guncelTeklif.teklif_edilen_ilan_id);
+            // 2. Açılır çekmece içeriği
+            let kodKutusuHtml = "";
+            if (durum === 'Kabul Edildi' && bDurum === 'Onaylandı') {
+                if (benSahipMiyim) {
+                    kodKutusuHtml = `
+                        <div class="bg-[#0f172a] text-white rounded p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                            <div>
+                                <p class="text-[10px] font-extrabold text-[#facc15] uppercase tracking-wider">Senin 4 Haneli Takas Kodun</p>
+                                <p class="text-[11px] text-slate-300 mt-0.5">Buluşmada ürünleri teslim almadan kodu paylaşmayın.</p>
+                            </div>
+                            <span class="bg-slate-800 border border-[#facc15]/50 text-[#facc15] px-4 py-2 rounded font-black text-xl tracking-[0.35em] text-center">${guvenliMetin(sohbet.takas_kodu || '----')}</span>
+                        </div>`;
                 } else {
-                    modalAc("ONAY ALINDI", "Takas onayınız başarıyla sisteme kaydedildi. Karşı taraf da onayladığı an ilan vitrinden kaldırılacaktır.", "basarili");
-                    await sohbetListesiniCek();
+                    kodKutusuHtml = `
+                        <div class="bg-emerald-50 border border-emerald-200 rounded p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                            <div>
+                                <p class="text-[11px] font-extrabold text-emerald-900 uppercase tracking-wider">Teslimat Onayı</p>
+                                <p class="text-[11px] text-emerald-800 mt-0.5">Buluşmada ürünleri kontrol edip el sıkıştıktan sonra ilan sahibinin 4 haneli kodunu girin.</p>
+                            </div>
+                            <button type="button" onclick="kodModalAc()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 min-h-[40px] rounded font-extrabold text-xs uppercase tracking-wider cursor-pointer flex-shrink-0">Kodu Gir</button>
+                        </div>`;
                 }
-            } catch (err) {
-                console.error(err);
-                modalAc("HATA", "Onay verilirken bir sorun oluştu.", "hata");
+            }
+
+            const planOzetiHtml = sohbet.bulusma_yeri ? `
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div class="bg-white border border-slate-200 rounded p-2.5">
+                        <span class="text-[9px] font-extrabold text-slate-400 uppercase block">Teslimat</span>
+                        <span class="font-bold text-slate-900">${guvenliMetin(sohbet.bulusma_teslimat)}</span>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded p-2.5">
+                        <span class="text-[9px] font-extrabold text-slate-400 uppercase block">Buluşma Yeri</span>
+                        <span class="font-bold text-slate-900 break-words">${guvenliMetin(sohbet.bulusma_yeri)}</span>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded p-2.5">
+                        <span class="text-[9px] font-extrabold text-slate-400 uppercase block">Tarih & Saat</span>
+                        <span class="font-bold text-slate-900">${guvenliMetin(tarihSaatFormatla(sohbet.bulusma_tarihi))}</span>
+                    </div>
+                </div>` : '';
+
+            const altButonlarHtml = (durum === 'Kabul Edildi') ? `
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="bulusmaModalAc()" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 px-3 py-2 min-h-[38px] rounded font-bold text-[11px] uppercase tracking-wider cursor-pointer">
+                            ${sohbet.bulusma_yeri ? 'Planı Değiştir' : 'Buluşma Planla'}
+                        </button>
+                        <button type="button" onclick="katmanGoster('iptal-modal')" class="bg-white hover:bg-red-50 text-red-600 border border-red-200 px-3 py-2 min-h-[38px] rounded font-bold text-[11px] uppercase tracking-wider cursor-pointer">
+                            Anlaşmayı İptal Et
+                        </button>
+                    </div>
+                    <button type="button" onclick="katmanGoster('sorun-modal')" class="text-[11px] font-bold text-slate-400 hover:text-red-600 uppercase tracking-wider py-2 cursor-pointer">
+                        Sorun / Gelmedi Bildir
+                    </button>
+                </div>` : (durum === 'İptal Edildi' ? `
+                <div class="flex justify-end">
+                    <button type="button" onclick="katmanGoster('sorun-modal')" class="text-[11px] font-bold text-slate-400 hover:text-red-600 uppercase tracking-wider py-1 cursor-pointer">
+                        Sorun / Gelmedi Bildir
+                    </button>
+                </div>` : '');
+
+            cekmece.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white border border-slate-200 rounded p-3">
+                    <div class="min-w-0">
+                        <span class="text-[9px] font-extrabold text-slate-400 uppercase block">Takas Özeti</span>
+                        <p class="font-bold text-slate-900 truncate">
+                            ${guvenliMetin(sohbet.teklif_edilen_ilan_detay?.baslik || 'Sunulan Ürün')} <span class="text-slate-400 mx-1">⇄</span> ${guvenliMetin(sohbet.ilan_detay.baslik)}
+                        </p>
+                    </div>
+                    <span class="w-fit bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-sm font-extrabold text-[11px] flex-shrink-0">${nakitMetin}</span>
+                </div>
+                ${planOzetiHtml}
+                ${kodKutusuHtml}
+                ${altButonlarHtml}
+            `;
+        }
+
+        // --- BULUŞMA PLANI ---
+        function planTeslimatDegisti() {
+            const tip = document.getElementById('plan-teslimat').value;
+            const kargoUyari = document.getElementById('plan-kargo-uyari');
+            const yerLabel = document.getElementById('plan-yer-label');
+            const yerInput = document.getElementById('plan-yer');
+            const tarihLabel = document.getElementById('plan-tarih-label');
+
+            if (tip === 'Kargo') {
+                kargoUyari.classList.remove('hidden');
+                yerLabel.innerHTML = 'Kargo Firması / Şube Notu <span class="text-red-600">*</span>';
+                yerInput.placeholder = 'Örn: Yurtiçi Kargo — Karşılıklı kargo gönderimi';
+                tarihLabel.innerHTML = 'Planlanan Gönderim Tarihi <span class="text-red-600">*</span>';
+            } else {
+                kargoUyari.classList.add('hidden');
+                yerLabel.innerHTML = 'Buluşma Noktası <span class="text-red-600">*</span>';
+                yerInput.placeholder = 'Örn: Kent Meydanı AVM — Ana Giriş Kafe';
+                tarihLabel.innerHTML = 'Tarih ve Saat <span class="text-red-600">*</span>';
             }
         }
 
-        async function finalKapatma(ilanId, teklifId, teklifEdilenIlanId) {
-            try {
-                await _supabase.from('ilanlar').update({ durum: 'Takaslandı' }).eq('id', ilanId);
-                if (teklifEdilenIlanId) {
-                    await _supabase.from('ilanlar').update({ durum: 'Takaslandı' }).eq('id', teklifEdilenIlanId);
+        function bulusmaModalAc() {
+            const sohbet = aktifSohbetBul();
+            if (!sohbet) return;
+            const tarihInput = document.getElementById('plan-tarih');
+            tarihInput.min = localDatetimeMin();
+
+            if (sohbet.bulusma_yeri) {
+                document.getElementById('plan-teslimat').value = sohbet.bulusma_teslimat || 'Yüz Yüze';
+                document.getElementById('plan-yer').value = sohbet.bulusma_yeri;
+                if (sohbet.bulusma_tarihi) {
+                    const d = new Date(sohbet.bulusma_tarihi);
+                    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+                    tarihInput.value = d.toISOString().slice(0, 16);
                 }
+            } else {
+                document.getElementById('plan-teslimat').value = 'Yüz Yüze';
+                document.getElementById('plan-yer').value = '';
+                tarihInput.value = '';
+            }
+            planTeslimatDegisti();
+            katmanGoster('bulusma-modal');
+        }
 
-                await _supabase.from('teklifler').update({ durum: 'Tamamlandı' }).eq('id', teklifId);
+        async function sistemMesajiEkle(metin) {
+            if (!aktifTeklifId || !aktifKarsiEmail) return;
+            await _supabase.from('mesajlar').insert([{
+                teklif_id: aktifTeklifId,
+                gonderen_email: benimEmailim,
+                alici_email: aktifKarsiEmail,
+                mesaj: '[TRAKAS_SISTEM] ' + metin
+            }]);
+        }
 
-                modalAc("TEBRİKLER!", "Her iki taraf da onay verdi ve takas başarıyla tamamlandı! Lütfen şimdi karşı tarafın profilinde görünecek Güven Skorunu belirlemek için ticareti değerlendirin.", "basarili", false, async () => {
-                    await sohbetListesiniCek();
-                    degerlendirmeModalAc();
+        async function bulusmaPlaniGonder(event) {
+            event.preventDefault();
+            if (!aktifTeklifId) return;
+
+            const yer = document.getElementById('plan-yer').value.trim();
+            const tarihHam = document.getElementById('plan-tarih').value;
+            const teslimat = document.getElementById('plan-teslimat').value;
+            if (!yer || !tarihHam) return;
+
+            const btn = document.getElementById('plan-gonder-btn');
+            btn.disabled = true; btn.innerText = "Kaydediliyor...";
+
+            try {
+                const tarihIso = new Date(tarihHam).toISOString();
+                const { error } = await _supabase.rpc('bulusma_plan_gonder', {
+                    p_teklif_id: String(aktifTeklifId),
+                    p_yer: yer,
+                    p_tarih: tarihIso,
+                    p_teslimat: teslimat
                 });
-            } catch (err) {
-                console.error("Kapatma işlemi başarısız:", err);
-            }
-        }
-
-        function degerlendirmeModalAc() {
-            secilenPuan = 0;
-            yildizCek();
-            document.getElementById('degerlendirme-yorum').value = "";
-
-            document.getElementById('degerlendirme-modal').classList.remove('hidden');
-            setTimeout(() => { document.getElementById('degerlendirme-modal-kutu').classList.remove('scale-95', 'opacity-0'); }, 10);
-        }
-
-        function degerlendirmeModalKapat() {
-            document.getElementById('degerlendirme-modal-kutu').classList.add('scale-95', 'opacity-0');
-            setTimeout(() => { document.getElementById('degerlendirme-modal').classList.add('hidden'); }, 200);
-        }
-
-        function yildizHover(puan) {
-            const yildizlar = document.querySelectorAll('.star-btn');
-            yildizlar.forEach((y, i) => {
-                if (i < puan) y.style.color = '#facc15';
-                else if (i >= secilenPuan) y.style.color = '#cbd5e1';
-            });
-        }
-
-        function yildizCek() {
-            const yildizlar = document.querySelectorAll('.star-btn');
-            yildizlar.forEach((y, i) => {
-                if (i < secilenPuan) y.style.color = '#facc15';
-                else y.style.color = '#cbd5e1';
-            });
-        }
-
-        function puanVer(puan) {
-            secilenPuan = puan;
-            yildizCek();
-        }
-
-        async function degerlendirmeGonder() {
-            if (secilenPuan === 0) { alert("Lütfen bir yıldız puanı seçin."); return; }
-
-            const yorum = document.getElementById('degerlendirme-yorum').value.trim();
-            const btn = document.getElementById('degerlendirme-gonder-btn');
-
-            btn.disabled = true; btn.innerHTML = "KAYDEDİLİYOR...";
-
-            const sohbet = tumSohbetler.find(s => s.teklif_id == aktifTeklifId);
-            const isBenimIlanim = sohbet.is_benim_ilanim;
-
-            const guncellemeData = isBenimIlanim
-                ? { teklif_veren_puan: secilenPuan, teklif_veren_yorum: yorum }
-                : { ilan_sahibi_puan: secilenPuan, ilan_sahibi_yorum: yorum };
-
-            try {
-                const { error } = await _supabase.from('teklifler').update(guncellemeData).eq('id', aktifTeklifId);
                 if (error) throw error;
 
-                degerlendirmeModalKapat();
-                modalAc("BAŞARILI", "Değerlendirmeniz kaydedildi! Karşı tarafın Güven Skoruna katkıda bulundunuz.", "basarili");
-                await sohbetListesiniCek();
-
+                await sistemMesajiEkle(`Buluşma planı önerildi (${teslimat}): ${yer} — ${tarihSaatFormatla(tarihIso)}`);
+                katmanGizle('bulusma-modal');
+                await sohbetListesiniCek(true);
             } catch (err) {
-                console.error(err);
-                modalAc("HATA", "Değerlendirme kaydedilirken bir sorun oluştu.", "hata");
+                modalAc("Plan Gönderilemedi", err.message, "hata");
             } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>Değerlendirmeyi Gönder`;
+                btn.disabled = false; btn.innerText = "Planı Gönder";
+            }
+        }
+
+        async function bulusmaPlaniniOnayla() {
+            if (!aktifTeklifId) return;
+            try {
+                const { error } = await _supabase.rpc('bulusma_plan_onayla', {
+                    p_teklif_id: String(aktifTeklifId)
+                });
+                if (error) throw error;
+
+                await sistemMesajiEkle(`Buluşma planı onaylandı! 4 haneli Takas Kodu oluşturuldu.`);
+                await sohbetListesiniCek(true);
+                detayCekmeceAc();
+            } catch (err) {
+                modalAc("Onaylanamadı", err.message, "hata");
+            }
+        }
+
+        // --- 4 HANELİ TAKAS KODU ---
+        function kodModalAc() {
+            document.getElementById('takas-kodu-input').value = '';
+            katmanGoster('kod-modal');
+            setTimeout(() => document.getElementById('takas-kodu-input').focus(), 150);
+        }
+
+        async function takasKodunuOnayla(event) {
+            event.preventDefault();
+            if (!aktifTeklifId) return;
+
+            const kod = document.getElementById('takas-kodu-input').value.trim();
+            if (kod.length !== 4) {
+                modalAc("Eksik Kod", "Lütfen 4 haneli takas kodunu eksiksiz girin.", "uyari");
+                return;
+            }
+
+            const btn = document.getElementById('kod-onayla-btn');
+            btn.disabled = true; btn.innerText = "Doğrulanıyor...";
+
+            try {
+                const { error } = await _supabase.rpc('takas_kodu_dogrula', {
+                    p_teklif_id: String(aktifTeklifId),
+                    p_kod: kod
+                });
+                if (error) throw error;
+
+                await sistemMesajiEkle(`Takas 4 haneli kod ile doğrulandı ve tamamlandı! İki ilan da vitrinden kaldırıldı.`);
+                katmanGizle('kod-modal');
+                await sohbetListesiniCek(true);
+                puanModalAc();
+            } catch (err) {
+                modalAc("Doğrulama Başarısız", err.message, "hata");
+            } finally {
+                btn.disabled = false; btn.innerText = "Onayla & Bitir";
+            }
+        }
+
+        // --- PUANLAMA ---
+        function puanSec(p) {
+            document.getElementById('secili-puan').value = p;
+            document.querySelectorAll('.yildiz-btn').forEach(btn => {
+                const val = Number(btn.getAttribute('data-p'));
+                if (val <= p) {
+                    btn.className = "yildiz-btn w-11 h-11 rounded border border-amber-300 bg-amber-50 flex items-center justify-center text-2xl text-amber-500 cursor-pointer";
+                } else {
+                    btn.className = "yildiz-btn w-11 h-11 rounded border border-slate-200 bg-white flex items-center justify-center text-2xl text-slate-300 cursor-pointer";
+                }
+            });
+        }
+
+        function puanModalAc() {
+            puanSec(5);
+            document.getElementById('puan-yorum').value = '';
+            katmanGoster('puan-modal');
+        }
+
+        async function puanGonder(event) {
+            event.preventDefault();
+            if (!aktifTeklifId) return;
+
+            const puan = Number(document.getElementById('secili-puan').value) || 5;
+            const yorum = document.getElementById('puan-yorum').value.trim();
+            const btn = document.getElementById('puan-gonder-btn');
+            btn.disabled = true; btn.innerText = "Kaydediliyor...";
+
+            try {
+                const { error } = await _supabase.rpc('takas_puan_ver', {
+                    p_teklif_id: String(aktifTeklifId),
+                    p_puan: puan,
+                    p_yorum: yorum
+                });
+                if (error) throw error;
+
+                katmanGizle('puan-modal');
+                await sohbetListesiniCek(true);
+                modalAc("Teşekkürler!", "Değerlendirmeniz karşı tarafın güven skoruna işlendi.", "basarili");
+            } catch (err) {
+                modalAc("Kaydedilemedi", err.message, "hata");
+            } finally {
+                btn.disabled = false; btn.innerText = "Puanı Kaydet";
+            }
+        }
+
+        // --- İPTAL ET ---
+        async function anlasmayiIptalEt(event) {
+            event.preventDefault();
+            if (!aktifTeklifId) return;
+
+            const sebep = document.getElementById('iptal-sebep').value;
+            const btn = document.getElementById('iptal-onayla-btn');
+            btn.disabled = true; btn.innerText = "İptal Ediliyor...";
+
+            try {
+                const { error } = await _supabase.rpc('takas_iptal_et', {
+                    p_teklif_id: String(aktifTeklifId),
+                    p_sebep: sebep
+                });
+                if (error) throw error;
+
+                await sistemMesajiEkle(`Anlaşma iptal edildi. Sebep: ${sebep}`);
+                katmanGizle('iptal-modal');
+                await sohbetListesiniCek(true);
+            } catch (err) {
+                modalAc("İptal Edilemedi", err.message, "hata");
+            } finally {
+                btn.disabled = false; btn.innerText = "İptal Et";
+            }
+        }
+
+        // --- SORUN / GELMEDİ BİLDİR ---
+        async function sorunBildirGonder(event) {
+            event.preventDefault();
+            const sohbet = aktifSohbetBul();
+            if (!sohbet) return;
+
+            const sebep = document.getElementById('sorun-sebep').value;
+            const detay = document.getElementById('sorun-detay').value.trim();
+            const btn = document.getElementById('sorun-gonder-btn');
+            btn.disabled = true; btn.innerText = "Gönderiliyor...";
+
+            try {
+                const { error } = await _supabase.from('sikayetler').insert([{
+                    ilan_id: Number(sohbet.ilan_detay.id),
+                    sikayet_eden_email: benimEmailim,
+                    sebep: sebep,
+                    detay: `[Karşı taraf: ${aktifKarsiEmail}] ${detay}`.trim()
+                }]);
+
+                if (error && error.code !== '23505') throw error;
+
+                katmanGizle('sorun-modal');
+                modalAc("Bildirim Alındı", "Yaşadığınız sorun inceleme ekibimize iletildi.", "basarili");
+            } catch (err) {
+                modalAc("Gönderilemedi", err.message, "hata");
+            } finally {
+                btn.disabled = false; btn.innerText = "Bildir";
             }
         }
 
         function solaDon() {
-            document.querySelector('.md\\:w-1\\/3').classList.remove('hidden');
+            document.getElementById('sohbet-listesi-panel').classList.remove('hidden');
             document.getElementById('sohbet-alani').classList.add('hidden');
             document.getElementById('sohbet-alani').classList.remove('flex');
         }
 
         function canliYayinAboneligiBaslat() {
             if (realtimeAbonelik) { _supabase.removeChannel(realtimeAbonelik); }
-            realtimeAbonelik = _supabase.channel('custom-all-channel')
+            if (teklifRealtime) { _supabase.removeChannel(teklifRealtime); }
+
+            realtimeAbonelik = _supabase.channel('trakas-mesajlar-live')
                 .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'mesajlar' }, async (payload) => {
-
-                    if (payload.new.teklif_id == aktifTeklifId) {
-                        mesajiEkranaCiz(payload.new);
-
-                        if (payload.new.alici_email === benimEmailim) {
+                    const yeni = payload.new;
+                    if (String(yeni.teklif_id) === String(aktifTeklifId)) {
+                        mesajiEkranaCiz(yeni);
+                        if (yeni.alici_email === benimEmailim) {
                             await mesajlariOkunduIsaretle(aktifTeklifId);
                             bildirimleriKontrolEt();
                         }
-                    } else {
-                        if (payload.new.alici_email === benimEmailim) {
-                            bildirimleriKontrolEt();
-
-                            const chat = tumSohbetler.find(s => s.teklif_id == payload.new.teklif_id);
-                            if (chat) {
-                                chat.okunmamis_sayisi = (chat.okunmamis_sayisi || 0) + 1;
-                                listeyiCiz();
-                            } else {
-                                sohbetListesiniCek();
-                            }
+                    } else if (yeni.alici_email === benimEmailim) {
+                        bildirimleriKontrolEt();
+                        const chat = tumSohbetler.find(s => String(s.teklif_id) === String(yeni.teklif_id));
+                        if (chat) {
+                            chat.okunmamis_sayisi = (chat.okunmamis_sayisi || 0) + 1;
+                            listeyiCiz();
+                        } else {
+                            sohbetListesiniCek(true);
                         }
                     }
+                }).subscribe();
+
+            teklifRealtime = _supabase.channel('trakas-teklifler-live')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'teklifler' }, () => {
+                    sohbetListesiniCek(true);
                 }).subscribe();
         }
 
@@ -608,8 +1147,7 @@
             let teklifKartHtml = "";
             if (seciliSohbet.teklif_edilen_ilan_detay) {
                 const sunulanEsya = seciliSohbet.teklif_edilen_ilan_detay;
-                const sunulanEsyaResim = sunulanEsya.resim_url ? sunulanEsya.resim_url.split(',')[0] : '';
-                const sunulanEsyaBaslik = sunulanEsya.baslik;
+                const sunulanEsyaResim = sunulanEsya.resim_url ? sunulanEsya.resim_url.split(',')[0].trim() : '';
                 const nakitStr = Number(seciliSohbet.teklif_nakit || 0).toLocaleString('tr-TR');
                 const nakitMetni = seciliSohbet.teklif_nakit > 0
                     ? `<div class="bg-emerald-500/15 text-emerald-400 px-3 py-1.5 rounded-sm border border-emerald-500/30 font-extrabold text-xs tracking-wide mt-3 flex items-center justify-center gap-1.5">+ ${nakitStr} ₺ Nakit Fark</div>`
@@ -620,16 +1158,16 @@
                     : `Sizin Sunduğunuz Takas Teklifi`;
 
                 teklifKartHtml = `
-                <div class="w-full bg-[#0f172a] rounded-md border border-slate-800 p-3.5 sm:p-4 mb-3 flex-shrink-0">
+                <div class="w-full bg-[#0f172a] rounded-md border border-slate-800 p-3.5 sm:p-4 mb-2 flex-shrink-0">
                     <div class="text-[10px] font-extrabold text-[#facc15] uppercase tracking-wider mb-2.5">${kartBaslik}</div>
 
-                    <a href="detay.html?id=${sunulanEsya.id}" target="_blank" class="flex items-center gap-3 bg-slate-800/70 hover:bg-slate-800 p-2.5 rounded border border-slate-700 transition-colors cursor-pointer group">
+                    <a href="detay.html?id=${encodeURIComponent(sunulanEsya.id)}" target="_blank" class="flex items-center gap-3 bg-slate-800/70 hover:bg-slate-800 p-2.5 rounded border border-slate-700 transition-colors cursor-pointer group">
                         <div class="w-11 h-11 rounded-sm bg-slate-700 overflow-hidden flex-shrink-0">
-                            ${sunulanEsyaResim ? `<img src="${sunulanEsyaResim}" onerror="this.style.display='none'" class="w-full h-full object-cover">` : `<div class="w-full h-full flex items-center justify-center text-[9px] text-slate-400 font-bold">YOK</div>`}
+                            ${sunulanEsyaResim ? `<img src="${guvenliMetin(sunulanEsyaResim)}" onerror="this.style.display='none'" class="w-full h-full object-cover">` : `<div class="w-full h-full flex items-center justify-center text-[9px] text-slate-400 font-bold">YOK</div>`}
                         </div>
                         <div class="text-white min-w-0 flex-1 pr-2">
                             <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Verilecek Eşya</p>
-                            <h4 class="font-bold text-xs sm:text-sm truncate group-hover:text-[#facc15] transition-colors">${sunulanEsyaBaslik}</h4>
+                            <h4 class="font-bold text-xs sm:text-sm truncate group-hover:text-[#facc15] transition-colors">${guvenliMetin(sunulanEsya.baslik)}</h4>
                         </div>
                         <div class="flex-shrink-0 text-slate-400 group-hover:text-[#facc15] transition-colors">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
@@ -638,19 +1176,18 @@
 
                     ${nakitMetni}
                 </div>`;
-            } else {
-                teklifKartHtml = `
-                <div class="w-full bg-white rounded border border-slate-200 p-3 mb-3 text-center text-[11px] font-semibold text-slate-500">
-                    Bu teklifte eşya seçimi yapılmamış (Eski sistem).
-                </div>`;
             }
 
             try {
-                const { data, error } = await _supabase.from('mesajlar').select('*').eq('teklif_id', aktifTeklifId).order('created_at', { ascending: true });
+                const { data, error } = await _supabase
+                    .from('mesajlar')
+                    .select('*')
+                    .eq('teklif_id', aktifTeklifId)
+                    .order('created_at', { ascending: true });
                 if (error) throw error;
 
                 if (!data || data.length === 0) {
-                    kutu.innerHTML = teklifKartHtml + `<div class="text-center text-xs font-semibold text-slate-500 bg-white px-4 py-2.5 rounded mx-auto w-fit mt-2 border border-slate-200 baslangic-mesaji">Detayları konuşmak için ilk mesajı gönderin.</div>`;
+                    kutu.innerHTML = teklifKartHtml + `<div class="text-center text-xs font-semibold text-slate-500 bg-white px-4 py-2.5 rounded mx-auto w-fit mt-2 border border-slate-200 baslangic-mesaji">Buluşma detaylarını konuşmak için ilk mesajı gönderin.</div>`;
                     return;
                 }
 
@@ -658,24 +1195,47 @@
                 data.forEach(m => mesajiEkranaCiz(m));
 
             } catch (err) {
-                console.error("Mesajlar alınamadı: ", err);
+                console.error("Mesajlar alınamadı:", err);
             }
         }
 
         function mesajiEkranaCiz(m) {
+            if (!m) return;
+            if (m.id && document.getElementById(`msg-${m.id}`)) return;
+
             const kutu = document.getElementById('mesajlar-kutusu');
             const baslangicMesaji = kutu.querySelector('.baslangic-mesaji');
             if (baslangicMesaji) baslangicMesaji.remove();
 
+            const hamMetin = m.mesaj || m.mesaj_metni || '';
+            const saat = m.created_at
+                ? new Date(m.created_at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
+                : '';
+
+            const idAttr = m.id ? `id="msg-${guvenliMetin(m.id)}"` : '';
+
+            if (hamMetin.startsWith('[TRAKAS_SISTEM] ')) {
+                const temizSistem = hamMetin.replace('[TRAKAS_SISTEM] ', '');
+                const html = `
+                <div ${idAttr} class="w-full flex justify-center my-1 flex-shrink-0">
+                    <div class="bg-[#0f172a]/5 border border-slate-300/80 text-slate-700 px-3.5 py-2 rounded-md max-w-[92%] text-center">
+                        <p class="text-xs font-bold leading-snug">${guvenliMetin(temizSistem)}</p>
+                        <span class="text-[10px] font-semibold text-slate-400">${saat}</span>
+                    </div>
+                </div>`;
+                kutu.insertAdjacentHTML('beforeend', html);
+                kutu.scrollTop = kutu.scrollHeight;
+                return;
+            }
+
             const benMiyim = m.gonderen_email === benimEmailim;
             const hizalama = benMiyim ? "justify-end" : "justify-start";
             const renkClass = benMiyim ? "mesaj-giden" : "mesaj-gelen border border-slate-200";
-            const saat = new Date(m.created_at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
 
             const html = `
-            <div class="w-full flex ${hizalama} mesaj-satiri flex-shrink-0">
+            <div ${idAttr} class="w-full flex ${hizalama} mesaj-satiri flex-shrink-0">
                 <div class="max-w-[85%] md:max-w-[70%] px-3.5 py-2.5 rounded-md ${renkClass} relative">
-                    <p class="text-sm font-medium leading-relaxed break-words">${m.mesaj}</p>
+                    <p class="text-sm font-medium leading-relaxed break-words">${guvenliMetin(hamMetin)}</p>
                     <span class="text-[10px] font-semibold opacity-60 block text-right mt-1">${saat}</span>
                 </div>
             </div>`;
@@ -695,17 +1255,19 @@
             input.disabled = true; btn.disabled = true;
 
             try {
-                const { error } = await _supabase.from('mesajlar').insert([{
+                const { data, error } = await _supabase.from('mesajlar').insert([{
                     teklif_id: aktifTeklifId,
                     gonderen_email: benimEmailim,
                     alici_email: aktifKarsiEmail,
                     mesaj: mesaj
-                }]);
+                }]).select().single();
 
                 if (error) throw error;
                 input.value = "";
+                if (data) mesajiEkranaCiz(data);
             } catch (e) {
                 console.error(e);
+                modalAc("Mesaj Gönderilemedi", e.message, "hata");
             } finally {
                 input.disabled = false; btn.disabled = false; input.focus();
             }
@@ -721,7 +1283,7 @@
             let gorunenIsim = "Kullanıcı";
             if (session && session.user) {
                 const meta = session.user.user_metadata || {};
-                gorunenIsim = meta.ad_soyad ? meta.ad_soyad : session.user.email.split('@')[0];
+                gorunenIsim = guvenliMetin(meta.ad_soyad ? meta.ad_soyad : session.user.email.split('@')[0]);
             }
 
             menuDiv.innerHTML = `
@@ -755,19 +1317,37 @@
             `;
         }
 
-        function modalAc(baslik, mesaj, tip, isIptal = false, onayFonk = null) {
-            document.getElementById('modal-baslik').innerText = baslik; document.getElementById('modal-mesaj').innerText = mesaj;
+        function modalAc(baslik, mesaj, tip, onayFonk = null) {
+            document.getElementById('modal-baslik').innerText = baslik;
+            document.getElementById('modal-mesaj').innerText = mesaj;
+            modalOnayFonk = onayFonk;
+
             const ikon = document.getElementById('modal-ikon');
-            if (tip === 'basarili') { ikon.className = "mx-auto h-12 w-12 rounded-md bg-emerald-50 flex items-center justify-center text-emerald-600 font-extrabold text-xl border border-emerald-200 mb-4"; ikon.innerHTML = "✓"; }
-            else if (tip === 'hata') { ikon.className = "mx-auto h-12 w-12 rounded-md bg-red-50 flex items-center justify-center text-red-600 font-extrabold text-xl border border-red-200 mb-4"; ikon.innerHTML = "!"; }
-            else { ikon.className = "mx-auto h-12 w-12 rounded-md bg-amber-50 flex items-center justify-center text-amber-600 font-extrabold text-xl border border-amber-200 mb-4"; ikon.innerHTML = "?"; }
-            if (isIptal) { document.getElementById('modal-btn-ikincil').classList.remove('hidden'); document.getElementById('modal-btn-ana').onclick = () => { modalKapat(); if (onayFonk) onayFonk(); }; }
-            else { document.getElementById('modal-btn-ikincil').classList.add('hidden'); document.getElementById('modal-btn-ana').innerText = "Tamam"; document.getElementById('modal-btn-ana').onclick = () => { modalKapat(); if (onayFonk) onayFonk(); }; }
+            if (tip === 'basarili') {
+                ikon.className = "mx-auto h-12 w-12 rounded-md bg-emerald-50 flex items-center justify-center text-emerald-600 font-extrabold text-xl border border-emerald-200 mb-4";
+                ikon.innerHTML = "✓";
+            } else if (tip === 'hata') {
+                ikon.className = "mx-auto h-12 w-12 rounded-md bg-red-50 flex items-center justify-center text-red-600 font-extrabold text-xl border border-red-200 mb-4";
+                ikon.innerHTML = "!";
+            } else {
+                ikon.className = "mx-auto h-12 w-12 rounded-md bg-amber-50 flex items-center justify-center text-amber-600 font-extrabold text-xl border border-amber-200 mb-4";
+                ikon.innerHTML = "?";
+            }
+
             document.getElementById('ozel-modal').classList.remove('hidden');
             setTimeout(() => { document.getElementById('ozel-modal-kutu').classList.remove('scale-95', 'opacity-0'); }, 10);
         }
 
-        function modalKapat() { document.getElementById('ozel-modal-kutu').classList.add('scale-95', 'opacity-0'); setTimeout(() => { document.getElementById('ozel-modal').classList.add('hidden'); }, 200); }
+        function modalKapat() {
+            document.getElementById('ozel-modal-kutu').classList.add('scale-95', 'opacity-0');
+            setTimeout(() => { document.getElementById('ozel-modal').classList.add('hidden'); }, 200);
+            if (modalOnayFonk) {
+                const fn = modalOnayFonk;
+                modalOnayFonk = null;
+                fn();
+            }
+        }
+
         async function cikisYap() { await _supabase.auth.signOut(); window.location.href = 'index.html'; }
 
         sitemiCalistir();
