@@ -70,6 +70,7 @@
                         <span id="ilan-kategori" class="bg-[#0f172a] text-[#facc15] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-sm">Yükleniyor...</span>
                         <span id="ilan-alt-kategori" class="hidden bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-sm"></span>
                         <span id="vitrin-rozet" class="hidden bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-sm">★ Vitrin İlanı</span>
+                        <span id="konum-dogrulandi-ust-rozet" class="hidden bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-sm">✓ Konum Doğrulandı</span>
                     </div>
 
                     <h1 id="ilan-baslik" class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-950 tracking-tight leading-snug mb-5">Yükleniyor...</h1>
@@ -90,8 +91,11 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                             </svg>
-                            <div class="min-w-0">
-                                <p class="text-[9px] font-extrabold text-slate-400 uppercase tracking-wider">Konum</p>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5">
+                                    <p class="text-[9px] font-extrabold text-slate-400 uppercase tracking-wider">Konum</p>
+                                    <span id="konum-dogrulandi-rozet" class="hidden inline-flex items-center bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded-sm text-[9px] font-extrabold">✓ GPS</span>
+                                </div>
                                 <p id="ilan-konum" class="text-xs font-extrabold text-slate-900 truncate">Belirtilmemiş</p>
                             </div>
                         </div>
@@ -310,6 +314,13 @@
         let isFavoriMi = false;
         let sikayetEdildiMi = false;
 
+        function guvenliMetin(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
         async function sayfaYukle() {
             if (!ilanId) { window.location.href = 'index.html'; return; }
 
@@ -389,7 +400,7 @@
             if (aktifSession) {
                 const user = aktifSession.user;
                 const meta = user.user_metadata || {};
-                const gorunenIsim = meta.ad_soyad ? meta.ad_soyad : user.email.split('@')[0];
+                const gorunenIsim = guvenliMetin(meta.ad_soyad ? meta.ad_soyad : user.email.split('@')[0]);
 
                 menuDiv.innerHTML = `
                     <a href="profil.html" class="text-[#facc15] font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 hover:text-yellow-300">
@@ -452,11 +463,16 @@
                 document.getElementById('vitrin-rozet').classList.remove('hidden');
             }
 
-            // Konum ve Teslimat Şekli
+            // Konum, GPS doğrulama rozeti ve teslimat şekli
             const konumYazi = (window.TrakasKonum && TrakasKonum.konumMetni)
                 ? TrakasKonum.konumMetni(ilanVerisi)
                 : [ilanVerisi.sehir, ilanVerisi.ilce].filter(Boolean).join(' / ');
             document.getElementById('ilan-konum').innerText = konumYazi || "Belirtilmemiş";
+
+            if (ilanVerisi.konum_dogrulandi) {
+                document.getElementById('konum-dogrulandi-ust-rozet').classList.remove('hidden');
+                document.getElementById('konum-dogrulandi-rozet').classList.remove('hidden');
+            }
 
             const teslimatTipi = ilanVerisi.teslimat_tipi || "Yüz Yüze";
             const teslimatEtiket = (window.TrakasKonum && TrakasKonum.teslimatBilgi)
@@ -516,13 +532,15 @@
                 let html = "";
                 resimDizisi.forEach((url, index) => {
                     const activeClass = index === 0 ? 'border-[#0f172a] opacity-100' : 'border-slate-200 opacity-65 hover:opacity-100';
-                    html += `<div onclick="resimDegistir('${url}', this)" class="thumbnail-item w-18 h-18 sm:w-20 sm:h-20 flex-shrink-0 rounded-sm overflow-hidden cursor-pointer border-2 ${activeClass} bg-slate-100 transition-opacity"><img src="${url}" class="w-full h-full object-cover"></div>`;
+                    html += `<div onclick="resimDegistir(${index}, this)" class="thumbnail-item w-18 h-18 sm:w-20 sm:h-20 flex-shrink-0 rounded-sm overflow-hidden cursor-pointer border-2 ${activeClass} bg-slate-100 transition-opacity"><img src="${guvenliMetin(url)}" class="w-full h-full object-cover"></div>`;
                 });
                 kucukResimlerAlani.innerHTML = html;
             }
         }
 
-        window.resimDegistir = function(url, tiklananElement) {
+        window.resimDegistir = function(idx, tiklananElement) {
+            const url = resimDizisi[idx];
+            if (!url) return;
             const anaResim = document.getElementById('ana-resim');
             anaResim.style.opacity = 0;
             setTimeout(() => { anaResim.src = url; anaResim.style.opacity = 1; }, 120);
@@ -668,7 +686,7 @@
                 const select = document.getElementById('teklif-ilan-secim');
                 select.innerHTML = '<option value="" disabled selected>Teklif edeceğiniz ilanı seçin</option>';
                 aktifIlanlarim.forEach(ilan => {
-                    select.innerHTML += `<option value="${ilan.id}">${ilan.baslik}</option>`;
+                    select.innerHTML += `<option value="${guvenliMetin(ilan.id)}">${guvenliMetin(ilan.baslik)}</option>`;
                 });
 
                 document.getElementById('teklif-nakit-input').value = "0";
