@@ -254,7 +254,7 @@
                 const durum = t.durum;
                 const nakit = Number(t.teklif_nakit) || 0;
                 const nakitStr = nakit.toLocaleString('tr-TR');
-                const sohbetUrl = `mesajlar.html?ilan_id=${encodeURIComponent(t.ilan_id)}&kiminle=${encodeURIComponent(t.teklif_veren_email)}`;
+                const sohbetUrl = `sohbetler.html?teklif_id=${encodeURIComponent(t.id)}`;
 
                 let altAksiyon = "";
                 if (durum === 'Bekliyor') {
@@ -337,7 +337,7 @@
                 const isim = guvenliMetin(karsiIlan.sahip_email.split('@')[0].toUpperCase());
                 const nakit = Number(t.teklif_nakit) || 0;
                 const nakitStr = nakit.toLocaleString('tr-TR');
-                const sohbetUrl = `mesajlar.html?ilan_id=${encodeURIComponent(t.ilan_id)}&kiminle=${encodeURIComponent(karsiIlan.sahip_email)}`;
+                const sohbetUrl = `sohbetler.html?teklif_id=${encodeURIComponent(t.id)}`;
 
                 let altAksiyon = "";
                 if (t.durum === 'Bekliyor') {
