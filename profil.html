@@ -39,29 +39,30 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
             <div class="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 text-center sm:text-left">
-                    <div class="w-18 h-18 sm:w-20 sm:h-20 bg-[#facc15] rounded-md flex items-center justify-center text-[#0b1120] font-black text-3xl sm:text-4xl flex-shrink-0 border-2 border-slate-700" id="hero-harf">?</div>
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-[#facc15] rounded-xl flex items-center justify-center text-[#0b1120] font-black text-2xl sm:text-3xl flex-shrink-0 border-2 border-slate-700" id="hero-harf">?</div>
                     <div>
-                        <h1 id="hero-isim" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight uppercase">--</h1>
-                        <div id="hero-skor-kutu" class="inline-flex items-center gap-1.5 bg-slate-800/90 border border-slate-700 px-3 py-1 rounded-sm mt-2">
-                            <svg class="w-4 h-4 text-[#facc15]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                            <span id="hero-skor" class="text-[#facc15] font-extrabold tracking-wider text-xs">HESAPLANIYOR...</span>
+                        <h1 id="hero-isim" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">--</h1>
+                        <p id="hero-alt-bilgi" class="text-xs font-medium text-slate-400 mt-0.5"></p>
+                        <div id="hero-skor-kutu" class="inline-flex items-center gap-1.5 bg-slate-800/90 border border-slate-700/80 px-3 py-1 rounded-full mt-2.5">
+                            <svg class="w-3.5 h-3.5 text-[#facc15]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <span id="hero-skor" class="text-slate-200 font-semibold text-xs">Hesaplanıyor...</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- İSTATİSTİK KUTULARI -->
                 <div class="grid grid-cols-3 gap-2.5 sm:gap-3 w-full md:w-auto">
-                    <div class="bg-slate-800/60 border border-slate-700 px-4 py-3 rounded text-center min-w-[90px]">
+                    <div class="bg-slate-800/60 border border-slate-700/80 px-4 py-3 rounded-lg text-center min-w-[90px]">
                         <div id="ist-ilan" class="text-xl sm:text-2xl font-black text-white">-</div>
-                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">Aktif İlan</div>
+                        <div class="text-[11px] font-medium text-slate-400 mt-0.5">Aktif İlan</div>
                     </div>
-                    <div class="bg-slate-800/60 border border-slate-700 px-4 py-3 rounded text-center min-w-[90px]">
+                    <div class="bg-slate-800/60 border border-slate-700/80 px-4 py-3 rounded-lg text-center min-w-[90px]">
                         <div id="ist-takas" class="text-xl sm:text-2xl font-black text-emerald-400">-</div>
-                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">Takaslandı</div>
+                        <div class="text-[11px] font-medium text-slate-400 mt-0.5">Takaslandı</div>
                     </div>
-                    <div class="bg-slate-800/60 border border-slate-700 px-4 py-3 rounded text-center min-w-[90px]">
+                    <div class="bg-slate-800/60 border border-slate-700/80 px-4 py-3 rounded-lg text-center min-w-[90px]">
                         <div id="ist-yorum" class="text-xl sm:text-2xl font-black text-[#facc15]">-</div>
-                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">Yorum</div>
+                        <div class="text-[11px] font-medium text-slate-400 mt-0.5">Yorum</div>
                     </div>
                 </div>
             </div>
@@ -83,7 +84,7 @@
 
         <!-- SEKME 1: HESAP AYARLARI -->
         <div id="sekme-ayarlar" class="sekme-icerik grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div class="bg-white rounded-md border border-slate-200 p-5 sm:p-6 relative overflow-hidden">
+            <div class="bg-white rounded-lg border border-slate-200/90 p-5 sm:p-6 relative overflow-hidden">
                 <div id="yukleniyor-bilgi" class="absolute inset-0 bg-white/90 z-10 flex flex-col items-center justify-center">
                     <svg class="animate-spin h-7 w-7 text-[#0f172a]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
                 </div>
@@ -96,26 +97,27 @@
                 <form onsubmit="bilgileriGuncelle(event)" class="space-y-4">
                     <div>
                         <label class="block text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">E-Posta Adresi (Değiştirilemez)</label>
-                        <input type="email" id="email-alan" disabled class="w-full bg-slate-100 border border-slate-200 px-3.5 py-3 min-h-[46px] rounded text-base md:text-sm font-semibold text-slate-500 cursor-not-allowed">
+                        <input type="email" id="email-alan" disabled class="w-full bg-slate-100 border border-slate-200 px-3.5 py-3 min-h-[46px] rounded-md text-base md:text-sm font-semibold text-slate-500 cursor-not-allowed">
                     </div>
 
                     <div>
                         <label class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Ad Soyad</label>
-                        <input type="text" id="ad-soyad" placeholder="Örn: Arda Yılmaz" class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 transition-colors">
+                        <input type="text" id="ad-soyad" placeholder="Örn: Arda Yılmaz" class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded-md outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 transition-colors">
+                        <p class="text-[11px] text-slate-400 font-medium mt-1">İlanlarınızda ve mesajlaşmalarda görünecek adınız.</p>
                     </div>
 
                     <div>
                         <label class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Telefon Numarası</label>
-                        <input type="tel" id="telefon" inputmode="tel" placeholder="Örn: 0555 123 45 67" class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 transition-colors">
+                        <input type="tel" id="telefon" inputmode="tel" placeholder="Örn: 0555 123 45 67" class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded-md outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 transition-colors">
                     </div>
 
-                    <button type="submit" id="btn-bilgi" class="w-full bg-[#0f172a] hover:bg-black text-[#facc15] py-3.5 min-h-[46px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors flex justify-center items-center gap-2 cursor-pointer mt-2">
+                    <button type="submit" id="btn-bilgi" class="w-full bg-[#0f172a] hover:bg-black text-[#facc15] py-3.5 min-h-[46px] rounded-md font-extrabold text-xs uppercase tracking-wider transition-colors flex justify-center items-center gap-2 cursor-pointer mt-2">
                         Bilgileri Kaydet
                     </button>
                 </form>
             </div>
 
-            <div class="bg-white rounded-md border border-slate-200 p-5 sm:p-6 h-fit">
+            <div class="bg-white rounded-lg border border-slate-200/90 p-5 sm:p-6 h-fit">
                 <h2 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider pb-3 mb-5 border-b border-slate-100 flex items-center gap-2">
                     <span class="w-1.5 h-4 bg-[#facc15] inline-block rounded-xs"></span>
                     Şifre Güvenliği
@@ -124,15 +126,15 @@
                 <form onsubmit="sifreGuncelle(event)" class="space-y-4">
                     <div>
                         <label class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Yeni Şifre</label>
-                        <input type="password" id="yeni-sifre" required minlength="6" placeholder="En az 6 karakter" class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 transition-colors">
+                        <input type="password" id="yeni-sifre" required minlength="6" placeholder="En az 6 karakter" class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded-md outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 transition-colors">
                     </div>
 
                     <div>
                         <label class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5">Yeni Şifre (Tekrar)</label>
-                        <input type="password" id="yeni-sifre-tekrar" required minlength="6" placeholder="Şifrenizi tekrar girin" class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 transition-colors">
+                        <input type="password" id="yeni-sifre-tekrar" required minlength="6" placeholder="Şifrenizi tekrar girin" class="w-full bg-slate-50 border border-slate-300 px-3.5 py-3 min-h-[46px] rounded-md outline-none focus:bg-white focus:border-[#0f172a] text-base md:text-sm font-semibold text-slate-900 transition-colors">
                     </div>
 
-                    <button type="submit" id="btn-sifre" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-900 py-3.5 min-h-[46px] rounded font-extrabold text-xs uppercase tracking-wider transition-colors flex justify-center items-center gap-2 border border-slate-300 cursor-pointer mt-2">
+                    <button type="submit" id="btn-sifre" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-900 py-3.5 min-h-[46px] rounded-md font-extrabold text-xs uppercase tracking-wider transition-colors flex justify-center items-center gap-2 border border-slate-300 cursor-pointer mt-2">
                         Şifremi Güncelle
                     </button>
                 </form>
@@ -171,7 +173,7 @@
     <!-- MODAL -->
     <div id="ozel-modal" class="hidden fixed inset-0 z-[999] flex items-center justify-center px-4">
         <div class="absolute inset-0 bg-slate-950/75" onclick="modalKapat()"></div>
-        <div id="ozel-modal-kutu" class="relative bg-white p-6 rounded-md border border-slate-300 shadow-2xl w-full max-w-sm transform scale-95 opacity-0 transition-all duration-200">
+        <div id="ozel-modal-kutu" class="relative bg-white p-6 rounded-lg border border-slate-300 shadow-2xl w-full max-w-sm transform scale-95 opacity-0 transition-all duration-200">
             <div class="text-center">
                 <div id="modal-ikon" class="mx-auto flex items-center justify-center h-12 w-12 rounded-md mb-4"></div>
                 <h3 id="modal-baslik" class="text-base font-extrabold text-slate-900 mb-2 uppercase tracking-wide">Bilgi</h3>
@@ -193,6 +195,16 @@
             return String(str)
                 .replace(/&/g, '&amp;').replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function basHarfler(metin) {
+            const temiz = (metin || '').trim();
+            if (!temiz) return '?';
+            const parcalar = temiz.split(/\s+/).filter(Boolean);
+            if (parcalar.length >= 2) {
+                return (parcalar[0].charAt(0) + parcalar[parcalar.length - 1].charAt(0)).toLocaleUpperCase('tr-TR');
+            }
+            return temiz.charAt(0).toLocaleUpperCase('tr-TR');
         }
 
         function fiyatFormatla(deger) {
@@ -251,14 +263,17 @@
                 kullaniciMail = user.email;
 
                 const meta = user.user_metadata || {};
-                const gorunenIsim = meta.ad_soyad ? meta.ad_soyad.toUpperCase() : kullaniciMail.split('@')[0].toUpperCase();
+                const kullaniciAdi = kullaniciMail.split('@')[0];
+                const gercekAd = meta.ad_soyad ? meta.ad_soyad.trim() : '';
+                const gorunenIsim = gercekAd || kullaniciAdi;
 
                 menuOlustur(gorunenIsim);
                 document.getElementById('hero-isim').innerText = gorunenIsim;
-                document.getElementById('hero-harf').innerText = gorunenIsim.charAt(0);
+                document.getElementById('hero-alt-bilgi').innerText = '@' + kullaniciAdi;
+                document.getElementById('hero-harf').innerText = basHarfler(gorunenIsim);
 
                 document.getElementById('email-alan').value = kullaniciMail;
-                if (meta.ad_soyad) document.getElementById('ad-soyad').value = meta.ad_soyad;
+                if (gercekAd) document.getElementById('ad-soyad').value = gercekAd;
                 if (meta.telefon) document.getElementById('telefon').value = meta.telefon;
 
                 document.getElementById('yukleniyor-bilgi').classList.add('hidden');
@@ -279,19 +294,19 @@
 
                 let ilanHtml = "";
                 if (aktifIlanlar.length === 0) {
-                    ilanHtml = `<div class="col-span-full bg-white p-12 text-center border border-slate-200 rounded-md"><p class="text-slate-500 font-bold text-xs uppercase tracking-wider">Aktif ilanınız bulunmuyor.</p></div>`;
+                    ilanHtml = `<div class="col-span-full bg-white p-12 text-center border border-slate-200 rounded-lg"><p class="text-slate-500 font-semibold text-xs">Aktif ilanınız bulunmuyor.</p></div>`;
                 } else {
                     aktifIlanlar.forEach(ilan => {
                         const ilkResim = ilan.resim_url ? ilan.resim_url.split(',')[0].trim() : '';
                         ilanHtml += `
-                        <a href="detay.html?id=${ilan.id}" class="bg-white rounded-md overflow-hidden border border-slate-200 hover:border-slate-900 transition-colors group flex flex-col h-full">
+                        <a href="detay.html?id=${ilan.id}" class="bg-white rounded-lg overflow-hidden border border-slate-200 hover:border-slate-900 transition-colors group flex flex-col h-full">
                             <div class="h-44 overflow-hidden relative border-b border-slate-100 bg-slate-100 flex items-center justify-center">
                                 ${ilkResim
                                     ? `<img src="${guvenliMetin(ilkResim)}" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">`
                                     : `<span class="text-xs font-bold text-slate-400 uppercase">Görsel Yok</span>`}
                             </div>
                             <div class="p-4 flex flex-col flex-grow">
-                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">${guvenliMetin(ilan.kategori || 'Diğer')}</span>
+                                <span class="text-[11px] font-medium text-slate-400 mb-1">${guvenliMetin(ilan.kategori || 'Diğer')}</span>
                                 <h3 class="font-bold text-slate-900 text-sm truncate mb-2">${guvenliMetin(ilan.baslik)}</h3>
                                 <p class="text-slate-950 font-extrabold text-base mt-auto pt-2 border-t border-slate-100">${fiyatFormatla(ilan.deger)}</p>
                             </div>
@@ -308,56 +323,86 @@
                 const gecmis = teklifler || [];
                 document.getElementById('ist-takas').innerText = gecmis.length;
 
+                // Karşı tarafların gerçek isimlerini profiller tablosundan çek
+                const karsiIsimMap = {};
+                if (gecmis.length > 0) {
+                    const karsiEmailler = [...new Set(gecmis.map(t => {
+                        const isBenim = t.ilanlar && (ilanlar.some(i => i.id === t.ilan_id));
+                        return isBenim ? t.teklif_veren_email : (t.ilanlar ? t.ilanlar.sahip_email : null);
+                    }).filter(Boolean))];
+
+                    if (karsiEmailler.length > 0) {
+                        try {
+                            const { data: profillerData } = await _supabase
+                                .from('profiller')
+                                .select('email, ad_soyad')
+                                .in('email', karsiEmailler);
+                            if (profillerData) {
+                                profillerData.forEach(p => {
+                                    if (p.email && p.ad_soyad && p.ad_soyad.trim()) {
+                                        karsiIsimMap[p.email] = p.ad_soyad.trim();
+                                    }
+                                });
+                            }
+                        } catch (profilErr) {
+                            console.warn("Karşı profil isimleri okunamadı:", profilErr);
+                        }
+                    }
+                }
+
                 let gecmisHtml = "";
                 let yorumlarHtml = "";
                 let alinanPuanlar = [];
 
                 if (gecmis.length === 0) {
-                    gecmisHtml = `<div class="bg-white p-12 text-center border border-slate-200 rounded-md"><p class="text-slate-500 font-bold text-xs uppercase tracking-wider">Henüz tamamlanmış bir takasınız yok.</p></div>`;
-                    yorumlarHtml = `<div class="col-span-full bg-white p-12 text-center border border-slate-200 rounded-md"><p class="text-slate-500 font-bold text-xs uppercase tracking-wider">Henüz bir değerlendirme almadınız.</p></div>`;
+                    gecmisHtml = `<div class="bg-white p-12 text-center border border-slate-200 rounded-lg"><p class="text-slate-500 font-semibold text-xs">Henüz tamamlanmış bir takasınız yok.</p></div>`;
+                    yorumlarHtml = `<div class="col-span-full bg-white p-12 text-center border border-slate-200 rounded-lg"><p class="text-slate-500 font-semibold text-xs">Henüz bir değerlendirme almadınız.</p></div>`;
                 } else {
                     gecmis.forEach(t => {
                         const isBenimIlanim = t.ilanlar && (ilanlar.some(i => i.id === t.ilan_id));
-                        const karsiEmail = isBenimIlanim ? t.teklif_veren_email : (t.ilanlar && t.ilanlar.sahip_email ? t.ilanlar.sahip_email : "Bilinmiyor");
+                        const karsiEmail = isBenimIlanim ? t.teklif_veren_email : (t.ilanlar && t.ilanlar.sahip_email ? t.ilanlar.sahip_email : "");
+                        const karsiAd = karsiEmail
+                            ? (karsiIsimMap[karsiEmail] || karsiEmail.split('@')[0])
+                            : "Bilinmiyor";
                         const ilanBaslik = t.ilanlar ? t.ilanlar.baslik : "Silinmiş İlan";
                         const ilkResim = t.ilanlar && t.ilanlar.resim_url ? t.ilanlar.resim_url.split(',')[0].trim() : "";
 
                         gecmisHtml += `
-                        <div class="bg-white border border-slate-200 rounded-md p-4 flex items-center justify-between gap-4">
+                        <div class="bg-white border border-slate-200 rounded-lg p-4 flex items-center justify-between gap-4">
                             <div class="flex items-center gap-3.5 min-w-0">
-                                <div class="w-12 h-12 rounded-sm bg-slate-100 border border-slate-200 overflow-hidden flex-shrink-0">
+                                <div class="w-12 h-12 rounded-md bg-slate-100 border border-slate-200 overflow-hidden flex-shrink-0">
                                     ${ilkResim ? `<img src="${guvenliMetin(ilkResim)}" onerror="this.style.display='none'" class="w-full h-full object-cover">` : ``}
                                 </div>
                                 <div class="min-w-0">
-                                    <h4 class="font-extrabold text-sm text-slate-900 truncate">${guvenliMetin(ilanBaslik)}</h4>
-                                    <p class="text-xs font-semibold text-slate-500 truncate mt-0.5">Takas: ${guvenliMetin(karsiEmail.split('@')[0])}</p>
+                                    <h4 class="font-bold text-sm text-slate-900 truncate">${guvenliMetin(ilanBaslik)}</h4>
+                                    <p class="text-xs font-medium text-slate-500 truncate mt-0.5">Takas: ${guvenliMetin(karsiAd)}</p>
                                 </div>
                             </div>
-                            <span class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-sm text-[10px] font-extrabold uppercase tracking-wider border border-emerald-300 flex-shrink-0">
-                                ✓ Takaslandı
+                            <span class="bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20 px-2.5 py-1 rounded-full text-[11px] font-semibold flex-shrink-0">
+                                Takaslandı
                             </span>
                         </div>`;
 
                         if (isBenimIlanim && t.ilan_sahibi_puan) {
                             alinanPuanlar.push(t.ilan_sahibi_puan);
-                            yorumlarHtml += yorumKutusuCiz(t.ilan_sahibi_puan, t.ilan_sahibi_yorum, karsiEmail.split('@')[0], ilanBaslik);
+                            yorumlarHtml += yorumKutusuCiz(t.ilan_sahibi_puan, t.ilan_sahibi_yorum, karsiAd, ilanBaslik);
                         } else if (!isBenimIlanim && t.teklif_veren_puan) {
                             alinanPuanlar.push(t.teklif_veren_puan);
-                            yorumlarHtml += yorumKutusuCiz(t.teklif_veren_puan, t.teklif_veren_yorum, karsiEmail.split('@')[0], ilanBaslik);
+                            yorumlarHtml += yorumKutusuCiz(t.teklif_veren_puan, t.teklif_veren_yorum, karsiAd, ilanBaslik);
                         }
                     });
                 }
 
                 document.getElementById('liste-gecmis').innerHTML = gecmisHtml;
-                document.getElementById('liste-yorumlar').innerHTML = yorumlarHtml || `<div class="col-span-full bg-white p-12 text-center border border-slate-200 rounded-md"><p class="text-slate-500 font-bold text-xs uppercase tracking-wider">Henüz bir değerlendirme almadınız.</p></div>`;
+                document.getElementById('liste-yorumlar').innerHTML = yorumlarHtml || `<div class="col-span-full bg-white p-12 text-center border border-slate-200 rounded-lg"><p class="text-slate-500 font-semibold text-xs">Henüz bir değerlendirme almadınız.</p></div>`;
                 document.getElementById('ist-yorum').innerText = alinanPuanlar.length;
 
                 if (alinanPuanlar.length > 0) {
                     const toplam = alinanPuanlar.reduce((a, b) => a + b, 0);
                     const ort = (toplam / alinanPuanlar.length).toFixed(1);
-                    document.getElementById('hero-skor').innerText = `${ort} / 5.0`;
+                    document.getElementById('hero-skor').innerText = `${ort} / 5.0 (${alinanPuanlar.length})`;
                 } else {
-                    document.getElementById('hero-skor').innerText = "YENİ ÜYE";
+                    document.getElementById('hero-skor').innerText = "Yeni Üye";
                 }
 
             } catch (err) {
@@ -371,13 +416,13 @@
                 yildizlar += `<svg class="w-4 h-4 ${i < puan ? 'text-[#facc15]' : 'text-slate-200'}" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>`;
             }
             return `
-            <div class="bg-white border border-slate-200 rounded-md p-5">
-                <div class="flex justify-between items-center mb-3">
+            <div class="bg-white border border-slate-200 rounded-lg p-5">
+                <div class="flex justify-between items-center mb-3 gap-2">
                     <div class="flex gap-0.5">${yildizlar}</div>
-                    <span class="text-[10px] font-bold bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-sm text-slate-600 uppercase">${guvenliMetin(kimden)}</span>
+                    <span class="text-[11px] font-semibold bg-slate-100 ring-1 ring-inset ring-slate-200 px-2.5 py-0.5 rounded-full text-slate-700 truncate">${guvenliMetin(kimden)}</span>
                 </div>
-                <p class="text-sm text-slate-700 font-medium leading-relaxed mb-3 break-words">"${guvenliMetin(yorum || 'Yorum bırakılmadı.')}"</p>
-                <p class="text-[11px] font-semibold text-slate-400 border-t border-slate-100 pt-2.5 truncate">İlan: ${guvenliMetin(ilanBaslik)}</p>
+                <p class="text-sm text-slate-700 font-normal leading-relaxed mb-3 break-words">"${guvenliMetin(yorum || 'Yorum bırakılmadı.')}"</p>
+                <p class="text-[11px] font-medium text-slate-400 border-t border-slate-100 pt-2.5 truncate">İlan: ${guvenliMetin(ilanBaslik)}</p>
             </div>`;
         }
 
@@ -400,16 +445,32 @@
             const telefon = document.getElementById('telefon').value.trim();
 
             try {
-                const { data, error } = await _supabase.auth.updateUser({
+                const { error } = await _supabase.auth.updateUser({
                     data: { ad_soyad: adSoyad, telefon: telefon }
                 });
 
                 if (error) throw error;
 
-                const gorunenIsim = adSoyad ? adSoyad.toUpperCase() : kullaniciMail.split('@')[0].toUpperCase();
+                // Herkese açık profil tablosunu da anında eşitle (tetikleyiciye ek güvence)
+                try {
+                    await _supabase.from('profiller').upsert(
+                        {
+                            email: kullaniciMail,
+                            ad_soyad: adSoyad || null,
+                            updated_at: new Date().toISOString()
+                        },
+                        { onConflict: 'email' }
+                    );
+                } catch (profilErr) {
+                    console.warn("Profiller tablosu eşitlenemedi:", profilErr);
+                }
+
+                const kullaniciAdi = kullaniciMail.split('@')[0];
+                const gorunenIsim = adSoyad || kullaniciAdi;
                 menuOlustur(gorunenIsim);
                 document.getElementById('hero-isim').innerText = gorunenIsim;
-                document.getElementById('hero-harf').innerText = gorunenIsim.charAt(0);
+                document.getElementById('hero-alt-bilgi').innerText = '@' + kullaniciAdi;
+                document.getElementById('hero-harf').innerText = basHarfler(gorunenIsim);
 
                 modalAc("Başarılı", "Kişisel bilgileriniz hesabınıza başarıyla kaydedildi.", "basarili");
 
