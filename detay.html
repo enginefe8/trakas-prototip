@@ -135,7 +135,7 @@
                         </div>
                     </div>
 
-                    <!-- KARGO GÜVENLİK UYARISI (SADECE KARGO AÇIK İLANLARDA GÖRÜNÜR) -->
+                    <!-- KARGO GÜVENLİK UYARISI -->
                     <div id="kargo-uyari-kutusu" class="hidden bg-amber-50/90 border border-amber-200/90 rounded-lg px-3.5 py-3 mb-5 flex items-start gap-2.5">
                         <svg class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                         <p class="text-xs font-medium text-amber-900 leading-relaxed">
@@ -143,7 +143,7 @@
                         </p>
                     </div>
 
-                    <!-- DİNAMİK ÜRÜN ÖZELLİKLERİ TABLOSU (VARSA OTOMATİK ÇİZİLİR) -->
+                    <!-- DİNAMİK ÜRÜN ÖZELLİKLERİ TABLOSU -->
                     <div id="ozellikler-tablosu-alani"></div>
 
                     <!-- TAKAS TERCİHİ (VARSA) -->
@@ -190,6 +190,11 @@
                             Takas Teklifi Gönder
                         </button>
                     </div>
+
+                    <button id="mesaj-btn" onclick="sohbetBaslat()" class="w-full bg-white hover:bg-slate-50 text-[#0f172a] border border-slate-300 hover:border-slate-900 py-3 min-h-[46px] rounded-lg font-bold text-xs sm:text-sm transition-colors flex justify-center items-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                        <span id="mesaj-btn-metin">Teklif Sunmadan Mesaj Gönder</span>
+                    </button>
 
                     <div class="flex justify-end">
                         <button id="sikayet-btn" onclick="sikayetModalAc()" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 hover:text-red-600 py-1 transition-colors cursor-pointer">
@@ -412,7 +417,6 @@
             const harfEl = document.getElementById('sahip-harf');
             const altEl = document.getElementById('sahip-alt-bilgi');
 
-            // Varsayılan yedek görünüm
             isimEl.innerText = kullaniciAdi;
             harfEl.innerText = basHarfler(kullaniciAdi);
             altEl.innerText = 'Trakas Üyesi';
@@ -439,7 +443,7 @@
                     altEl.innerText = 'Üyelik: ' + uyelikMetin;
                 }
             } catch (err) {
-                console.warn("Profil tablosu henüz aktif değil veya okunamadı:", err);
+                console.warn("Profil tablosu okunamadı:", err);
             }
         }
 
@@ -558,7 +562,6 @@
                 document.getElementById('vitrin-rozet').classList.remove('hidden');
             }
 
-            // Konum, doğrulama rozeti ve teslimat şekli
             const konumYazi = (window.TrakasKonum && TrakasKonum.konumMetni)
                 ? TrakasKonum.konumMetni(ilanVerisi)
                 : [ilanVerisi.sehir, ilanVerisi.ilce].filter(Boolean).join(' / ');
@@ -578,7 +581,6 @@
                 document.getElementById('kargo-uyari-kutusu').classList.remove('hidden');
             }
 
-            // Ürün Özellikleri tablosu
             const ozellikAlani = document.getElementById('ozellikler-tablosu-alani');
             if (ozellikAlani && window.TrakasKategori) {
                 ozellikAlani.innerHTML = TrakasKategori.detayTablosuHtml(ilanVerisi);
@@ -673,6 +675,64 @@
             const yeniIndex = (aktifResimIndex + yon + resimDizisi.length) % resimDizisi.length;
             window.resimDegistir(yeniIndex);
         };
+
+        // --- TEKLİFSİZ SOHBET BAŞLAT ---
+        async function sohbetBaslat() {
+            if (!aktifSession) {
+                modalAc("Giriş Gerekli", "İlan sahibine mesaj göndermek için giriş yapmalısınız.", "uyari", true, () => window.location.href = 'giris.html');
+                document.getElementById('modal-btn-ana').innerText = "Giriş Yap";
+                return;
+            }
+            if (!ilanVerisi || aktifSession.user.email === ilanVerisi.sahip_email) return;
+
+            const btn = document.getElementById('mesaj-btn');
+            const metin = document.getElementById('mesaj-btn-metin');
+            const eskiYazi = metin.innerText;
+            btn.disabled = true;
+            metin.innerText = "Sohbet Açılıyor...";
+
+            try {
+                // Bu ilan için mevcut açık bir sohbet/teklif varsa doğrudan ona yönlendir
+                const { data: mevcutlar, error: kontrolErr } = await _supabase
+                    .from('teklifler')
+                    .select('id, durum')
+                    .eq('ilan_id', ilanVerisi.id)
+                    .eq('teklif_veren_email', aktifSession.user.email)
+                    .in('durum', ['Sohbet', 'Bekliyor', 'Kabul Edildi', 'Tamamlandı'])
+                    .order('created_at', { ascending: false })
+                    .limit(1);
+
+                if (kontrolErr) throw kontrolErr;
+
+                if (mevcutlar && mevcutlar.length > 0) {
+                    window.location.href = `sohbetler.html?teklif_id=${encodeURIComponent(mevcutlar[0].id)}`;
+                    return;
+                }
+
+                // Yoksa teklifsiz yeni sohbet kaydı oluştur
+                const { data: yeniSohbet, error: ekleErr } = await _supabase
+                    .from('teklifler')
+                    .insert([{
+                        ilan_id: ilanVerisi.id,
+                        teklif_veren_email: aktifSession.user.email,
+                        durum: 'Sohbet',
+                        teklif_edilen_ilan_id: null,
+                        teklif_nakit: 0
+                    }])
+                    .select('id')
+                    .single();
+
+                if (ekleErr) throw ekleErr;
+
+                window.location.href = `sohbetler.html?teklif_id=${encodeURIComponent(yeniSohbet.id)}`;
+
+            } catch (err) {
+                console.error("Sohbet başlatılamadı:", err);
+                modalAc("Sohbet Açılamadı", "Mesajlaşma başlatılamadı: " + err.message, "hata");
+                btn.disabled = false;
+                metin.innerText = eskiYazi;
+            }
+        }
 
         async function favoriTetikleDetay() {
             if (!aktifSession) {
@@ -835,7 +895,9 @@
 
         async function gercekTeklifiGonder(event) {
             event.preventDefault();
-            const secilenIlanId = document.getElementById('teklif-ilan-secim').value;
+            const select = document.getElementById('teklif-ilan-secim');
+            const secilenIlanId = select.value;
+            const secilenIlanBaslik = select.options[select.selectedIndex]?.text || 'Seçilen ürün';
             const nakit = parseInt(document.getElementById('teklif-nakit-input').value) || 0;
 
             if (!secilenIlanId) {
@@ -847,15 +909,42 @@
             btn.disabled = true; btn.innerHTML = "Gönderiliyor...";
 
             try {
-                const { error } = await _supabase.from('teklifler').insert([{
-                    ilan_id: ilanId,
-                    teklif_veren_email: aktifSession.user.email,
-                    durum: 'Bekliyor',
-                    teklif_edilen_ilan_id: secilenIlanId,
-                    teklif_nakit: nakit
-                }]);
+                // Kullanıcının bu ilan için mevcut teklifsiz sohbeti varsa yenisini açmadan onu teklife yükselt
+                const { data: mevcutSohbet } = await _supabase
+                    .from('teklifler')
+                    .select('id')
+                    .eq('ilan_id', ilanVerisi.id)
+                    .eq('teklif_veren_email', aktifSession.user.email)
+                    .eq('durum', 'Sohbet')
+                    .order('created_at', { ascending: false })
+                    .limit(1);
 
-                if (error) throw error;
+                if (mevcutSohbet && mevcutSohbet.length > 0) {
+                    const sohbetId = mevcutSohbet[0].id;
+                    const { error: rpcErr } = await _supabase.rpc('sohbetten_teklif_gonder', {
+                        p_teklif_id: String(sohbetId),
+                        p_teklif_edilen_ilan_id: Number(secilenIlanId),
+                        p_nakit: nakit
+                    });
+                    if (rpcErr) throw rpcErr;
+
+                    const nakitNot = nakit > 0 ? ` + ${nakit.toLocaleString('tr-TR')} ₺ nakit fark` : '';
+                    await _supabase.from('mesajlar').insert([{
+                        teklif_id: sohbetId,
+                        gonderen_email: aktifSession.user.email,
+                        alici_email: ilanVerisi.sahip_email,
+                        mesaj: `[TRAKAS_SISTEM] Takas teklifi sunuldu: ${secilenIlanBaslik}${nakitNot}`
+                    }]);
+                } else {
+                    const { error } = await _supabase.from('teklifler').insert([{
+                        ilan_id: ilanVerisi.id,
+                        teklif_veren_email: aktifSession.user.email,
+                        durum: 'Bekliyor',
+                        teklif_edilen_ilan_id: Number(secilenIlanId),
+                        teklif_nakit: nakit
+                    }]);
+                    if (error) throw error;
+                }
 
                 teklifModalKapat();
                 modalAc("Teklif İletildi", "Takas teklifiniz ilan sahibine başarıyla iletildi. Karşı taraf inceleyip dönüş yapacaktır.", "basarili");
