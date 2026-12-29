@@ -204,11 +204,18 @@
 
     <!-- FOOTER -->
     <footer class="bg-[#0b1120] border-t-2 border-[#facc15] pt-7 pb-[max(1.75rem,env(safe-area-inset-bottom))] w-full mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-2">
                 <span class="bg-[#facc15] text-[#0b1120] font-black text-xs px-1.5 py-0.5 rounded-sm">TR</span>
                 <span class="text-lg font-black text-white tracking-tight uppercase">TRAKAS</span>
                 <span class="text-slate-500 text-xs font-medium ml-2">Takas Pazaryeri</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-semibold text-slate-400">
+                <a href="bilgi.html#guvenli-takas" class="hover:text-[#facc15] transition-colors">Güvenli Takas</a>
+                <a href="bilgi.html#kullanim-kosullari" class="hover:text-[#facc15] transition-colors">Kullanım Koşulları</a>
+                <a href="bilgi.html#yasakli-urunler" class="hover:text-[#facc15] transition-colors">Yasaklı Ürünler</a>
+                <a href="bilgi.html#gizlilik-kvkk" class="hover:text-[#facc15] transition-colors">Gizlilik & KVKK</a>
+                <a href="bilgi.html#iletisim" class="hover:text-[#facc15] transition-colors">İletişim</a>
             </div>
             <p class="text-slate-500 text-xs font-medium">© 2026 TRAKAS. Tüm hakları saklıdır.</p>
         </div>
@@ -610,7 +617,6 @@
 
             if (kategori) altKategoriSeridiniCiz(kategori);
 
-            // Ek filtre sayacı rozeti
             let ekFiltreAdet = 0;
             if (ilce) ekFiltreAdet++;
             if (minFiyat !== null && !isNaN(minFiyat)) ekFiltreAdet++;
