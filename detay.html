@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>İlan Detayı — Trakas</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -37,12 +39,18 @@
 
     <!-- ÜST GEZİNTİ ŞERİDİ -->
     <div class="bg-white border-b border-slate-200 w-full">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex justify-between items-center gap-3">
             <a href="index.html" class="text-xs font-bold text-slate-600 hover:text-slate-950 uppercase tracking-wider transition-colors flex items-center gap-1.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path></svg>
                 Vitrine Dön
             </a>
-            <span id="ilan-no" class="text-xs font-semibold text-slate-400 tracking-wide">İlan #--</span>
+            <div class="flex items-center gap-2.5">
+                <span id="ilan-no" class="text-xs font-semibold text-slate-400 tracking-wide">İlan #--</span>
+                <button type="button" onclick="paylasModalAc()" class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/90 px-2.5 py-1.5 rounded-md text-[11px] font-bold transition-colors cursor-pointer" title="İlanı Paylaş">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+                    <span>Paylaş</span>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -160,23 +168,26 @@
                         </div>
                     </div>
 
-                    <!-- İLAN SAHİBİ KARTI -->
-                    <div class="flex items-center gap-3.5 bg-white border border-slate-200/90 p-4 rounded-lg mb-6">
+                    <!-- İLAN SAHİBİ KARTI (TIKLANABİLİR SATICI PROFİLİ) -->
+                    <a id="sahip-profil-link" href="#" class="group flex items-center gap-3.5 bg-white hover:bg-slate-50 border border-slate-200/90 hover:border-slate-400 p-4 rounded-lg mb-6 transition-colors">
                         <div class="w-11 h-11 bg-[#0f172a] rounded-lg flex items-center justify-center text-[#facc15] font-extrabold text-sm tracking-tight flex-shrink-0" id="sahip-harf">?</div>
                         <div class="flex-grow min-w-0">
                             <div class="flex items-center justify-between gap-2 flex-wrap">
                                 <div class="min-w-0">
                                     <p class="text-[11px] font-medium text-slate-400 leading-none mb-1">İlan Sahibi</p>
-                                    <h4 id="sahip-email" class="font-bold text-slate-900 text-sm truncate leading-tight">--</h4>
+                                    <h4 id="sahip-email" class="font-bold text-slate-900 group-hover:text-black text-sm truncate leading-tight">--</h4>
                                 </div>
                                 <div id="guven-skoru-rozet" class="hidden items-center gap-1 bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-200/90 px-2.5 py-1 rounded-full text-[11px] font-semibold flex-shrink-0">
                                     <svg id="guven-skoru-ikon" class="w-3.5 h-3.5 text-slate-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
                                     <span id="guven-skoru-metin">Hesaplanıyor...</span>
                                 </div>
                             </div>
-                            <p id="sahip-alt-bilgi" class="text-[11px] font-medium text-slate-400 truncate mt-1"></p>
+                            <div class="flex items-center justify-between gap-2 mt-1">
+                                <p id="sahip-alt-bilgi" class="text-[11px] font-medium text-slate-400 truncate"></p>
+                                <span class="text-[11px] font-bold text-slate-500 group-hover:text-slate-900 flex-shrink-0">Tüm İlanları →</span>
+                            </div>
                         </div>
-                    </div>
+                    </a>
                 </div>
 
                 <!-- AKSİYON BUTONLARI -->
@@ -224,6 +235,39 @@
             <p class="text-slate-500 text-xs font-medium">© 2026 TRAKAS. Tüm hakları saklıdır.</p>
         </div>
     </footer>
+
+    <!-- PAYLAŞ MODALI -->
+    <div id="paylas-modal" class="hidden fixed inset-0 z-[1000] flex items-end sm:items-center justify-center sm:px-4">
+        <div class="absolute inset-0 bg-slate-950/75" onclick="paylasModalKapat()"></div>
+        <div id="paylas-modal-kutu" class="relative bg-white rounded-t-xl sm:rounded-lg border border-slate-300 shadow-2xl w-full max-w-sm transform scale-95 opacity-0 transition-all duration-200 pb-[env(safe-area-inset-bottom)]">
+            <div class="bg-[#0f172a] px-5 py-4 flex items-center justify-between border-b border-slate-800 rounded-t-xl sm:rounded-t-lg">
+                <div>
+                    <span class="text-[10px] font-extrabold text-[#facc15] uppercase tracking-wider">İlanı Paylaş</span>
+                    <h3 id="paylas-baslik-onizleme" class="text-sm font-bold text-white truncate max-w-[230px] mt-0.5">Trakas İlanı</h3>
+                </div>
+                <button type="button" onclick="paylasModalKapat()" class="text-slate-400 hover:text-white p-1.5 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-2.5">
+                <a id="paylas-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white py-3 min-h-[46px] rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 2C6.508 2 2.02 6.486 2.02 12.008c0 1.763.462 3.485 1.339 5.002L2 22l5.125-1.344a9.958 9.958 0 004.906 1.287h.004c5.521 0 10.008-4.487 10.008-10.008C22.043 6.486 17.554 2 12.031 2zm5.826 14.129c-.245.69-1.434 1.318-1.99 1.4-.508.076-1.168.108-1.885-.118-.437-.138-.996-.323-1.714-.634-3.016-1.302-4.987-4.34-5.137-4.54-.151-.2-1.227-1.633-1.227-3.116 0-1.483.776-2.212 1.052-2.513.275-.301.6-.376.8-.376.2 0 .4.002.575.011.185.009.432-.07.676.516.25.601.852 2.081.927 2.231.075.15.125.326.025.526-.1.2-.15.326-.3.501-.15.176-.315.392-.45.526-.15.15-.307.313-.132.613.175.3.779 1.285 1.673 2.082 1.15 1.026 2.119 1.344 2.419 1.494.3.15.475.125.65-.075.175-.2.751-.877.951-1.178.2-.3.4-.25.676-.15.275.1 1.752.826 2.052.976.3.15.5.226.575.351.076.125.076.727-.169 1.417z"/></svg>
+                    <span>WhatsApp'ta Paylaş</span>
+                </a>
+
+                <button type="button" id="paylas-kopyala-btn" onclick="linkiKopyala()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 py-3 min-h-[46px] rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    <span id="paylas-kopyala-metin">Bağlantıyı Kopyala</span>
+                </button>
+
+                <button type="button" id="paylas-yerel-btn" onclick="yerelPaylas()" class="hidden w-full bg-[#0f172a] hover:bg-black text-[#facc15] py-3 min-h-[46px] rounded-lg font-extrabold text-xs uppercase tracking-wider items-center justify-center gap-2 transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                    <span>Diğer Uygulamalarla Paylaş</span>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- BİLGİ MODALI -->
     <div id="ozel-modal" class="hidden fixed inset-0 z-[999] flex items-center justify-center px-4">
@@ -377,6 +421,73 @@
                 return 'Yüz Yüze (Elden Teslim)';
             }
             return hamEtiket || tip || 'Yüz Yüze';
+        }
+
+        // --- PAYLAŞIM İŞLEMLERİ ---
+        function paylasModalAc() {
+            const baslik = ilanVerisi ? ilanVerisi.baslik : 'Trakas İlanı';
+            const degerSayi = ilanVerisi ? Number(ilanVerisi.deger) : NaN;
+            const degerMetin = !isNaN(degerSayi) ? ` (${degerSayi.toLocaleString('tr-TR')} ₺)` : '';
+            const paylasUrl = window.location.href;
+            const wpMetin = `${baslik}${degerMetin} — Trakas'ta takasa açık:\n${paylasUrl}`;
+
+            document.getElementById('paylas-baslik-onizleme').innerText = baslik;
+            document.getElementById('paylas-whatsapp-link').href = `https://wa.me/?text=${encodeURIComponent(wpMetin)}`;
+            document.getElementById('paylas-kopyala-metin').innerText = 'Bağlantıyı Kopyala';
+
+            const yerelBtn = document.getElementById('paylas-yerel-btn');
+            if (navigator.share) {
+                yerelBtn.classList.remove('hidden');
+                yerelBtn.classList.add('flex');
+            } else {
+                yerelBtn.classList.add('hidden');
+                yerelBtn.classList.remove('flex');
+            }
+
+            document.getElementById('paylas-modal').classList.remove('hidden');
+            setTimeout(() => { document.getElementById('paylas-modal-kutu').classList.remove('scale-95', 'opacity-0'); }, 10);
+        }
+
+        function paylasModalKapat() {
+            document.getElementById('paylas-modal-kutu').classList.add('scale-95', 'opacity-0');
+            setTimeout(() => { document.getElementById('paylas-modal').classList.add('hidden'); }, 200);
+        }
+
+        async function linkiKopyala() {
+            const metinEl = document.getElementById('paylas-kopyala-metin');
+            const url = window.location.href;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(url);
+                } else {
+                    const tmp = document.createElement('input');
+                    tmp.value = url;
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tmp);
+                }
+                metinEl.innerText = 'Bağlantı Kopyalandı ✓';
+                setTimeout(() => { metinEl.innerText = 'Bağlantıyı Kopyala'; }, 2000);
+            } catch (err) {
+                modalAc("Kopyalanamadı", "Tarayıcı kopyalamaya izin vermedi. Adres çubuğundan kopyalayabilirsiniz.", "uyari");
+            }
+        }
+
+        async function yerelPaylas() {
+            if (!navigator.share) return;
+            try {
+                await navigator.share({
+                    title: ilanVerisi ? `${ilanVerisi.baslik} — Trakas` : 'Trakas İlanı',
+                    text: ilanVerisi ? `${ilanVerisi.baslik} — Trakas'ta takasa açık` : 'Trakas ilanı',
+                    url: window.location.href
+                });
+                paylasModalKapat();
+            } catch (err) {
+                if (err && err.name !== 'AbortError') {
+                    console.warn("Paylaşım iptal/hata:", err);
+                }
+            }
         }
 
         async function sayfaYukle() {
@@ -546,6 +657,7 @@
             const degerSayi = Number(ilanVerisi.deger);
             const formatliDeger = isNaN(degerSayi) ? ilanVerisi.deger : degerSayi.toLocaleString('tr-TR');
 
+            document.title = `${ilanVerisi.baslik} — Trakas`;
             document.getElementById('ilan-baslik').innerText = ilanVerisi.baslik;
             document.getElementById('ilan-aciklama').innerText = ilanVerisi.aciklama || "Açıklama girilmemiş.";
             document.getElementById('ilan-deger').innerText = formatliDeger + " ₺";
@@ -591,6 +703,7 @@
                 document.getElementById('takas-tercihi-kutu').classList.remove('hidden');
             }
 
+            document.getElementById('sahip-profil-link').href = `satici.html?ilan=${encodeURIComponent(ilanVerisi.id)}`;
             sahipProfiliGetir(ilanVerisi.sahip_email);
             guvenSkoruGetir(ilanVerisi.sahip_email);
 
@@ -692,7 +805,6 @@
             metin.innerText = "Sohbet Açılıyor...";
 
             try {
-                // Bu ilan için mevcut açık bir sohbet/teklif varsa doğrudan ona yönlendir
                 const { data: mevcutlar, error: kontrolErr } = await _supabase
                     .from('teklifler')
                     .select('id, durum')
@@ -709,7 +821,6 @@
                     return;
                 }
 
-                // Yoksa teklifsiz yeni sohbet kaydı oluştur
                 const { data: yeniSohbet, error: ekleErr } = await _supabase
                     .from('teklifler')
                     .insert([{
@@ -909,7 +1020,6 @@
             btn.disabled = true; btn.innerHTML = "Gönderiliyor...";
 
             try {
-                // Kullanıcının bu ilan için mevcut teklifsiz sohbeti varsa yenisini açmadan onu teklife yükselt
                 const { data: mevcutSohbet } = await _supabase
                     .from('teklifler')
                     .select('id')
