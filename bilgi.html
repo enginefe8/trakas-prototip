@@ -20,7 +20,7 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .bolum-hedef { scroll-margin-top: 132px; }
-        .nav-link-aktif { background-color: #0f172a; color: #facc15; border-color: #0f172a; }
+        .nav-link-aktif { background-color: #0f172a !important; color: #facc15 !important; border-color: #0f172a !important; }
     </style>
 </head>
 <body class="bg-[#f1f5f9] min-h-[100dvh] flex flex-col text-slate-900 antialiased overflow-x-hidden">
@@ -117,8 +117,8 @@
                         <p class="text-xs text-slate-600 leading-relaxed">İlan sahibinin ekranında oluşan <strong>4 haneli Takas Kodunu</strong> ürünleri karşılıklı kontrol edip el sıkışmadan kesinlikle paylaşmayın. Kod doğrulandığında her iki ilan da vitrinden kaldırılır.</p>
                     </div>
                     <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-4">
-                        <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider mb-1.5">Kapora ve Kargo Uyarısı</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">Ürünü görmeden kimseye kapora, nakit fark veya kargo ücreti göndermeyin. Trakas emanet hesap (escrow), ödeme koruma veya kargo aracılığı sunmaz. Şehir dışı gönderimlerde tüm risk taraflara aittir.</p>
+                        <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider mb-1.5">Kapora, Kargo ve Kişisel Bilgi Uyarısı</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Ürünü görmeden kimseye kapora, nakit fark veya kargo ücreti göndermeyin. Sohbette T.C. kimlik fotoğrafı, kart bilgisi veya açık ev adresi paylaşmayın. Şehir dışı gönderimlerde tüm risk taraflara aittir.</p>
                     </div>
                 </div>
 
@@ -145,7 +145,7 @@
                     <div>
                         <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">2.2. Platformun Hukuki Statüsü (Yer Sağlayıcı)</h3>
                         <p>
-                            Trakas, 5651 sayılı İnternet Ortamında Yapılan Yayınların Düzenlenmesi ve Bu Yayınlar Yoluyla İşlenen Suçlarla Mücadele Edilmesi Hakkında Kanun kapsamında yalnızca <strong>"Yer Sağlayıcı"</strong> sıfatıyla kullanıcıların içerik ve ilanlarını barındıran teknik bir altyapı sunar. Trakas; ilan edilen ürünlerin satıcısı, alıcısı, maliki, komisyoncusu, vekili, acentesi, kefili, sigortacısı, emanetçisi veya taşıyıcısı değildir. Kullanıcılar arasında kurulan takas veya devir ilişkisi münhasıran ilgili kullanıcılar arasında olup Trakas bu hukuki ilişkinin hiçbir aşamasında taraf değildir.
+                            Trakas, 5651 sayılı İnternet Ortamında Yapılan Yayınların Düzenlenmesi ve Bu Yayınlar Yoluyla İşlenen Suçlarla Mücadele Edilmesi Hakkında Kanun kapsamında yalnızca <strong>"Yer Sağlayıcı"</strong> sıfatıyla kullanıcıların içerik ve ilanlarını barındıran teknik bir altyapı sunar. Trakas; ilan edilen ürünlerin satıcısı, alıcısı, maliki, komisyoncusu, vekili, acentesi, kefili, sigortacısı, emanetçisi veya taşıyıcısı değildir. Kullanıcılar arasında kurulan takas, sahiplendirme veya devir ilişkisi münhasıran ilgili kullanıcılar arasında olup Trakas bu hukuki ilişkinin hiçbir aşamasında taraf değildir.
                         </p>
                     </div>
 
@@ -173,7 +173,14 @@
                     </div>
 
                     <div>
-                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">2.6. Rozetler, Konum Doğrulama, Güven Skoru ve 4 Haneli Kod</h3>
+                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">2.6. Mesajlaşma ve Sohbet İçerikleri</h3>
+                        <p>
+                            Platform içi mesajlaşma alanında gönderilen metinler, fotoğraflar, bağlantılar ve paylaşılan kişisel veriler tamamen gönderen kullanıcının sorumluluğundadır. Trakas, özel mesajları önceden denetlemez; ancak hakaret, tehdit, dolandırıcılık, müstehcenlik veya hukuka aykırılık şüphesi içeren bildirimlerde veya yetkili makam taleplerinde ilgili kayıtları inceleme, içeriği kaldırma, hesabı kapatma ve adli mercilerle paylaşma hakkını saklı tutar.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">2.7. Rozetler, Konum Doğrulama, Güven Skoru ve 4 Haneli Kod</h3>
                         <ul class="list-disc pl-5 space-y-1.5">
                             <li><strong>Doğrulanmış Konum Rozeti:</strong> Yalnızca ilanın oluşturulduğu anda cihaz tarayıcısının paylaştığı il/ilçe eşleşmesini teknik olarak ifade eder; kullanıcının kimliğini, ikamet adresini veya dürüstlüğünü garanti etmez.</li>
                             <li><strong>Güven Skoru ve Yorumlar:</strong> Diğer kullanıcıların öznel değerlendirmelerinden oluşur; Trakas tarafından verilmiş bir kefalet, referans veya güven taahhüdü değildir.</li>
@@ -182,30 +189,44 @@
                     </div>
 
                     <div>
-                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">2.7. Üyelik Şartları, 18 Yaş Kuralı ve Hesap Güvenliği</h3>
+                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">2.8. Fikri Mülkiyet, Telif ve Görsel Sorumluluğu</h3>
+                        <p>
+                            Kullanıcı, ilan veya sohbet yoluyla yüklediği her türlü fotoğraf, metin ve içeriğin üçüncü kişilerin telif (5846 sayılı FSEK), marka/tasarım (6769 sayılı SMK) veya kişilik haklarını ihlal etmediğini taahhüt eder. Kullanıcı, Platform'da yayınladığı ilan görsellerinin ve açıklamalarının yalnızca Platform hizmetlerinin yürütülmesi ve tanıtımı kapsamında görüntülenmesine izin vermiş sayılır. Hak ihlali iddialarından doğan her türlü hukuki ve cezai sorumluluk içeriği yükleyen kullanıcıya aittir.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">2.9. Bireysel Kullanım, Vergi ve Ticari Faaliyet Sorumluluğu</h3>
+                        <p>
+                            Trakas, bireysel kullanıcılar arasında ikinci el ürün takası amacıyla sunulmaktadır. Platform üzerinden süreklilik arz eden veya ticari nitelikte işlem gerçekleştiren kullanıcıların doğabilecek her türlü vergi, belge/fatura düzenleme, gümrük ve 6502 sayılı Tüketicinin Korunması Hakkında Kanun kapsamındaki yükümlülükleri münhasıran ilgili kullanıcıya aittir.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">2.10. Üyelik Şartları, 18 Yaş Kuralı ve Hesap Güvenliği</h3>
                         <p>
                             Trakas'a üye olmak ve takas işlemi gerçekleştirmek için <strong>18 yaşını doldurmuş ve fiil ehliyetine sahip olmak</strong> zorunludur. 18 yaşından küçüklerin yasal temsilcilerinin yazılı izni olmaksızın işlem yapmaları yasaktır. Kullanıcı, hesabının ve şifresinin güvenliğinden bizzat sorumludur; hesabından yapılan tüm işlemler kullanıcı tarafından yapılmış sayılır.
                         </p>
                     </div>
 
                     <div>
-                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">2.8. İçerik Kaldırma ve Hesap Askıya Alma Yetkisi</h3>
+                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">2.11. İçerik Kaldırma, Hesap Askıya Alma ve Rücu Hakkı</h3>
                         <p>
-                            Trakas; işbu koşullara, yasaklı ürünler listesine, genel ahlaka veya yürürlükteki mevzuata aykırı gördüğü, dolandırıcılık/spam şüphesi taşıyan veya kullanıcı şikayetine konu olan ilanları, mesajları ve yorumları önceden bildirimde bulunmaksızın yayından kaldırma, ilgili kullanıcı hesaplarını geçici olarak askıya alma veya kalıcı olarak sonlandırma hakkını saklı tutar. Kullanıcı, bu işlemler nedeniyle Trakas'tan herhangi bir tazminat veya hak talebinde bulunamaz.
+                            Trakas; işbu koşullara, yasaklı ürünler listesine, genel ahlaka veya yürürlükteki mevzuata aykırı gördüğü, dolandırıcılık/spam şüphesi taşıyan veya kullanıcı şikayetine konu olan ilanları, mesajları ve yorumları önceden bildirimde bulunmaksızın yayından kaldırma, ilgili kullanıcı hesaplarını geçici olarak askıya alma veya kalıcı olarak sonlandırma hakkını saklı tutar. Kullanıcı, bu işlemler nedeniyle Trakas'tan herhangi bir tazminat talebinde bulunamaz. Kullanıcının hukuka veya işbu koşullara aykırı eylemleri nedeniyle Trakas'ın veya işletmecisinin üçüncü kişilere ya da resmi mercilere ödemek zorunda kalabileceği her türlü idari para cezası, tazminat ve yargılama gideri ilgili kullanıcıya rücu edilir.
                         </p>
                     </div>
 
                     <div>
-                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">2.9. Teknik Kesintiler, Mücbir Sebep ve Sorumluluk Sınırı</h3>
+                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">2.12. Teknik Kesintiler, Mücbir Sebep ve Sorumluluk Sınırı</h3>
                         <p>
                             Trakas, Platform'un kesintisiz, hatasız veya belirli bir amaca tam uygun çalışacağını garanti etmez; "olduğu gibi" (as-is) hizmet sunar. Bakım çalışmaları, üçüncü taraf sunucu/bulut kesintileri, siber saldırılar veya mücbir sebeplerden kaynaklanabilecek erişim sorunları veya veri kayıplarından Trakas sorumlu değildir.
                         </p>
                     </div>
 
                     <div>
-                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">2.10. Değişiklikler ve Uygulanacak Hukuk</h3>
+                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">2.13. Değişiklikler ve Uygulanacak Hukuk</h3>
                         <p>
-                            Trakas, işbu koşulları dilediği zaman tek taraflı olarak güncelleyebilir; güncellenen metin sitede yayınlandığı anda yürürlüğe girer. İşbu koşulların yorumlanmasında ve doğabilecek uyuşmazlıklarda <strong>Türkiye Cumhuriyeti kanunları</strong> uygulanır.
+                            Trakas, işbu koşulları dilediği zaman tek taraflı olarak güncelleyebilir; güncellenen metin sitede yayınlandığı anda yürürlüğe girer. İşbu koşulların yorumlanmasında ve doğabilecek uyuşmazlıklarda <strong>Türkiye Cumhuriyeti kanunları</strong> uygulanır; uyuşmazlıkların çözümünde yetkili Türk mahkemeleri ve icra daireleri görevlidir.
                         </p>
                     </div>
                 </div>
@@ -229,16 +250,17 @@
                     <li class="bg-red-50/70 border border-red-200/80 rounded-md px-3.5 py-2.5">• Tütün ürünleri, elektronik sigara/likit ve alkollü içecekler</li>
                     <li class="bg-red-50/70 border border-red-200/80 rounded-md px-3.5 py-2.5">• Sahte, taklit, replika veya marka/telif hakkını ihlal eden ürünler</li>
                     <li class="bg-red-50/70 border border-red-200/80 rounded-md px-3.5 py-2.5">• Çalıntı, kaçak, IMEI klonlu veya kayıp/buluntu eşyalar</li>
-                    <li class="bg-red-50/70 border border-red-200/80 rounded-md px-3.5 py-2.5">• Canlı hayvan satışı veya takası</li>
+                    <li class="bg-red-50/70 border border-red-200/80 rounded-md px-3.5 py-2.5">• Canlı hayvan satışı, eşya/para/mama/aşı bedeli karşılığı takası ve 5199 sayılı Kanun kapsamındaki yasaklı ırk ilanları <em>(tamamen bedelsiz/ücretsiz sahiplendirme hariç)</em></li>
                     <li class="bg-red-50/70 border border-red-200/80 rounded-md px-3.5 py-2.5">• Resmi kimlik, belge, plaka, diploma, şifre ve dijital oyun/sosyal medya hesapları</li>
                     <li class="bg-red-50/70 border border-red-200/80 rounded-md px-3.5 py-2.5">• Yanıcı, patlayıcı, zehirli kimyasallar ve tehlikeli maddeler</li>
                     <li class="bg-red-50/70 border border-red-200/80 rounded-md px-3.5 py-2.5">• Müstehcen içerikler, yasa dışı bahis/kumar ve dolandırıcılık amaçlı ilanlar</li>
                 </ul>
 
-                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs text-slate-600 leading-relaxed space-y-1.5">
-                    <p><strong class="text-slate-900">İlan Kalite Kuralları:</strong></p>
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs text-slate-600 leading-relaxed space-y-2">
+                    <p><strong class="text-slate-900">İlan Kalite ve Ücretsiz Sahiplendirme Kuralları:</strong></p>
                     <p>• İlanlarda ürünün kendisine ait güncel ve net fotoğraflar kullanılmalıdır; alakasız, yanıltıcı veya telifli görseller yüklenemez.</p>
                     <p>• Aynı ürün için birden fazla mükerrer (spam) ilan açılması, gerçek dışı takas değeri girilmesi ve mesajlaşmalarda hakaret/taciz yasaktır.</p>
+                    <p>• Ücretsiz hayvan sahiplendirme ilanlarında herhangi bir ücret, kapora, mama/aşı masrafı veya eşya takası talep edilemez. Hayvanın sağlık durumu, aşı kayıtları ve Tarım ve Orman Bakanlığı PETVET mikroçip devri tamamen tarafların kendi yasal sorumluluğundadır; Trakas bu süreçte taraf veya sorumlu değildir.</p>
                 </div>
             </section>
 
@@ -251,14 +273,14 @@
 
                 <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
                     <p>
-                        6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, Trakas platformunu kullanmanız kapsamında paylaşılan kişisel verileriniz aşağıda açıklanan amaçlar ve hukuki sebepler doğrultusunda işlenmektedir.
+                        6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, <strong>Trakas Platformu (trakas.com.tr)</strong> üzerinden paylaştığınız kişisel verileriniz aşağıda açıklanan amaçlar ve hukuki sebepler doğrultusunda işlenmektedir.
                     </p>
 
                     <div>
                         <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">4.1. İşlenen Kişisel Veriler</h3>
                         <ul class="list-disc pl-5 space-y-1">
-                            <li><strong>Kimlik ve İletişim Bilgileri:</strong> E-posta adresi, profilde belirtilen ad-soyad ve isteğe bağlı telefon numarası. (E-posta adresiniz ve telefon numaranız diğer kullanıcılara açık profilde gösterilmez; profilde yalnızca ad-soyad veya kullanıcı adı ön eki yer alır.)</li>
-                            <li><strong>İlan ve İşlem Verileri:</strong> Yüklenen ilan fotoğrafları, açıklamalar, takas teklifleri, mesajlaşma kayıtları, şikayet bildirimleri ve puan/yorum bilgileri.</li>
+                            <li><strong>Kimlik ve İletişim Bilgileri:</strong> E-posta adresi, profilde belirtilen ad-soyad ve isteğe bağlı telefon numarası. (E-posta adresiniz ve telefon numaranız herkese açık satıcı profilinde gösterilmez; profilde yalnızca ad-soyad veya kullanıcı adı ön eki yer alır.)</li>
+                            <li><strong>İlan ve İşlem Verileri:</strong> Yüklenen ilan fotoğrafları, açıklamalar, takas teklifleri, mesajlaşma kayıtları ve sohbette paylaşılan görseller, şikayet bildirimleri, onay zaman damgaları ve puan/yorum bilgileri.</li>
                             <li><strong>Konum Bilgisi:</strong> İlan verirken seçtiğiniz veya isteğe bağlı GPS doğrulaması ile eşleştirdiğiniz <strong>yalnızca İl ve İlçe</strong> bilgisi kaydedilir. Açık adresiniz veya kesin GPS koordinatlarınız veritabanında saklanmaz.</li>
                             <li><strong>İşlem Güvenliği Verileri:</strong> Oturum bilgileri, giriş zamanları ve teknik hata/erişim kayıtları.</li>
                         </ul>
@@ -272,14 +294,21 @@
                     </div>
 
                     <div>
-                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">4.3. Verilerin Saklanması ve Aktarımı</h3>
+                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">4.3. Verilerin Saklanması, Yurt Dışı Bulut Altyapısı ve Aktarım</h3>
                         <p>
-                            Kişisel verileriniz üçüncü kişilere reklam veya pazarlama amacıyla satılmaz. Platformun teknik olarak çalışabilmesi için veriler bulut barındırma ve veritabanı altyapı sağlayıcıları (Supabase, Vercel) üzerinde şifreli iletişim (HTTPS/TLS) ile barındırılır. Ayrıca yetkili adli veya idari merciler tarafından usulüne uygun resmi talep iletilmesi halinde, 5651 sayılı Kanun ve ilgili mevzuat gereği yasal makamlara bilgi/kayıt paylaşımı yapılabilir.
+                            Kişisel verileriniz üçüncü kişilere reklam veya pazarlama amacıyla satılmaz. Platformun teknik olarak çalışabilmesi amacıyla veriler, sunucuları yurt dışında (Avrupa Birliği / ABD) bulunabilen küresel bulut barındırma ve veritabanı altyapı sağlayıcıları (Supabase, Vercel) üzerinde şifreli iletişim (HTTPS/TLS) ile barındırılır. Verileriniz üyeliğiniz devam ettiği sürece ve 5651 sayılı Kanun ile ilgili mevzuatın öngördüğü yasal saklama süreleri boyunca muhafaza edilir; talep halinde veya süre sonunda silinir ya da anonimleştirilir. Ayrıca yetkili adli veya idari merciler tarafından usulüne uygun resmi talep iletilmesi halinde yasal makamlara bilgi/kayıt paylaşımı yapılabilir.
                         </p>
                     </div>
 
                     <div>
-                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">4.4. KVKK Madde 11 Kapsamındaki Haklarınız</h3>
+                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">4.4. Çerezler ve Tarayıcı Depolaması</h3>
+                        <p>
+                            Trakas, üçüncü taraf reklam takip çerezleri kullanmaz. Yalnızca oturumunuzun açık kalması (Supabase kimlik doğrulama oturumu) ve aynı ilanın oturum içinde mükerrer görüntülenme saymaması amacıyla zorunlu teknik tarayıcı depolaması (<code>localStorage</code> ve <code>sessionStorage</code>) kullanılır.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs font-extrabold text-slate-950 uppercase tracking-wider mb-1.5">4.5. KVKK Madde 11 Kapsamındaki Haklarınız</h3>
                         <p>
                             KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, eksik/yanlış işlenmişse düzeltilmesini isteme, hesabınızın ve verilerinizin silinmesini/yok edilmesini talep etme ve kanuna aykırı işleme halinde itiraz etme haklarına sahipsiniz. Bu taleplerinizi aşağıdaki iletişim kanalından iletebilirsiniz.
                         </p>
@@ -353,7 +382,6 @@
                 const sec = link.getAttribute('data-sec');
                 if (sec === hash) {
                     link.classList.add('nav-link-aktif');
-                    link.classList.remove('bg-slate-100', 'text-slate-700');
                 } else {
                     link.classList.remove('nav-link-aktif');
                 }
