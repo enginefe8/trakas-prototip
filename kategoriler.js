@@ -39,6 +39,7 @@
         'Apple': ['iPhone 17 Pro Max', 'iPhone 17 Pro', 'iPhone 17 Air', 'iPhone 17', 'iPhone 16 Pro Max', 'iPhone 16 Pro', 'iPhone 16 Plus', 'iPhone 16', 'iPhone 16e', 'iPhone 15 Pro Max', 'iPhone 15 Pro', 'iPhone 15 Plus', 'iPhone 15', 'iPhone 14 Pro Max', 'iPhone 14 Pro', 'iPhone 14 Plus', 'iPhone 14', 'iPhone 13 Pro Max', 'iPhone 13 Pro', 'iPhone 13', 'iPhone 13 Mini', 'iPhone 12 Pro Max', 'iPhone 12 Pro', 'iPhone 12', 'iPhone 11', 'iPhone SE (3. Nesil)'],
         'Samsung': ['Galaxy S26 Ultra', 'Galaxy S26+', 'Galaxy S26', 'Galaxy S25 Ultra', 'Galaxy S25+', 'Galaxy S25', 'Galaxy S24 Ultra', 'Galaxy S24+', 'Galaxy S24', 'Galaxy S24 FE', 'Galaxy S23 Ultra', 'Galaxy S23', 'Galaxy S23 FE', 'Galaxy S22', 'Galaxy Z Fold 6', 'Galaxy Z Flip 6', 'Galaxy A56', 'Galaxy A55', 'Galaxy A54', 'Galaxy A35', 'Galaxy A25', 'Galaxy A15', 'Galaxy M34'],
         'Xiaomi': ['Xiaomi 15 Ultra', 'Xiaomi 15', 'Xiaomi 14 Ultra', 'Xiaomi 14', 'Xiaomi 14T Pro', 'Xiaomi 14T', 'Xiaomi 13T Pro', 'Xiaomi 13T', 'Redmi Note 14 Pro+', 'Redmi Note 14 Pro', 'Redmi Note 14', 'Redmi Note 13 Pro+', 'Redmi Note 13 Pro', 'Redmi Note 13', 'Redmi Note 12 Pro', 'Redmi 14C', 'Redmi 13C'],
+        'Google': ['Pixel 9 Pro XL', 'Pixel 9 Pro', 'Pixel 9', 'Pixel 8 Pro', 'Pixel 8', 'Pixel 8a', 'Pixel 7 Pro'],
         'Huawei': ['Pura 70 Ultra', 'Pura 70 Pro', 'Pura 70', 'Mate 60 Pro', 'P60 Pro', 'P50 Pro', 'Nova 12s', 'Nova 12i', 'Nova 11', 'Nova Y91'],
         'Oppo': ['Reno 12 Pro', 'Reno 12', 'Reno 11 F', 'Reno 11', 'Find X7 Ultra', 'A78', 'A60', 'A58', 'A38'],
         'Realme': ['GT 6', 'GT 6T', '12 Pro+', '12 Pro', '12+', '11 Pro', 'C67', 'C65', 'C55', 'C53'],
@@ -48,34 +49,56 @@
         'Nothing': ['Phone (3)', 'Phone (2a) Plus', 'Phone (2a)', 'Phone (2)', 'Phone (1)', 'CMF Phone 1'],
         'Vivo': ['X100 Pro', 'V40', 'V30', 'V29', 'Y36', 'Y28', 'Y27'],
         'Tecno': ['Camon 30 Pro', 'Camon 30', 'Camon 20 Pro', 'Pova 6 Pro', 'Spark 20 Pro+', 'Spark 20'],
+        'Motorola': ['Edge 50 Pro', 'Edge 50 Fusion', 'Razr 50', 'Moto G84'],
         'General Mobile': ['GM Phoenix 5G', 'GM 24 Pro', 'GM 23', 'GM 23 SE', 'GM 22 Plus']
     };
 
     const MODELLER_BILGISAYAR = {
-        'Apple': ['MacBook Air M4', 'MacBook Air M3', 'MacBook Air M2', 'MacBook Air M1', 'MacBook Pro M4', 'MacBook Pro M3', 'MacBook Pro M2', 'MacBook Pro M1', 'iPad Pro', 'iPad Air', 'iPad (10. Nesil)', 'iPad Mini', 'iMac', 'Mac Mini'],
-        'Asus': ['ROG Strix', 'ROG Zephyrus', 'TUF Gaming A15', 'TUF Gaming F15', 'Zenbook', 'Vivobook', 'ExpertBook', 'TUF Gaming Monitör'],
+        'Apple': ['MacBook Air M4', 'MacBook Air M3', 'MacBook Air M2', 'MacBook Air M1', 'MacBook Pro M4', 'MacBook Pro M3', 'MacBook Pro M2', 'MacBook Pro M1', 'iPad Pro', 'iPad Air', 'iPad (10. Nesil)', 'iPad Mini', 'iMac', 'Mac Mini', 'Mac Studio'],
+        'Asus': ['ROG Strix', 'ROG Zephyrus', 'TUF Gaming A15', 'TUF Gaming F15', 'Zenbook', 'Vivobook', 'ExpertBook', 'ProArt', 'TUF Gaming Monitör'],
         'Lenovo': ['Legion Pro', 'Legion 5', 'LOQ', 'IdeaPad Gaming 3', 'IdeaPad Slim', 'ThinkPad', 'Yoga', 'Tab P11 / P12', 'Tab M11'],
         'HP': ['Victus 16', 'Victus 15', 'Omen', 'Pavilion', 'Envy', 'Spectre', 'ProBook', 'EliteBook'],
         'Dell': ['XPS 13 / 15', 'Alienware', 'G15 Gaming', 'Inspiron', 'Latitude', 'Vostro', 'UltraSharp Monitör'],
         'MSI': ['Katana', 'Cyborg', 'Thin GF63', 'Pulse', 'Raider', 'Stealth', 'Modern', 'Prestige'],
         'Acer': ['Nitro 16', 'Nitro 5', 'Nitro V15', 'Predator Helios', 'Aspire 5', 'Aspire 3', 'Swift'],
+        'Gigabyte': ['AORUS Gaming', 'Aero', 'G5 / G6 Gaming', 'M27Q / G27Q Monitör'],
         'Monster': ['Abra A5', 'Abra A7', 'Tulpar T5', 'Tulpar T7', 'Semruk', 'Huma'],
         'Casper': ['Excalibur G770', 'Excalibur G870', 'Excalibur G911', 'Nirvana X600', 'Nirvana C550', 'Nirvana C370', 'Via Tablet'],
         'Huawei': ['MateBook D16', 'MateBook D15', 'MateBook D14', 'MateBook 14', 'MateBook X Pro', 'MatePad Pro', 'MatePad 11.5', 'MatePad SE'],
         'Samsung': ['Galaxy Tab S10 Ultra', 'Galaxy Tab S10+', 'Galaxy Tab S9', 'Galaxy Tab S9 FE', 'Galaxy Tab A9+', 'Galaxy Tab A9', 'Galaxy Book', 'Odyssey Monitör'],
         'LG': ['UltraGear Monitör', 'UltraWide Monitör', 'LG Gram'],
+        'AOC / BenQ': ['AOC Gaming Monitör', 'BenQ ZOWIE', 'BenQ Mobiuz'],
         'Microsoft': ['Surface Pro', 'Surface Laptop', 'Surface Go'],
         'Logitech': ['G Pro X Superlight', 'G502', 'G305', 'MX Master 3S', 'MX Keys', 'G29 / G923'],
         'Razer': ['Blade 15 / 16', 'DeathAdder V3', 'Viper V3', 'BlackWidow', 'Huntsman']
     };
 
+    const MODELLER_PC_BILESEN = {
+        'NVIDIA / GeForce': ['RTX 5090 / 5080', 'RTX 5070 / 5070 Ti', 'RTX 4090 / 4080', 'RTX 4070 / 4070 Super', 'RTX 4060 / 4060 Ti', 'RTX 3080 / 3070', 'RTX 3060 / 3060 Ti'],
+        'AMD': ['Ryzen 9 9950X / 7950X', 'Ryzen 7 9800X3D / 7800X3D', 'Ryzen 7 7700X / 5700X3D', 'Ryzen 5 7600 / 7500F', 'Ryzen 5 5600', 'Radeon RX 7900 / 7800 XT', 'Radeon RX 7700 / 6700 XT'],
+        'Intel': ['Core Ultra 9 / 7', 'Core i9 14900K / 13900K', 'Core i7 14700K / 13700K', 'Core i5 14600K / 13400F', 'Core i5 12400F'],
+        'ASUS': ['ROG Strix Anakart / GPU', 'TUF Gaming Anakart / GPU', 'Prime Anakart', 'ROG Klavye / Mouse'],
+        'MSI': ['MAG / MPG Anakart', 'Gaming X / Ventus GPU', 'CoreLiquid Soğutucu', 'PSU / Kasa'],
+        'Gigabyte': ['AORUS Anakart / GPU', 'Gaming OC / Windforce GPU'],
+        'Corsair': ['Vengeance DDR5 / DDR4 RAM', 'RM / CX Güç Kaynağı', 'iCUE Sıvı Soğutma', 'Kasa / Klavye'],
+        'Samsung': ['990 Pro NVMe SSD', '980 Pro NVMe SSD', '970 EVO Plus', '870 EVO SATA'],
+        'Kingston / WD': ['KC3000 / Fury Renegade SSD', 'Fury Beast RAM', 'WD Black SN850X'],
+        'Logitech': ['G Pro X Superlight 2', 'G502 X', 'G915 / G Pro Klavye', 'MX Master 3S'],
+        'Razer': ['DeathAdder V3 Pro', 'Viper V3 Pro', 'Huntsman / BlackWidow'],
+        'SteelSeries': ['Apex Pro TKL', 'Aerox / Prime Mouse', 'QcK Prism'],
+        'Wraith / Custom': ['Wraith W75 / Esport', 'ATK / VGN / Lamzu Mouse', 'Custom Mekanik Klavye']
+    };
+
     const MODELLER_KONSOL = {
-        'Sony PlayStation': ['PS5 Pro', 'PS5 Slim (Diskli)', 'PS5 Slim (Digital)', 'PS5 (Standart)', 'PS5 (Digital)', 'PS4 Pro', 'PS4 Slim', 'PS4', 'PlayStation Portal', 'PS VR2', 'DualSense Kontrolcü'],
-        'Microsoft Xbox': ['Xbox Series X', 'Xbox Series S (1TB)', 'Xbox Series S (512GB)', 'Xbox One X', 'Xbox One S', 'Xbox Wireless Controller'],
+        'Sony PlayStation': ['PS5 Pro', 'PS5 Slim (Diskli)', 'PS5 Slim (Digital)', 'PS5 (Standart)', 'PS5 (Digital)', 'PS4 Pro', 'PS4 Slim', 'PS4', 'PlayStation Portal', 'PS VR2', 'DualSense Edge / Kontrolcü'],
+        'Microsoft Xbox': ['Xbox Series X', 'Xbox Series S (1TB)', 'Xbox Series S (512GB)', 'Xbox One X', 'Xbox One S', 'Xbox Elite / Wireless Controller'],
         'Nintendo': ['Switch 2', 'Switch OLED', 'Switch (V2)', 'Switch Lite', 'Pro Controller / Joy-Con'],
         'Steam / Valve': ['Steam Deck OLED', 'Steam Deck LCD'],
         'Asus ROG': ['ROG Ally X', 'ROG Ally Z1 Extreme', 'ROG Ally Z1'],
+        'Lenovo': ['Legion Go', 'Legion Go S'],
+        'Meta / VR': ['Meta Quest 3', 'Meta Quest 3S', 'Meta Quest 2'],
         'Logitech': ['G29 Direksiyon Seti', 'G923 Direksiyon Seti', 'G Pro X', 'G733'],
+        'Thrustmaster / Moza': ['T300 RS GT', 'T248', 'Moza R5 / R9 Bundle'],
         'Razer': ['Kishi', 'Wolverine', 'BlackShark V2', 'Kraken'],
         'SteelSeries': ['Arctis Nova Pro', 'Arctis Nova 7', 'Apex Pro', 'Aerox / Rival'],
         'HyperX': ['Cloud III', 'Cloud II', 'Cloud Alpha', 'QuadCast']
@@ -95,7 +118,8 @@
         'Huawei': ['FreeBuds Pro 3', 'FreeBuds 6i', 'FreeBuds 5i', 'FreeBuds SE 2', 'FreeClip'],
         'HyperX': ['Cloud III', 'Cloud II', 'Cloud Alpha', 'Cloud Stinger'],
         'Razer': ['BlackShark V2 Pro', 'BlackShark V2 X', 'Barracuda X', 'Kraken V3'],
-        'SteelSeries': ['Arctis Nova Pro', 'Arctis Nova 7', 'Arctis Nova 1', 'Arctis 7+']
+        'SteelSeries': ['Arctis Nova Pro', 'Arctis Nova 7', 'Arctis Nova 1', 'Arctis 7+'],
+        'Rode / Shure': ['Rode NT-USB / PodMic', 'Rode Wireless Go II', 'Shure MV7 / SM7B']
     };
 
     const MODELLER_SAAT = {
@@ -115,12 +139,14 @@
         'Nikon': ['Z50', 'Z6 II', 'Z30', 'D7500', 'D5600', 'D3500'],
         'Fujifilm': ['X-T5', 'X-T4', 'X-T30 II', 'X-S20', 'X100VI', 'X100V', 'Instax Mini'],
         'GoPro': ['Hero 13 Black', 'Hero 12 Black', 'Hero 11 Black', 'Hero 10 Black', 'Hero 9 Black', 'Max 360'],
+        'Insta360': ['X4', 'X3', 'Ace Pro / Ace Pro 2', 'GO 3S', 'Flow Gimbal'],
         'DJI': ['Mini 4 Pro', 'Mini 3 Pro', 'Mini 3', 'Mini 2 SE', 'Air 3', 'Mavic 3', 'Avata 2', 'Osmo Pocket 3', 'Osmo Action 5 Pro / 4', 'Osmo Mobile 6'],
         'LG': ['OLED C4 / C3', 'QNED 4K TV', 'NanoCell 4K TV', 'UHD 4K TV'],
         'Samsung': ['Neo QLED TV', 'QLED 4K TV', 'OLED TV', 'Crystal UHD TV', 'The Freestyle Projeksiyon'],
         'Philips': ['Ambilight OLED', 'Ambilight The One', 'LED 4K TV'],
         'TCL': ['C755 / C745 Mini-LED', 'C655 / C645 QLED', 'P735 / P635 4K TV'],
-        'Xiaomi': ['TV A Pro', 'TV P1', 'Smart Projector 2']
+        'Xiaomi': ['TV A Pro', 'TV P1', 'Smart Projector 2'],
+        'Anker Nebula': ['Capsule 3 / Capsule II', 'Mars 3', 'Cosmos']
     };
 
     const MODELLER_OTOMOBIL = {
@@ -136,6 +162,8 @@
         'BMW': ['1 Serisi', '2 Serisi', '3 Serisi', '4 Serisi', '5 Serisi', '7 Serisi', 'X1', 'X2', 'X3', 'X5', 'iX1', 'i4'],
         'Mercedes-Benz': ['A Serisi', 'B Serisi', 'C Serisi', 'CLA', 'E Serisi', 'GLA', 'GLB', 'GLC', 'GLE', 'S Serisi', 'Vito'],
         'Audi': ['A1', 'A3', 'A4', 'A5', 'A6', 'Q2', 'Q3', 'Q5', 'Q7', 'Q8', 'e-tron'],
+        'Land Rover': ['Freelander', 'Freelander 2', 'Discovery', 'Discovery Sport', 'Range Rover Evoque', 'Range Rover Velar', 'Range Rover Sport', 'Defender'],
+        'Jeep': ['Renegade', 'Compass', 'Avenger', 'Wrangler', 'Grand Cherokee'],
         'Skoda': ['Octavia', 'Superb', 'Fabia', 'Scala', 'Kamiq', 'Karoq', 'Kodiaq', 'Rapid'],
         'Seat': ['Leon', 'Ibiza', 'Arona', 'Ateca', 'Tarraco'],
         'Citroen': ['C3', 'C3 Aircross', 'C4', 'C4 X', 'C5 Aircross', 'C-Elysee', 'Ami', 'Berlingo'],
@@ -143,10 +171,17 @@
         'Kia': ['Sportage', 'Stonic', 'Rio', 'Picanto', 'Ceed', 'XCeed', 'Cerato', 'Niro', 'Sorento'],
         'Nissan': ['Qashqai', 'Juke', 'X-Trail', 'Micra', 'Navara', 'Note'],
         'Volvo': ['XC40', 'XC60', 'XC90', 'S60', 'S90', 'V40', 'EX30'],
+        'Mini': ['Cooper', 'Countryman', 'Clubman'],
+        'Tesla': ['Model Y', 'Model 3', 'Model S', 'Model X'],
         'Togg': ['T10X V1', 'T10X V2', 'T10F'],
         'Chery': ['Omoda 5', 'Tiggo 7 Pro', 'Tiggo 8 Pro'],
+        'MG': ['MG4', 'ZS', 'HS'],
         'BYD': ['Atto 3', 'Seal U', 'Dolphin', 'Seal', 'Han'],
         'Cupra': ['Formentor', 'Leon', 'Born', 'Terramar'],
+        'Suzuki': ['Vitara', 'Swift', 'Jimny', 'S-Cross'],
+        'Mazda': ['Mazda 3', 'CX-3', 'CX-5', 'MX-5'],
+        'Alfa Romeo': ['Giulietta', 'Tonale', 'Giulia', 'Junior'],
+        'Porsche': ['Macan', 'Cayenne', 'Taycan', '911'],
         'Tofaş': ['Şahin', 'Doğan', 'Kartal', 'Serçe']
     };
 
@@ -260,7 +295,7 @@
             'Bilgisayar & Tablet': [
                 {
                     key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
-                    options: ['Laptop / Dizüstü', 'Masaüstü PC', 'Tablet', 'Monitör', 'PC Parçası / Ekipman']
+                    options: ['Laptop / Dizüstü', 'Masaüstü PC', 'Tablet', 'Monitör', 'All-in-One PC']
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
@@ -269,6 +304,22 @@
                 {
                     key: 'Model', label: 'Model / Seri', type: 'select', required: true, allowOther: true,
                     dependsOn: 'Marka', modelsByBrand: MODELLER_BILGISAYAR, placeholder: 'Model / teknik özellik yazın...'
+                },
+                { key: 'RAM / Depolama', label: 'RAM / Depolama', type: 'text', required: false, placeholder: 'Örn: 16 GB RAM / 512 GB SSD', maxlength: 50 },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
+            ],
+            'PC Bileşenleri & Ekipman': [
+                {
+                    key: 'Tür', label: 'Parça / Ekipman Türü', type: 'select', required: true,
+                    options: ['Ekran Kartı (GPU)', 'İşlemci (CPU)', 'RAM / SSD', 'Anakart', 'Klavye / Mouse', 'Kasa / Güç Kaynağı (PSU)', 'Sıvı / Hava Soğutma', 'Diğer Bileşen']
+                },
+                {
+                    key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
+                    options: Object.keys(MODELLER_PC_BILESEN)
+                },
+                {
+                    key: 'Model', label: 'Model', type: 'select', required: false, allowOther: true,
+                    dependsOn: 'Marka', modelsByBrand: MODELLER_PC_BILESEN, placeholder: 'Model adını yazın...'
                 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
             ],
@@ -287,7 +338,7 @@
             'Kulaklık & Ses': [
                 {
                     key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
-                    options: ['Kulak İçi (TWS)', 'Kulak Üstü', 'Oyuncu Kulaklığı', 'Bluetooth Hoparlör', 'Mikrofon / Ses Kartı']
+                    options: ['Kulak İçi (TWS)', 'Kulak Üstü', 'Oyuncu Kulaklığı', 'Bluetooth Hoparlör', 'Mikrofon / Ses Kartı', 'Soundbar / Ses Sistemi']
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
@@ -313,7 +364,7 @@
             'Kamera & TV': [
                 {
                     key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
-                    options: ['Fotoğraf Makinesi / Lens', 'Aksiyon Kamerası / Drone', 'Televizyon', 'Projeksiyon']
+                    options: ['Fotoğraf Makinesi / Lens', 'Aksiyon Kamerası / Drone', 'Televizyon', 'Projeksiyon', 'Gimbal / Tripod']
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
@@ -322,6 +373,17 @@
                 {
                     key: 'Model', label: 'Model', type: 'select', required: true, allowOther: true,
                     dependsOn: 'Marka', modelsByBrand: MODELLER_KAMERA_TV, placeholder: 'Model adını yazın...'
+                },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
+            ],
+            'Akıllı Ev & Ağ Ürünleri': [
+                {
+                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
+                    options: ['Modem / Router / Mesh', 'Güvenlik Kamerası', 'Akıllı Ampul / Aydınlatma', 'Akıllı Priz / Sensör', 'Powerbank / Şarj İstasyonu', 'Diğer']
+                },
+                {
+                    key: 'Marka', label: 'Marka', type: 'select', required: false, allowOther: true,
+                    options: ['TP-Link', 'Keenetic', 'Asus', 'Xiaomi', 'Philips Hue', 'Anker', 'Baseus', 'Ugreen', 'Apple', 'Tuya']
                 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
             ],
@@ -384,10 +446,19 @@
                 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ],
+            'ATV / UTV & Karavan': [
+                {
+                    key: 'Tür', label: 'Araç Türü', type: 'select', required: true,
+                    options: ['ATV / UTV', 'Çekme Karavan', 'Motokaravan', 'Tekne / Şişme Bot', 'Diğer']
+                },
+                { key: 'Marka', label: 'Marka', type: 'text', required: false, placeholder: 'Örn: CFMoto, Polaris, Pino...', maxlength: 50 },
+                { key: 'Yıl', label: 'Model Yılı', type: 'number', required: false, min: 1980, max: 2027, placeholder: 'Örn: 2022' },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
+            ],
             'Yedek Parça & Aksesuar': [
                 {
                     key: 'Tür', label: 'Parça Türü', type: 'select', required: true,
-                    options: ['Oto Ses / Multimedya', 'Jant / Lastik', 'Motosiklet Kask & Ekipman', 'İç / Dış Aksesuar', 'Mekanik / Kaporta']
+                    options: ['Oto Ses / Multimedya', 'Jant / Lastik', 'Motosiklet Kask & Ekipman', 'İç / Dış Aksesuar', 'Mekanik / Kaporta', 'Araç İçi Kamera / Takip']
                 },
                 { key: 'Uyumluluk', label: 'Uyumlu Marka / Model', type: 'text', required: false, placeholder: 'Örn: Universal / Golf 7 / L Beden', maxlength: 60 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
@@ -411,11 +482,11 @@
             'Üst Giyim': [
                 {
                     key: 'Tür', label: 'Tür', type: 'select', required: true,
-                    options: ['Tişört', 'Sweatshirt / Hoodie', 'Gömlek', 'Kazak / Triko', 'Forma']
+                    options: ['Tişört', 'Sweatshirt / Hoodie', 'Gömlek', 'Kazak / Triko', 'Forma', 'Bluz / Crop']
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: ['Nike', 'Adidas', 'Zara', 'Bershka', 'Pull&Bear', 'H&M', 'Mavi', 'LC Waikiki', 'Koton', 'DeFacto', 'Lacoste', 'Tommy Hilfiger', 'Ralph Lauren', 'Calvin Klein', 'Levi\'s', 'Mango', 'Stradivarius', 'The North Face', 'Columbia', 'Carhartt']
+                    options: ['Nike', 'Adidas', 'Zara', 'Bershka', 'Pull&Bear', 'H&M', 'Mavi', 'LC Waikiki', 'Koton', 'DeFacto', 'Lacoste', 'Tommy Hilfiger', 'Ralph Lauren', 'Calvin Klein', 'Levi\'s', 'Mango', 'Stradivarius', 'Massimo Dutti', 'The North Face', 'Columbia', 'Carhartt', 'Fred Perry']
                 },
                 { key: 'Beden', label: 'Beden', type: 'select', required: true, options: BEDEN_UST },
                 { key: 'Cinsiyet', label: 'Cinsiyet', type: 'select', required: true, options: CINSIYET },
@@ -424,11 +495,11 @@
             'Dış Giyim': [
                 {
                     key: 'Tür', label: 'Tür', type: 'select', required: true,
-                    options: ['Mont / Şişme Mont', 'Ceket', 'Kaban / Trençkot', 'Yağmurluk', 'Yelek']
+                    options: ['Mont / Şişme Mont', 'Ceket / Deri Ceket', 'Kaban / Trençkot', 'Yağmurluk', 'Yelek', 'Takım Elbise / Blazer']
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: ['The North Face', 'Columbia', 'Nike', 'Adidas', 'Zara', 'Bershka', 'Pull&Bear', 'Mavi', 'Jack & Jones', 'Tommy Hilfiger', 'Mango', 'Massimo Dutti', 'Carhartt']
+                    options: ['The North Face', 'Columbia', 'Nike', 'Adidas', 'Zara', 'Bershka', 'Pull&Bear', 'Mavi', 'Jack & Jones', 'Tommy Hilfiger', 'Mango', 'Massimo Dutti', 'Carhartt', 'Helly Hansen', 'Barbour']
                 },
                 { key: 'Beden', label: 'Beden', type: 'select', required: true, options: BEDEN_UST },
                 { key: 'Cinsiyet', label: 'Cinsiyet', type: 'select', required: true, options: CINSIYET },
@@ -437,11 +508,11 @@
             'Alt Giyim': [
                 {
                     key: 'Tür', label: 'Tür', type: 'select', required: true,
-                    options: ['Kot Pantolon', 'Kargo / Kumaş Pantolon', 'Eşofman Altı', 'Şort', 'Etek']
+                    options: ['Kot Pantolon', 'Kargo / Kumaş Pantolon', 'Eşofman Altı', 'Şort', 'Etek', 'Elbise']
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: ['Levi\'s', 'Mavi', 'Zara', 'Bershka', 'Pull&Bear', 'Nike', 'Adidas', 'H&M', 'Koton', 'Jack & Jones', 'Carhartt', 'Mango']
+                    options: ['Levi\'s', 'Mavi', 'Zara', 'Bershka', 'Pull&Bear', 'Nike', 'Adidas', 'H&M', 'Koton', 'Jack & Jones', 'Carhartt', 'Mango', 'Stradivarius']
                 },
                 { key: 'Beden', label: 'Beden', type: 'select', required: true, allowOther: true, options: BEDEN_ALT },
                 { key: 'Cinsiyet', label: 'Cinsiyet', type: 'select', required: true, options: CINSIYET },
@@ -450,11 +521,11 @@
             'Saat & Takı': [
                 {
                     key: 'Tür', label: 'Tür', type: 'select', required: true,
-                    options: ['Kol Saati', 'Güneş Gözlüğü', 'Bileklik', 'Kolye', 'Yüzük', 'Diğer Aksesuar']
+                    options: ['Kol Saati', 'Güneş Gözlüğü', 'Bileklik', 'Kolye', 'Yüzük', 'Cüzdan / Kemer / Şapka', 'Diğer Aksesuar']
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: ['Casio', 'G-Shock', 'Seiko', 'Tissot', 'Fossil', 'Diesel', 'Tommy Hilfiger', 'Emporio Armani', 'Guess', 'Swatch', 'Ray-Ban', 'Pandora', 'Swarovski']
+                    options: ['Casio', 'G-Shock', 'Seiko', 'Orient', 'Tissot', 'Citizen', 'Fossil', 'Diesel', 'Tommy Hilfiger', 'Emporio Armani', 'Guess', 'Swatch', 'Ray-Ban', 'Oakley', 'Prada', 'Pandora', 'Swarovski']
                 },
                 { key: 'Cinsiyet', label: 'Cinsiyet', type: 'select', required: true, options: CINSIYET },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GIYIM }
@@ -462,14 +533,27 @@
             'Çanta': [
                 {
                     key: 'Tür', label: 'Tür', type: 'select', required: true,
-                    options: ['Sırt Çantası', 'Omuz / Postacı Çantası', 'Bel Çantası', 'Laptop Çantası', 'Valiz']
+                    options: ['Sırt Çantası', 'Omuz / Postacı Çantası', 'Bel Çantası', 'Laptop Çantası', 'El Çantası', 'Valiz / Seyahat Çantası']
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: ['Nike', 'Adidas', 'Eastpak', 'Herschel', 'The North Face', 'Zara', 'Mango', 'Guess', 'Vakko', 'Calvin Klein', 'Tommy Hilfiger', 'Samsonite']
+                    options: ['Nike', 'Adidas', 'Eastpak', 'Herschel', 'The North Face', 'Zara', 'Mango', 'Guess', 'Vakko', 'Calvin Klein', 'Tommy Hilfiger', 'Michael Kors', 'Samsonite', 'Fjallraven']
                 },
                 { key: 'Cinsiyet', label: 'Cinsiyet', type: 'select', required: false, options: CINSIYET },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GIYIM }
+            ],
+            'Parfüm & Kişisel Bakım': [
+                {
+                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
+                    options: ['Parfüm (EDP / EDT)', 'Saç Şekillendirici / Kurutma', 'Tıraş Makinesi', 'Cilt / Bakım Cihazı', 'Diğer']
+                },
+                {
+                    key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
+                    options: ['Dior', 'Chanel', 'Yves Saint Laurent', 'Tom Ford', 'Giorgio Armani', 'Versace', 'Paco Rabanne', 'Jean Paul Gaultier', 'Creed', 'Nishane', 'Zara', 'Dyson', 'Philips', 'Braun']
+                },
+                { key: 'Doluluk / Boyut', label: 'Doluluk / Boyut', type: 'text', required: false, placeholder: 'Örn: 100 ml, %90 dolu, Kutulu', maxlength: 50 },
+                { key: 'Cinsiyet', label: 'Cinsiyet', type: 'select', required: false, options: CINSIYET },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ]
         },
 
@@ -492,28 +576,58 @@
             'Mobilya & Dekorasyon': [
                 {
                     key: 'Tür', label: 'Tür', type: 'select', required: true,
-                    options: ['Çalışma Masası / Sandalye', 'Aydınlatma / Lamba', 'Kitaplık / Raf / Dolap', 'Halı / Kilim', 'Dekoratif Obje', 'Diğer']
+                    options: ['Çalışma Masası / Sandalye', 'Koltuk / Berjer / Sehpa', 'Aydınlatma / Lamba', 'Kitaplık / Raf / Dolap', 'Halı / Kilim', 'Dekoratif Obje', 'Diğer']
                 },
                 { key: 'Marka', label: 'Marka / Malzeme', type: 'text', required: false, placeholder: 'Örn: IKEA, Masif Ahşap...', maxlength: 50 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ],
+            'Beyaz Eşya & İklimlendirme': [
+                {
+                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
+                    options: ['Buzdolabı / Mini Buzdolabı', 'Çamaşır / Kurutma Makinesi', 'Bulaşık Makinesi', 'Fırın / Mikrodalga', 'Klima / Vantilatör', 'Isıtıcı / Hava Temizleyici']
+                },
+                {
+                    key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
+                    options: ['Arçelik', 'Beko', 'Bosch', 'Siemens', 'Vestel', 'Profilo', 'Samsung', 'LG', 'Dyson', 'Xiaomi', 'Daikin', 'Mitsubishi']
+                },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
+            ],
             'Mutfak & Sofra': [
                 {
                     key: 'Tür', label: 'Tür', type: 'select', required: true,
-                    options: ['Termos / Matara', 'Tencere / Tava', 'Yemek / Kahve Takımı', 'Diğer']
+                    options: ['Termos / Matara', 'Tencere / Tava', 'Yemek / Kahve Takımı', 'Bıçak / Sunum Seti', 'Diğer']
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: false, allowOther: true,
-                    options: ['Stanley', 'Thermos', 'Karaca', 'Korkmaz', 'Tefal', 'Paşabahçe', 'Zwilling', 'IKEA']
+                    options: ['Stanley', 'Thermos', 'Karaca', 'Korkmaz', 'Tefal', 'Paşabahçe', 'Zwilling', 'IKEA', 'Emsan', 'Schafer']
                 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ],
             'Yapı, Bahçe & El Aletleri': [
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: false, allowOther: true,
-                    options: ['Bosch', 'Makita', 'DeWalt', 'Black+Decker', 'Einhell', 'Stanley', 'İzeltaş']
+                    options: ['Bosch', 'Makita', 'DeWalt', 'Milwaukee', 'Black+Decker', 'Einhell', 'Stanley', 'İzeltaş', 'Karcher']
                 },
                 { key: 'Tür', label: 'Ürün Türü', type: 'text', required: true, placeholder: 'Örn: Akülü Matkap, Lokma Takımı', maxlength: 60 },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
+            ],
+            'Anne & Bebek': [
+                {
+                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
+                    options: ['Bebek Arabası / Puset', 'Oto Koltuğu', 'Beşik / Park Yatak', 'Mama Sandalyesi', 'Kanguru / Ana Kucağı', 'Oyuncak / Diğer']
+                },
+                {
+                    key: 'Marka', label: 'Marka', type: 'select', required: false, allowOther: true,
+                    options: ['Cybex', 'Joie', 'Chicco', 'Kraft', 'Maxi-Cosi', 'Prego', 'BabyBjörn', 'Philips Avent', 'IKEA']
+                },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
+            ],
+            'Evcil Hayvan Ürünleri': [
+                {
+                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
+                    options: ['Taşıma Çantası / Kafesi', 'Otomatik Mama / Su Kabı', 'Akvaryum & Ekipman', 'Kedi Ağacı / Yatak', 'Kuş Kafesi', 'Diğer']
+                },
+                { key: 'Marka', label: 'Marka', type: 'text', required: false, placeholder: 'Örn: Petkit, Xiaomi, Ferplast...', maxlength: 50 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ]
         },
@@ -522,7 +636,7 @@
             'Müzik Aletleri': [
                 {
                     key: 'Tür', label: 'Enstrüman / Ekipman', type: 'select', required: true,
-                    options: ['Gitar / Bas Gitar', 'Bağlama / Ud', 'Klavye / Piyano', 'Davul / Perküsyon', 'Amfi / Pedal / Stüdyo', 'Diğer']
+                    options: ['Gitar / Bas Gitar', 'Bağlama / Ud / Kemençe', 'Klavye / Piyano', 'Davul / Perküsyon', 'Amfi / Pedal / Stüdyo', 'DJ Controller', 'Diğer']
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: false, allowOther: true,
@@ -534,21 +648,29 @@
                 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ],
+            'Oyun & Dijital Ekipman': [
+                {
+                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
+                    options: ['PS5 / PS4 Kutulu Oyun', 'Nintendo Switch Oyunu', 'Xbox Kutulu Oyun', 'Yayıncı / Capture Card / Işık', 'Simülasyon / Kokpit', 'Diğer']
+                },
+                { key: 'Platform / Marka', label: 'Platform / Marka', type: 'text', required: false, placeholder: 'Örn: PlayStation 5, Elgato, Switch...', maxlength: 50 },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
+            ],
             'Spor & Outdoor': [
                 {
                     key: 'Tür', label: 'Tür', type: 'select', required: true,
-                    options: ['Kamp & Çadır', 'Fitness / Ağırlık', 'Raket Sporları', 'Futbol / Basketbol', 'Balıkçılık', 'Diğer']
+                    options: ['Kamp & Çadır', 'Fitness / Ağırlık / Dambıl', 'Raket Sporları (Tenis/Padel)', 'Futbol / Basketbol', 'Balıkçılık / Olta', 'Kayak / Snowboard', 'Dalış / Su Sporları', 'Diğer']
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: false, allowOther: true,
-                    options: ['Decathlon / Quechua', 'The North Face', 'Salomon', 'Wilson', 'Nike', 'Adidas', 'Under Armour']
+                    options: ['Decathlon / Quechua', 'The North Face', 'Salomon', 'Wilson', 'Babolat', 'Head', 'Nike', 'Adidas', 'Under Armour', 'Shimano', 'Daiwa']
                 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ],
             'Kitap, Plak & Koleksiyon': [
                 {
                     key: 'Tür', label: 'Tür', type: 'select', required: true,
-                    options: ['Kitap Seti / Roman', 'Çizgi Roman / Manga', 'Plak / CD / Kaset', 'Koleksiyon / Antika', 'Kart / Figür']
+                    options: ['Kitap Seti / Roman', 'Çizgi Roman / Manga', 'Plak / Pikap / CD', 'Koleksiyon / Antika', 'Kart / Figür / Diecast (Hot Wheels vb.)']
                 },
                 { key: 'Detay', label: 'Yazar / Seri / Sanatçı', type: 'text', required: false, placeholder: 'Örn: Yüzüklerin Efendisi Seti', maxlength: 60 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
@@ -556,14 +678,33 @@
             'Kutu Oyunu & Hobi': [
                 {
                     key: 'Tür', label: 'Tür', type: 'select', required: true,
-                    options: ['Kutu Oyunu', 'Lego / Maket', 'Puzzle', 'RC Araç', 'Diğer']
+                    options: ['Kutu Oyunu', 'Lego / Maket', 'Puzzle', 'RC Araç / Model Uçak', 'Airsoft / Paintball Ekipmanı', 'Diğer']
                 },
                 { key: 'Marka', label: 'Marka / Oyun Adı', type: 'text', required: false, placeholder: 'Örn: Catan, Lego Technic...', maxlength: 60 },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
+            ],
+            'Sanat, 3D Yazıcı & El İşi': [
+                {
+                    key: 'Tür', label: 'Tür', type: 'select', required: true,
+                    options: ['3D Yazıcı / Filament', 'Grafik Tablet', 'Dikiş / Nakış Makinesi', 'Resim / Boya / Şövale', 'Teleskop / Dürbün', 'Diğer']
+                },
+                {
+                    key: 'Marka', label: 'Marka', type: 'select', required: false, allowOther: true,
+                    options: ['Bambu Lab', 'Creality', 'Anycubic', 'Elegoo', 'Wacom', 'XP-Pen', 'Huion', 'Singer', 'Pfaff', 'Celestron']
+                },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ]
         },
 
         'Diğer': {
+            'Ofis & Kırtasiye': [
+                {
+                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
+                    options: ['Yazıcı / Tarayıcı', 'Bilimsel Hesap Makinesi', 'Teknik Çizim / Mühendislik', 'Ofis Aksesuarı', 'Diğer']
+                },
+                { key: 'Marka', label: 'Marka', type: 'text', required: false, placeholder: 'Örn: HP, Epson, Casio, Rotring...', maxlength: 50 },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
+            ],
             'Genel': [
                 { key: 'Marka / Tür', label: 'Marka veya Ürün Türü', type: 'text', required: false, placeholder: 'İsteğe bağlı', maxlength: 60 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
@@ -668,7 +809,6 @@
 
         selectEl.disabled = false;
 
-        // Özel marka ("Diğer") veya preset listesi olmayan marka -> elle yazma kutusu doğrudan açılır
         if (modeller.length === 0) {
             let html = '';
             if (!alan.required) {
@@ -685,7 +825,6 @@
             return;
         }
 
-        // Bilinen marka -> marka modelleri + Diğer (Elle Yaz)
         const listedeVarMi = mevcut !== '' && modeller.indexOf(mevcut) !== -1;
         const digerSeciliMi = mevcut !== '' && !listedeVarMi;
 
@@ -798,7 +937,6 @@
         html += `</div></div>`;
         container.innerHTML = html;
 
-        // İlk yüklemede bağımlı alanları (ör. Marka -> Model) mevcut değerlerle eşitle
         alanlar.forEach(function (alan, idx) {
             if (!alan.dependsOn) return;
             const depSelect = document.getElementById('ozellik_' + idx);
@@ -854,7 +992,6 @@
         });
     }
 
-    // Formdaki tüm dinamik özellikleri toplar ve doğrular
     function ozellikleriTopla(containerId) {
         const container = document.getElementById(containerId);
         if (!container) return { ok: true, ozellikler: {} };
@@ -940,28 +1077,27 @@
 
         if (anahtarlar.length === 0 && !ilan.alt_kategori) return '';
 
-        let satirlar = '';
+        const satirListesi = [];
         if (ilan.alt_kategori) {
-            satirlar += `
-                <div class="flex items-center justify-between gap-3 py-2 px-3 bg-slate-50 rounded-sm border border-slate-200/80">
-                    <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Alt Kategori</span>
-                    <span class="text-xs font-extrabold text-slate-900 text-right">${guvenliMetin(ilan.alt_kategori)}</span>
-                </div>`;
+            satirListesi.push({ etiket: 'Alt Kategori', deger: ilan.alt_kategori });
         }
-
         anahtarlar.forEach(function (k) {
-            const fmt = degerFormatla(k, oz[k]);
+            satirListesi.push({ etiket: k, deger: degerFormatla(k, oz[k]) });
+        });
+
+        let satirlar = '';
+        satirListesi.forEach(function (item) {
             satirlar += `
-                <div class="flex items-center justify-between gap-3 py-2 px-3 bg-slate-50 rounded-sm border border-slate-200/80">
-                    <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">${guvenliMetin(k)}</span>
-                    <span class="text-xs font-extrabold text-slate-900 text-right break-words">${guvenliMetin(fmt)}</span>
+                <div class="flex items-center justify-between gap-4 py-2.5 px-4 hover:bg-slate-50/80 transition-colors">
+                    <span class="text-xs font-medium text-slate-500 flex-shrink-0">${guvenliMetin(item.etiket)}</span>
+                    <span class="text-xs sm:text-[13px] font-semibold text-slate-900 text-right break-words">${guvenliMetin(item.deger)}</span>
                 </div>`;
         });
 
         return `
             <div class="mb-6">
-                <h3 class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mb-2.5 pb-2 border-b border-slate-200">Ürün Özellikleri</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${satirlar}</div>
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">Ürün Özellikleri</h3>
+                <div class="bg-white rounded-lg border border-slate-200/90 overflow-hidden divide-y divide-slate-100">${satirlar}</div>
             </div>`;
     }
 
