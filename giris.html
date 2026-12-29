@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Giriş Yap / Kayıt Ol — Trakas</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -170,6 +172,24 @@
                     >
                 </div>
 
+                <!-- ZORUNLU YASAL ONAY KUTUSU -->
+                <div class="bg-slate-50 border border-slate-200 rounded-md p-3.5">
+                    <label for="kayit-yasal-onay" class="flex items-start gap-2.5 cursor-pointer select-none">
+                        <input
+                            type="checkbox"
+                            id="kayit-yasal-onay"
+                            required
+                            class="mt-0.5 w-4 h-4 rounded border-slate-300 accent-[#0f172a] flex-shrink-0 cursor-pointer"
+                        >
+                        <span class="text-[11px] text-slate-600 font-medium leading-relaxed">
+                            18 yaşından büyük olduğumu;
+                            <a href="bilgi.html#kullanim-kosullari" target="_blank" rel="noopener noreferrer" class="font-bold text-slate-900 underline hover:text-black">Kullanım Koşulları ve Sorumluluk Reddi</a>,
+                            <a href="bilgi.html#yasakli-urunler" target="_blank" rel="noopener noreferrer" class="font-bold text-slate-900 underline hover:text-black">Yasaklı Ürünler</a> ve
+                            <a href="bilgi.html#gizlilik-kvkk" target="_blank" rel="noopener noreferrer" class="font-bold text-slate-900 underline hover:text-black">Gizlilik / KVKK Aydınlatma Metni</a>'ni okuduğumu ve kabul ettiğimi beyan ederim. <span class="text-red-600">*</span>
+                        </span>
+                    </label>
+                </div>
+
                 <button
                     type="submit"
                     id="btn-kayit"
@@ -181,19 +201,28 @@
 
         </div>
 
-        <p class="text-center text-xs text-slate-500 mt-5">
-            Devam ederek Trakas kullanım koşullarını kabul etmiş olursunuz.
+        <p class="text-center text-xs text-slate-500 mt-5 leading-relaxed">
+            Devam ederek
+            <a href="bilgi.html#kullanim-kosullari" class="font-semibold text-slate-700 underline hover:text-slate-950">Kullanım Koşulları</a> ve
+            <a href="bilgi.html#gizlilik-kvkk" class="font-semibold text-slate-700 underline hover:text-slate-950">KVKK Aydınlatma Metni</a>'ni kabul etmiş olursunuz.
         </p>
 
     </main>
 
     <!-- FOOTER -->
     <footer class="bg-[#0b1120] border-t-2 border-[#facc15] pt-7 pb-[max(1.75rem,env(safe-area-inset-bottom))] w-full mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-2">
                 <span class="bg-[#facc15] text-[#0b1120] font-black text-xs px-1.5 py-0.5 rounded-sm">TR</span>
                 <span class="text-lg font-black text-white tracking-tight uppercase">TRAKAS</span>
                 <span class="text-slate-500 text-xs font-medium ml-2">Takas Pazaryeri</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-semibold text-slate-400">
+                <a href="bilgi.html#guvenli-takas" class="hover:text-[#facc15] transition-colors">Güvenli Takas</a>
+                <a href="bilgi.html#kullanim-kosullari" class="hover:text-[#facc15] transition-colors">Kullanım Koşulları</a>
+                <a href="bilgi.html#yasakli-urunler" class="hover:text-[#facc15] transition-colors">Yasaklı Ürünler</a>
+                <a href="bilgi.html#gizlilik-kvkk" class="hover:text-[#facc15] transition-colors">Gizlilik & KVKK</a>
+                <a href="bilgi.html#iletisim" class="hover:text-[#facc15] transition-colors">İletişim</a>
             </div>
             <p class="text-slate-500 text-xs font-medium">© 2026 TRAKAS. Tüm hakları saklıdır.</p>
         </div>
@@ -277,6 +306,12 @@
             const email = document.getElementById('kayit-email').value.trim();
             const password = document.getElementById('kayit-sifre').value;
             const passwordTekrar = document.getElementById('kayit-sifre-tekrar').value;
+            const yasalOnay = document.getElementById('kayit-yasal-onay').checked;
+
+            if (!yasalOnay) {
+                modalAc("Onay Gerekli", "Kayıt olabilmek için Kullanım Koşulları ve KVKK Aydınlatma Metni onay kutusunu işaretlemelisiniz.", "uyari");
+                return;
+            }
 
             if (password !== passwordTekrar) {
                 modalAc("Şifre Uyuşmuyor", "Girdiğiniz şifreler aynı değil. Lütfen tekrar kontrol edin.", "uyari");
@@ -295,7 +330,9 @@
                     options: {
                         data: {
                             ad_soyad: adSoyad,
-                            telefon: telefon
+                            telefon: telefon,
+                            kosul_onay: true,
+                            kosul_onay_tarihi: new Date().toISOString()
                         }
                     }
                 });
