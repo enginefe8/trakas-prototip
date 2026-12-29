@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Satıcı Profili — Trakas</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -133,11 +134,18 @@
 
     <!-- FOOTER -->
     <footer class="bg-[#0b1120] border-t-2 border-[#facc15] pt-7 pb-[max(1.75rem,env(safe-area-inset-bottom))] w-full mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-2">
                 <span class="bg-[#facc15] text-[#0b1120] font-black text-xs px-1.5 py-0.5 rounded-sm">TR</span>
                 <span class="text-lg font-black text-white tracking-tight uppercase">TRAKAS</span>
                 <span class="text-slate-500 text-xs font-medium ml-2">Takas Pazaryeri</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-semibold text-slate-400">
+                <a href="bilgi.html#guvenli-takas" class="hover:text-[#facc15] transition-colors">Güvenli Takas</a>
+                <a href="bilgi.html#kullanim-kosullari" class="hover:text-[#facc15] transition-colors">Kullanım Koşulları</a>
+                <a href="bilgi.html#yasakli-urunler" class="hover:text-[#facc15] transition-colors">Yasaklı Ürünler</a>
+                <a href="bilgi.html#gizlilik-kvkk" class="hover:text-[#facc15] transition-colors">Gizlilik & KVKK</a>
+                <a href="bilgi.html#iletisim" class="hover:text-[#facc15] transition-colors">İletişim</a>
             </div>
             <p class="text-slate-500 text-xs font-medium">© 2026 TRAKAS. Tüm hakları saklıdır.</p>
         </div>
@@ -319,7 +327,6 @@
                     document.getElementById('kendi-profil-link').classList.remove('hidden');
                 }
 
-                // 1. Satıcı profil bilgisi
                 const kullaniciAdi = saticiEmail.split('@')[0];
                 let gorunenAd = kullaniciAdi;
                 let uyelikMetin = '';
@@ -347,7 +354,6 @@
                 if (uyelikMetin) altParcalar.push('Üyelik: ' + uyelikMetin);
                 document.getElementById('satici-alt-bilgi').innerText = altParcalar.join(' · ');
 
-                // 2. Satıcının ilanları
                 const { data: tumIlanlar } = await _supabase
                     .from('ilanlar')
                     .select('*')
@@ -415,7 +421,6 @@
                 }
                 document.getElementById('liste-ilanlar').innerHTML = ilanHtml;
 
-                // 3. Tamamlanan takaslar, puanlar ve yorumlar
                 let sahipTeklifleri = [];
                 if (tumIlanIdleri.length > 0) {
                     const { data } = await _supabase
@@ -474,7 +479,6 @@
 
                 yorumKayitlari.sort((a, b) => new Date(b.tarih || 0) - new Date(a.tarih || 0));
 
-                // Yorum yapanların gerçek isimlerini çek
                 const isimMap = {};
                 if (yorumYapanEmailler.size > 0) {
                     try {
