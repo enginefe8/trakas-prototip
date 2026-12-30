@@ -149,62 +149,6 @@
         'Anker Nebula': ['Capsule 3 / Capsule II', 'Mars 3', 'Cosmos']
     };
 
-    const MODELLER_OTOMOBIL = {
-        'Renault': ['Clio', 'Megane', 'Taliant', 'Austral', 'Captur', 'Symbol', 'Fluence', 'Kadjar', 'Koleos', 'Scenic', 'Kangoo', 'Broadway'],
-        'Fiat': ['Egea Sedan', 'Egea Cross', 'Egea Hatchback', 'Linea', 'Punto', '500 / 500X', 'Panda', 'Doblo', 'Fiorino', 'Albea', 'Palio'],
-        'Volkswagen': ['Golf', 'Polo', 'Passat', 'Tiguan', 'T-Roc', 'Taigo', 'T-Cross', 'Jetta', 'Arteon', 'Touareg', 'Caddy', 'Transporter'],
-        'Ford': ['Focus', 'Fiesta', 'Puma', 'Kuga', 'Mondeo', 'EcoSport', 'Courier', 'Connect', 'Ranger', 'Mustang'],
-        'Toyota': ['Corolla', 'Corolla Cross', 'C-HR', 'Yaris', 'Yaris Cross', 'RAV4', 'Auris', 'Avensis', 'Hilux'],
-        'Honda': ['Civic', 'City', 'Jazz', 'HR-V', 'CR-V', 'ZR-V', 'Accord'],
-        'Hyundai': ['i20', 'i10', 'i30', 'Bayon', 'Kona', 'Tucson', 'Elantra', 'Accent Blue', 'Accent Era', 'Getz', 'Santa Fe'],
-        'Opel': ['Corsa', 'Astra', 'Mokka', 'Crossland', 'Grandland', 'Insignia', 'Combo', 'Vectra'],
-        'Peugeot': ['208', '2008', '308', '3008', '408', '508', '5008', '301', 'Rifter', 'Partner'],
-        'BMW': ['1 Serisi', '2 Serisi', '3 Serisi', '4 Serisi', '5 Serisi', '7 Serisi', 'X1', 'X2', 'X3', 'X5', 'iX1', 'i4'],
-        'Mercedes-Benz': ['A Serisi', 'B Serisi', 'C Serisi', 'CLA', 'E Serisi', 'GLA', 'GLB', 'GLC', 'GLE', 'S Serisi', 'Vito'],
-        'Audi': ['A1', 'A3', 'A4', 'A5', 'A6', 'Q2', 'Q3', 'Q5', 'Q7', 'Q8', 'e-tron'],
-        'Land Rover': ['Freelander', 'Freelander 2', 'Discovery', 'Discovery Sport', 'Range Rover Evoque', 'Range Rover Velar', 'Range Rover Sport', 'Defender'],
-        'Jeep': ['Renegade', 'Compass', 'Avenger', 'Wrangler', 'Grand Cherokee'],
-        'Skoda': ['Octavia', 'Superb', 'Fabia', 'Scala', 'Kamiq', 'Karoq', 'Kodiaq', 'Rapid'],
-        'Seat': ['Leon', 'Ibiza', 'Arona', 'Ateca', 'Tarraco'],
-        'Citroen': ['C3', 'C3 Aircross', 'C4', 'C4 X', 'C5 Aircross', 'C-Elysee', 'Ami', 'Berlingo'],
-        'Dacia': ['Duster', 'Sandero', 'Sandero Stepway', 'Jogger', 'Logan', 'Spring', 'Lodgy'],
-        'Kia': ['Sportage', 'Stonic', 'Rio', 'Picanto', 'Ceed', 'XCeed', 'Cerato', 'Niro', 'Sorento'],
-        'Nissan': ['Qashqai', 'Juke', 'X-Trail', 'Micra', 'Navara', 'Note'],
-        'Volvo': ['XC40', 'XC60', 'XC90', 'S60', 'S90', 'V40', 'EX30'],
-        'Mini': ['Cooper', 'Countryman', 'Clubman'],
-        'Tesla': ['Model Y', 'Model 3', 'Model S', 'Model X'],
-        'Togg': ['T10X V1', 'T10X V2', 'T10F'],
-        'Chery': ['Omoda 5', 'Tiggo 7 Pro', 'Tiggo 8 Pro'],
-        'MG': ['MG4', 'ZS', 'HS'],
-        'BYD': ['Atto 3', 'Seal U', 'Dolphin', 'Seal', 'Han'],
-        'Cupra': ['Formentor', 'Leon', 'Born', 'Terramar'],
-        'Suzuki': ['Vitara', 'Swift', 'Jimny', 'S-Cross'],
-        'Mazda': ['Mazda 3', 'CX-3', 'CX-5', 'MX-5'],
-        'Alfa Romeo': ['Giulietta', 'Tonale', 'Giulia', 'Junior'],
-        'Porsche': ['Macan', 'Cayenne', 'Taycan', '911'],
-        'Tofaş': ['Şahin', 'Doğan', 'Kartal', 'Serçe']
-    };
-
-    const MODELLER_MOTOSIKLET = {
-        'Honda': ['PCX 125', 'Forza 250', 'Dio 110', 'Activa 125', 'ADV 350', 'CB250R', 'CBR250R', 'CBR650R', 'CB650R', 'NC750X', 'Africa Twin', 'CRF 250L / Rally', 'CL250'],
-        'Yamaha': ['NMAX 125 / 155', 'XMAX 250', 'MT-25', 'MT-07', 'MT-09', 'YZF-R25', 'YZF-R7', 'Tracer 7 / 9', 'Tenere 700', 'RayZR', 'Delight'],
-        'Suzuki': ['GSX-250R', 'GSX-R600', 'GSX-S750', 'V-Strom 250 / 650', 'Burgman', 'Address 125', 'Hayabusa'],
-        'Kawasaki': ['Ninja 250 / 400 / 500', 'Ninja ZX-6R', 'Z400', 'Z650', 'Z900', 'Versys 650'],
-        'BMW': ['G 310 R / GS', 'F 750 / 850 GS', 'R 1250 GS', 'R 1300 GS', 'S 1000 RR', 'C 400 X / GT'],
-        'Ducati': ['Monster', 'Panigale V2 / V4', 'Multistrada', 'Scrambler', 'Diavel'],
-        'KTM': ['250 Duke', '390 Duke', '790 Duke', 'RC 250 / 390', '250 / 390 Adventure'],
-        'Bajaj': ['Pulsar NS200', 'Pulsar RS200', 'Pulsar N250', 'Dominar 250', 'Dominar 400'],
-        'TVS': ['Raider 125', 'Apache RTR 200', 'Jupiter 125', 'Ntorq 125'],
-        'CFMoto': ['250NK', '250SR', '450SR', '450NK', '450MT', '250CL-X', '700CL-X', '800MT'],
-        'Mondial': ['Drift L 125', 'Wing 50', 'Turismo 50', 'Lavinia Pro', 'Nevada 250', 'X-Treme Max 200'],
-        'Arora': ['Cappucino 50 / 125', 'Mojito Pro', 'Freedom 50', 'Safari', 'Verano', 'Max T'],
-        'RKS': ['Spontini 110', 'Bitter 50', 'Blazer 50', 'Freccia 150', 'Newlight 125', 'RT 250', 'A250'],
-        'Vespa': ['Primavera 50 / 125 / 150', 'Sprint 50 / 125 / 150', 'GTS 125 / 300'],
-        'Kymco': ['Agility 125', 'People S', 'DTX 250', 'X-Town 250', 'AK 550'],
-        'Sym': ['Jet X 125', 'Fiddle IV', 'Symphony', 'Joymax Z+', 'ADX 125'],
-        'Hero': ['Dash 125', 'Xpulse 200', 'Pleasure']
-    };
-
     const MODELLER_BISIKLET = {
         'Bianchi': ['Magma', 'Snap', 'Touring', 'Aspid', 'Aria'],
         'Carraro': ['Sportive 224 / 225 / 227', 'Force 950 / 970', 'Daytona', 'Race 022 / 052', 'Flexi'],
@@ -395,42 +339,6 @@
         },
 
         'Araç': {
-            'Otomobil': [
-                {
-                    key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: Object.keys(MODELLER_OTOMOBIL)
-                },
-                {
-                    key: 'Model', label: 'Model / Seri', type: 'select', required: true, allowOther: true,
-                    dependsOn: 'Marka', modelsByBrand: MODELLER_OTOMOBIL, placeholder: 'Model / seri yazın...'
-                },
-                { key: 'Yıl', label: 'Model Yılı', type: 'number', required: true, min: 1960, max: 2027, placeholder: 'Örn: 2020' },
-                { key: 'Kilometre', label: 'Kilometre', type: 'number', required: true, min: 0, max: 2000000, placeholder: 'Örn: 85000' },
-                {
-                    key: 'Yakıt', label: 'Yakıt Tipi', type: 'select', required: true,
-                    options: ['Benzin', 'Dizel', 'LPG & Benzin', 'Hibrit', 'Elektrik']
-                },
-                {
-                    key: 'Vites', label: 'Vites Tipi', type: 'select', required: true,
-                    options: ['Manuel', 'Otomatik', 'Yarı Otomatik']
-                }
-            ],
-            'Motosiklet': [
-                {
-                    key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: Object.keys(MODELLER_MOTOSIKLET)
-                },
-                {
-                    key: 'Model', label: 'Model', type: 'select', required: true, allowOther: true,
-                    dependsOn: 'Marka', modelsByBrand: MODELLER_MOTOSIKLET, placeholder: 'Model adını yazın...'
-                },
-                { key: 'Yıl', label: 'Model Yılı', type: 'number', required: true, min: 1970, max: 2027, placeholder: 'Örn: 2023' },
-                { key: 'Kilometre', label: 'Kilometre', type: 'number', required: true, min: 0, max: 500000, placeholder: 'Örn: 12500' },
-                {
-                    key: 'Motor Hacmi', label: 'Motor Hacmi', type: 'select', required: false,
-                    options: ['50 cc', '51 - 125 cc', '126 - 250 cc', '251 - 600 cc', '600+ cc', 'Elektrikli']
-                }
-            ],
             'Bisiklet & Scooter': [
                 {
                     key: 'Tür', label: 'Tür', type: 'select', required: true,
@@ -444,15 +352,6 @@
                     key: 'Model', label: 'Model / Jant', type: 'select', required: false, allowOther: true,
                     dependsOn: 'Marka', modelsByBrand: MODELLER_BISIKLET, placeholder: 'Model veya jant yazın...'
                 },
-                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
-            ],
-            'ATV / UTV & Karavan': [
-                {
-                    key: 'Tür', label: 'Araç Türü', type: 'select', required: true,
-                    options: ['ATV / UTV', 'Çekme Karavan', 'Motokaravan', 'Tekne / Şişme Bot', 'Diğer']
-                },
-                { key: 'Marka', label: 'Marka', type: 'text', required: false, placeholder: 'Örn: CFMoto, Polaris, Pino...', maxlength: 50 },
-                { key: 'Yıl', label: 'Model Yılı', type: 'number', required: false, min: 1980, max: 2027, placeholder: 'Örn: 2022' },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ],
             'Yedek Parça & Aksesuar': [
