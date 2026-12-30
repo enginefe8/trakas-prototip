@@ -469,6 +469,59 @@
             document.getElementById('yukleniyor').classList.remove('hidden');
             document.getElementById('panel-alani').classList.add('hidden');
             try {
+                if (durum === 'Kabul Edildi') {
+                    const { data: mevcut, error: mevcutErr } = await _supabase
+                        .from('teklifler')
+                        .select('id, ilan_id, teklif_edilen_ilan_id, durum')
+                        .eq('id', id)
+                        .single();
+                    if (mevcutErr) throw mevcutErr;
+
+                    if (mevcut.durum !== 'Bekliyor') {
+                        await verileriCekVeCiz();
+                        modalAc("İşlem Yapılamaz", "Bu teklif artık beklemede değil.");
+                        return;
+                    }
+
+                    const kontrolIds = [mevcut.ilan_id, mevcut.teklif_edilen_ilan_id].filter(x => x != null);
+
+                    if (kontrolIds.length > 0) {
+                        const { data: ilanDurumlari, error: ilanErr } = await _supabase
+                            .from('ilanlar')
+                            .select('id, durum')
+                            .in('id', kontrolIds);
+                        if (ilanErr) throw ilanErr;
+
+                        if (ilanDurumlari && ilanDurumlari.some(i => i.durum === 'Takaslandı')) {
+                            await verileriCekVeCiz();
+                            modalAc("İşlem Yapılamaz", "Bu teklifteki ilanlardan biri zaten takaslanmış.");
+                            return;
+                        }
+
+                        const orFiltre = kontrolIds
+                            .flatMap(x => [`ilan_id.eq.${x}`, `teklif_edilen_ilan_id.eq.${x}`])
+                            .join(',');
+
+                        const { data: cakisanlar, error: kontrolErr } = await _supabase
+                            .from('teklifler')
+                            .select('id')
+                            .eq('durum', 'Kabul Edildi')
+                            .neq('id', id)
+                            .or(orFiltre)
+                            .limit(1);
+                        if (kontrolErr) throw kontrolErr;
+
+                        if (cakisanlar && cakisanlar.length > 0) {
+                            await verileriCekVeCiz();
+                            modalAc(
+                                "Aktif Anlaşma Var",
+                                "Bu ilan veya sunulan ürün için zaten kabul edilmiş bir takas süreci devam ediyor. Önce mevcut anlaşmayı sonuçlandırın ya da iptal edin."
+                            );
+                            return;
+                        }
+                    }
+                }
+
                 const { error } = await _supabase.from('teklifler').update({ durum: durum }).eq('id', id);
                 if (error) throw error;
                 await verileriCekVeCiz();
@@ -480,7 +533,11 @@
             } catch (e) {
                 console.error(e);
                 await verileriCekVeCiz();
-                modalAc("Hata", "İşlem yapılamadı: " + e.message);
+                if (e.code === '23505') {
+                    modalAc("Aktif Anlaşma Var", "Bu ilan için zaten kabul edilmiş aktif bir takas süreci bulunuyor.");
+                } else {
+                    modalAc("Hata", "İşlem yapılamadı: " + e.message);
+                }
             }
         }
 
