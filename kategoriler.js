@@ -267,18 +267,6 @@
                 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
             ],
-            'Oyun Konsolu & Ekipman': [
-                {
-                    key: 'Marka', label: 'Marka / Platform', type: 'select', required: true, allowOther: true,
-                    options: Object.keys(MODELLER_KONSOL)
-                },
-                {
-                    key: 'Model', label: 'Model / Sürüm', type: 'select', required: true, allowOther: true,
-                    dependsOn: 'Marka', modelsByBrand: MODELLER_KONSOL, placeholder: 'Model / sürüm yazın...'
-                },
-                { key: 'İçerik', label: 'Kutu / Aksesuar', type: 'text', required: false, placeholder: 'Örn: 2 Kol + 3 Oyun', maxlength: 60 },
-                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
-            ],
             'Kulaklık & Ses': [
                 {
                     key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
@@ -338,28 +326,89 @@
             ]
         },
 
-        'Araç': {
-            'Bisiklet & Scooter': [
+        'Oyun & Konsol': {
+            'Oyun Konsolu & Ekipman': [
                 {
-                    key: 'Tür', label: 'Tür', type: 'select', required: true,
-                    options: ['Şehir Bisikleti', 'Dağ Bisikleti', 'Yol / Yarış Bisikleti', 'Elektrikli Scooter', 'Elektrikli Bisiklet', 'Katlanır Bisiklet']
+                    key: 'Marka', label: 'Marka / Platform', type: 'select', required: true, allowOther: true,
+                    options: Object.keys(MODELLER_KONSOL)
+                },
+                {
+                    key: 'Model', label: 'Model / Sürüm', type: 'select', required: true, allowOther: true,
+                    dependsOn: 'Marka', modelsByBrand: MODELLER_KONSOL, placeholder: 'Model / sürüm yazın...'
+                },
+                { key: 'İçerik', label: 'Kutu / Aksesuar', type: 'text', required: false, placeholder: 'Örn: 2 Kol + 3 Oyun', maxlength: 60 },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
+            ],
+            'Kutulu Oyun & Yayıncı Ekipmanı': [
+                {
+                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
+                    options: ['PS5 / PS4 Kutulu Oyun', 'Nintendo Switch Oyunu', 'Xbox Kutulu Oyun', 'Yayıncı / Capture Card / Işık', 'Simülasyon / Kokpit', 'Diğer']
+                },
+                { key: 'Platform / Marka', label: 'Platform / Marka', type: 'text', required: false, placeholder: 'Örn: PlayStation 5, Elgato, Switch...', maxlength: 50 },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
+            ]
+        },
+
+        'Ev & Yaşam': {
+            'Küçük Ev Aletleri': [
+                {
+                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
+                    options: ['Kahve Makinesi', 'Süpürge / Robot Süpürge', 'Airfryer / Mutfak Aleti', 'Ütü', 'Kişisel Bakım', 'Diğer']
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: Object.keys(MODELLER_BISIKLET)
+                    options: Object.keys(MODELLER_EV_ALETLERI)
                 },
                 {
-                    key: 'Model', label: 'Model / Jant', type: 'select', required: false, allowOther: true,
-                    dependsOn: 'Marka', modelsByBrand: MODELLER_BISIKLET, placeholder: 'Model veya jant yazın...'
+                    key: 'Model', label: 'Model', type: 'select', required: false, allowOther: true,
+                    dependsOn: 'Marka', modelsByBrand: MODELLER_EV_ALETLERI, placeholder: 'Model adını yazın...'
+                },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
+            ],
+            'Mobilya & Dekorasyon': [
+                {
+                    key: 'Tür', label: 'Tür', type: 'select', required: true,
+                    options: ['Çalışma Masası / Sandalye', 'Koltuk / Berjer / Sehpa', 'Aydınlatma / Lamba', 'Kitaplık / Raf / Dolap', 'Halı / Kilim', 'Dekoratif Obje', 'Diğer']
+                },
+                { key: 'Marka', label: 'Marka / Malzeme', type: 'text', required: false, placeholder: 'Örn: IKEA, Masif Ahşap...', maxlength: 50 },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
+            ],
+            'Beyaz Eşya & İklimlendirme': [
+                {
+                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
+                    options: ['Buzdolabı / Mini Buzdolabı', 'Çamaşır / Kurutma Makinesi', 'Bulaşık Makinesi', 'Fırın / Mikrodalga', 'Klima / Vantilatör', 'Isıtıcı / Hava Temizleyici']
+                },
+                {
+                    key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
+                    options: ['Arçelik', 'Beko', 'Bosch', 'Siemens', 'Vestel', 'Profilo', 'Samsung', 'LG', 'Dyson', 'Xiaomi', 'Daikin', 'Mitsubishi']
+                },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
+            ],
+            'Mutfak & Sofra': [
+                {
+                    key: 'Tür', label: 'Tür', type: 'select', required: true,
+                    options: ['Termos / Matara', 'Tencere / Tava', 'Yemek / Kahve Takımı', 'Bıçak / Sunum Seti', 'Diğer']
+                },
+                {
+                    key: 'Marka', label: 'Marka', type: 'select', required: false, allowOther: true,
+                    options: ['Stanley', 'Thermos', 'Karaca', 'Korkmaz', 'Tefal', 'Paşabahçe', 'Zwilling', 'IKEA', 'Emsan', 'Schafer']
                 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ],
-            'Yedek Parça & Aksesuar': [
+            'Yapı, Bahçe & El Aletleri': [
                 {
-                    key: 'Tür', label: 'Parça Türü', type: 'select', required: true,
-                    options: ['Oto Ses / Multimedya', 'Jant / Lastik', 'Motosiklet Kask & Ekipman', 'İç / Dış Aksesuar', 'Mekanik / Kaporta', 'Araç İçi Kamera / Takip']
+                    key: 'Marka', label: 'Marka', type: 'select', required: false, allowOther: true,
+                    options: ['Bosch', 'Makita', 'DeWalt', 'Milwaukee', 'Black+Decker', 'Einhell', 'Stanley', 'İzeltaş', 'Karcher']
                 },
-                { key: 'Uyumluluk', label: 'Uyumlu Marka / Model', type: 'text', required: false, placeholder: 'Örn: Universal / Golf 7 / L Beden', maxlength: 60 },
+                { key: 'Tür', label: 'Ürün Türü', type: 'text', required: true, placeholder: 'Örn: Akülü Matkap, Lokma Takımı', maxlength: 60 },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
+            ],
+            'Evcil Hayvan Ürünleri': [
+                {
+                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
+                    options: ['Taşıma Çantası / Kafesi', 'Otomatik Mama / Su Kabı', 'Akvaryum & Ekipman', 'Kedi Ağacı / Yatak', 'Kuş Kafesi', 'Diğer']
+                },
+                { key: 'Marka', label: 'Marka', type: 'text', required: false, placeholder: 'Örn: Petkit, Xiaomi, Ferplast...', maxlength: 50 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ]
         },
@@ -456,82 +505,36 @@
             ]
         },
 
-        'Ev & Yaşam': {
-            'Küçük Ev Aletleri': [
+        'Spor & Outdoor': {
+            'Bisiklet & Scooter': [
                 {
-                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
-                    options: ['Kahve Makinesi', 'Süpürge / Robot Süpürge', 'Airfryer / Mutfak Aleti', 'Ütü', 'Kişisel Bakım', 'Diğer']
+                    key: 'Tür', label: 'Tür', type: 'select', required: true,
+                    options: ['Şehir Bisikleti', 'Dağ Bisikleti', 'Yol / Yarış Bisikleti', 'Elektrikli Scooter', 'Elektrikli Bisiklet', 'Katlanır Bisiklet']
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: Object.keys(MODELLER_EV_ALETLERI)
+                    options: Object.keys(MODELLER_BISIKLET)
                 },
                 {
-                    key: 'Model', label: 'Model', type: 'select', required: false, allowOther: true,
-                    dependsOn: 'Marka', modelsByBrand: MODELLER_EV_ALETLERI, placeholder: 'Model adını yazın...'
+                    key: 'Model', label: 'Model / Jant', type: 'select', required: false, allowOther: true,
+                    dependsOn: 'Marka', modelsByBrand: MODELLER_BISIKLET, placeholder: 'Model veya jant yazın...'
                 },
-                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ],
-            'Mobilya & Dekorasyon': [
+            'Kamp, Fitness & Spor': [
                 {
                     key: 'Tür', label: 'Tür', type: 'select', required: true,
-                    options: ['Çalışma Masası / Sandalye', 'Koltuk / Berjer / Sehpa', 'Aydınlatma / Lamba', 'Kitaplık / Raf / Dolap', 'Halı / Kilim', 'Dekoratif Obje', 'Diğer']
-                },
-                { key: 'Marka', label: 'Marka / Malzeme', type: 'text', required: false, placeholder: 'Örn: IKEA, Masif Ahşap...', maxlength: 50 },
-                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
-            ],
-            'Beyaz Eşya & İklimlendirme': [
-                {
-                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
-                    options: ['Buzdolabı / Mini Buzdolabı', 'Çamaşır / Kurutma Makinesi', 'Bulaşık Makinesi', 'Fırın / Mikrodalga', 'Klima / Vantilatör', 'Isıtıcı / Hava Temizleyici']
-                },
-                {
-                    key: 'Marka', label: 'Marka', type: 'select', required: true, allowOther: true,
-                    options: ['Arçelik', 'Beko', 'Bosch', 'Siemens', 'Vestel', 'Profilo', 'Samsung', 'LG', 'Dyson', 'Xiaomi', 'Daikin', 'Mitsubishi']
-                },
-                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_ELEKTRONIK }
-            ],
-            'Mutfak & Sofra': [
-                {
-                    key: 'Tür', label: 'Tür', type: 'select', required: true,
-                    options: ['Termos / Matara', 'Tencere / Tava', 'Yemek / Kahve Takımı', 'Bıçak / Sunum Seti', 'Diğer']
+                    options: ['Kamp & Çadır', 'Fitness / Ağırlık / Dambıl', 'Raket Sporları (Tenis/Padel)', 'Futbol / Basketbol', 'Balıkçılık / Olta', 'Kayak / Snowboard', 'Dalış / Su Sporları', 'Diğer']
                 },
                 {
                     key: 'Marka', label: 'Marka', type: 'select', required: false, allowOther: true,
-                    options: ['Stanley', 'Thermos', 'Karaca', 'Korkmaz', 'Tefal', 'Paşabahçe', 'Zwilling', 'IKEA', 'Emsan', 'Schafer']
+                    options: ['Decathlon / Quechua', 'The North Face', 'Salomon', 'Wilson', 'Babolat', 'Head', 'Nike', 'Adidas', 'Under Armour', 'Shimano', 'Daiwa']
                 },
-                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
-            ],
-            'Yapı, Bahçe & El Aletleri': [
-                {
-                    key: 'Marka', label: 'Marka', type: 'select', required: false, allowOther: true,
-                    options: ['Bosch', 'Makita', 'DeWalt', 'Milwaukee', 'Black+Decker', 'Einhell', 'Stanley', 'İzeltaş', 'Karcher']
-                },
-                { key: 'Tür', label: 'Ürün Türü', type: 'text', required: true, placeholder: 'Örn: Akülü Matkap, Lokma Takımı', maxlength: 60 },
-                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
-            ],
-            'Anne & Bebek': [
-                {
-                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
-                    options: ['Bebek Arabası / Puset', 'Oto Koltuğu', 'Beşik / Park Yatak', 'Mama Sandalyesi', 'Kanguru / Ana Kucağı', 'Oyuncak / Diğer']
-                },
-                {
-                    key: 'Marka', label: 'Marka', type: 'select', required: false, allowOther: true,
-                    options: ['Cybex', 'Joie', 'Chicco', 'Kraft', 'Maxi-Cosi', 'Prego', 'BabyBjörn', 'Philips Avent', 'IKEA']
-                },
-                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
-            ],
-            'Evcil Hayvan Ürünleri': [
-                {
-                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
-                    options: ['Taşıma Çantası / Kafesi', 'Otomatik Mama / Su Kabı', 'Akvaryum & Ekipman', 'Kedi Ağacı / Yatak', 'Kuş Kafesi', 'Diğer']
-                },
-                { key: 'Marka', label: 'Marka', type: 'text', required: false, placeholder: 'Örn: Petkit, Xiaomi, Ferplast...', maxlength: 50 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ]
         },
 
-        'Eğlence & Hobi': {
+        'Hobi & Müzik': {
             'Müzik Aletleri': [
                 {
                     key: 'Tür', label: 'Enstrüman / Ekipman', type: 'select', required: true,
@@ -544,25 +547,6 @@
                 {
                     key: 'Model', label: 'Model', type: 'select', required: false, allowOther: true,
                     dependsOn: 'Marka', modelsByBrand: MODELLER_MUZIK, placeholder: 'Model adını yazın...'
-                },
-                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
-            ],
-            'Oyun & Dijital Ekipman': [
-                {
-                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
-                    options: ['PS5 / PS4 Kutulu Oyun', 'Nintendo Switch Oyunu', 'Xbox Kutulu Oyun', 'Yayıncı / Capture Card / Işık', 'Simülasyon / Kokpit', 'Diğer']
-                },
-                { key: 'Platform / Marka', label: 'Platform / Marka', type: 'text', required: false, placeholder: 'Örn: PlayStation 5, Elgato, Switch...', maxlength: 50 },
-                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
-            ],
-            'Spor & Outdoor': [
-                {
-                    key: 'Tür', label: 'Tür', type: 'select', required: true,
-                    options: ['Kamp & Çadır', 'Fitness / Ağırlık / Dambıl', 'Raket Sporları (Tenis/Padel)', 'Futbol / Basketbol', 'Balıkçılık / Olta', 'Kayak / Snowboard', 'Dalış / Su Sporları', 'Diğer']
-                },
-                {
-                    key: 'Marka', label: 'Marka', type: 'select', required: false, allowOther: true,
-                    options: ['Decathlon / Quechua', 'The North Face', 'Salomon', 'Wilson', 'Babolat', 'Head', 'Nike', 'Adidas', 'Under Armour', 'Shimano', 'Daiwa']
                 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ],
@@ -591,6 +575,39 @@
                     key: 'Marka', label: 'Marka', type: 'select', required: false, allowOther: true,
                     options: ['Bambu Lab', 'Creality', 'Anycubic', 'Elegoo', 'Wacom', 'XP-Pen', 'Huion', 'Singer', 'Pfaff', 'Celestron']
                 },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
+            ]
+        },
+
+        'Anne & Bebek': {
+            'Bebek Araç & Gereçleri': [
+                {
+                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
+                    options: ['Bebek Arabası / Puset', 'Oto Koltuğu', 'Beşik / Park Yatak', 'Mama Sandalyesi', 'Kanguru / Ana Kucağı', 'Diğer']
+                },
+                {
+                    key: 'Marka', label: 'Marka', type: 'select', required: false, allowOther: true,
+                    options: ['Cybex', 'Joie', 'Chicco', 'Kraft', 'Maxi-Cosi', 'Prego', 'BabyBjörn', 'Philips Avent', 'IKEA']
+                },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
+            ],
+            'Oyuncak & Çocuk': [
+                {
+                    key: 'Tür', label: 'Ürün Türü', type: 'select', required: true,
+                    options: ['Akülü Araç / Çocuk Bisikleti', 'Eğitici Oyuncak / Ahşap', 'Lego / Yapı Oyuncağı', 'Peluş / Figür', 'Çocuk Giyim', 'Diğer']
+                },
+                { key: 'Marka', label: 'Marka', type: 'text', required: false, placeholder: 'Örn: Fisher-Price, Lego, Chicco...', maxlength: 50 },
+                { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
+            ]
+        },
+
+        'Oto Aksesuar': {
+            'Yedek Parça & Aksesuar': [
+                {
+                    key: 'Tür', label: 'Parça Türü', type: 'select', required: true,
+                    options: ['Oto Ses / Multimedya', 'Jant / Lastik', 'Motosiklet Kask & Ekipman', 'İç / Dış Aksesuar', 'Mekanik / Motor / Kaporta', 'Araç İçi Kamera / Takip']
+                },
+                { key: 'Uyumluluk', label: 'Uyumlu Marka / Model', type: 'text', required: false, placeholder: 'Örn: Universal / Golf 7 / L Beden', maxlength: 60 },
                 { key: 'Durum', label: 'Durum', type: 'select', required: true, options: DURUM_GENEL }
             ]
         },
