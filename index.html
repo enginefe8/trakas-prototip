@@ -170,13 +170,13 @@
         <div class="max-w-7xl mx-auto px-3 sm:px-6">
             <input type="hidden" id="kategori-filtresi" value="">
             <input type="hidden" id="alt-kategori-filtresi" value="">
-            <div id="kategori-seridi" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2 sm:py-2.5"></div>
+            <div id="kategori-seridi" class="flex items-center gap-1.5 overflow-x-auto sm:flex-wrap no-scrollbar py-2 sm:py-2.5"></div>
         </div>
 
         <!-- ALT KATEGORİ ŞERİDİ -->
         <div id="alt-kategori-kapsayici" class="hidden border-t border-slate-100 bg-slate-50/90">
             <div class="max-w-7xl mx-auto px-3 sm:px-6">
-                <div id="alt-kategori-seridi" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2"></div>
+                <div id="alt-kategori-seridi" class="flex items-center gap-1.5 overflow-x-auto sm:flex-wrap no-scrollbar py-2"></div>
             </div>
         </div>
     </div>
@@ -243,6 +243,17 @@
         let tumIlanlarVeritabani = [];
         let benimFavorilerim = [];
 
+        const YAKINDA_KATEGORILER = [
+            {
+                ad: 'Vasıta',
+                mesaj: 'Otomobil ve motosiklet ilanları, Ticaret Bakanlığı EİDS (e-Devlet doğrulama) altyapısı tamamlandığında açılacaktır. Şimdilik bisiklet, scooter ve aksesuarlar aktif.'
+            },
+            {
+                ad: 'Emlak',
+                mesaj: 'Konut ve arsa ilanları, ilgili doğrulama süreçleri tamamlandığında eklenecektir.'
+            }
+        ];
+
         function guvenliMetin(str) {
             if (str === null || str === undefined) return '';
             return String(str)
@@ -308,6 +319,15 @@
             filtreleVeAra();
         }
 
+        function yakindaKategoriBilgi(ad) {
+            const bul = YAKINDA_KATEGORILER.find(k => k.ad === ad);
+            modalAc(
+                `${ad} — Yakında`,
+                bul ? bul.mesaj : 'Bu kategori yakında aktif edilecektir.',
+                'bilgi'
+            );
+        }
+
         function anaKategoriSeridiniCiz() {
             const serit = document.getElementById('kategori-seridi');
             const seciliKat = document.getElementById('kategori-filtresi').value;
@@ -315,11 +335,15 @@
                 ? TrakasKategori.anaKategoriler()
                 : ['Elektronik', 'Araç', 'Giyim & Aksesuar', 'Ev & Yaşam', 'Eğlence & Hobi', 'Diğer'];
 
-            let html = `<button data-kat="" onclick="kategoriSec('')" class="kat-btn px-3 sm:px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${seciliKat === '' ? 'bg-[#0f172a] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">Tümü</button>`;
+            let html = `<button data-kat="" onclick="kategoriSec('')" class="kat-btn shrink-0 px-3 sm:px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${seciliKat === '' ? 'bg-[#0f172a] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">Tümü</button>`;
 
             kategoriler.forEach(kat => {
                 const aktif = seciliKat === kat;
-                html += `<button data-kat="${guvenliMetin(kat)}" onclick="kategoriSec('${guvenliMetin(kat).replace(/'/g, "\\'")}')" class="kat-btn px-3 sm:px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${aktif ? 'bg-[#0f172a] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${guvenliMetin(kat)}</button>`;
+                html += `<button data-kat="${guvenliMetin(kat)}" onclick="kategoriSec('${guvenliMetin(kat).replace(/'/g, "\\'")}')" class="kat-btn shrink-0 px-3 sm:px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${aktif ? 'bg-[#0f172a] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${guvenliMetin(kat)}</button>`;
+            });
+
+            YAKINDA_KATEGORILER.forEach(item => {
+                html += `<button type="button" onclick="yakindaKategoriBilgi('${guvenliMetin(item.ad)}')" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap bg-slate-50 text-slate-400 border border-dashed border-slate-200 hover:text-slate-600 hover:border-slate-300 transition-colors cursor-pointer"><span>${guvenliMetin(item.ad)}</span><span class="text-[9px] font-bold uppercase tracking-wider px-1 py-0.2 rounded bg-slate-200/70 text-slate-500">Yakında</span></button>`;
             });
 
             serit.innerHTML = html;
@@ -355,13 +379,13 @@
                 }
             });
 
-            let html = `<button data-alt="" onclick="altKategoriSec('')" class="alt-kat-btn px-3 py-1 rounded text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer ${seciliAlt === '' ? 'bg-[#facc15] text-[#0b1120] font-extrabold' : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-400'}">Tümü (${anaKatToplam})</button>`;
+            let html = `<button data-alt="" onclick="altKategoriSec('')" class="alt-kat-btn shrink-0 px-3 py-1 rounded text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer ${seciliAlt === '' ? 'bg-[#facc15] text-[#0b1120] font-extrabold' : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-400'}">Tümü (${anaKatToplam})</button>`;
 
             altlar.forEach(alt => {
                 const aktif = seciliAlt === alt;
                 const adet = sayimlar[alt] || 0;
                 const adetEtiket = adet > 0 ? ` <span class="${aktif ? 'opacity-80' : 'text-slate-400'}">(${adet})</span>` : '';
-                html += `<button data-alt="${guvenliMetin(alt)}" onclick="altKategoriSec('${guvenliMetin(alt).replace(/'/g, "\\'")}')" class="alt-kat-btn px-3 py-1 rounded text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer ${aktif ? 'bg-[#facc15] text-[#0b1120] font-extrabold' : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-400'}">${guvenliMetin(alt)}${adetEtiket}</button>`;
+                html += `<button data-alt="${guvenliMetin(alt)}" onclick="altKategoriSec('${guvenliMetin(alt).replace(/'/g, "\\'")}')" class="alt-kat-btn shrink-0 px-3 py-1 rounded text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer ${aktif ? 'bg-[#facc15] text-[#0b1120] font-extrabold' : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-400'}">${guvenliMetin(alt)}${adetEtiket}</button>`;
             });
 
             serit.innerHTML = html;
