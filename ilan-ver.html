@@ -415,7 +415,7 @@
             document.getElementById('mobile-menu').classList.toggle('hidden');
         }
 
-        function anaKategorileriDoldur() {
+       function anaKategorileriDoldur() {
             const select = document.getElementById('kategori');
             if (!window.TrakasKategori) return;
             const list = TrakasKategori.anaKategoriler();
@@ -423,6 +423,9 @@
             list.forEach(kat => {
                 html += `<option value="${guvenliMetin(kat)}">${guvenliMetin(kat)}</option>`;
             });
+            html += '<option value="" disabled>── Yakında Açılacak ──</option>';
+            html += '<option value="" disabled>Vasıta — Otomobil & Motosiklet (Yakında)</option>';
+            html += '<option value="" disabled>Emlak — Konut & Arsa (Yakında)</option>';
             select.innerHTML = html;
         }
 
