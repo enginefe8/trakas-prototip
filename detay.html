@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light only">
     <title>İlan Detayı — Trakas</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="shortcut icon" href="/favicon.svg">
@@ -14,6 +15,7 @@
     <script src="kategoriler.js"></script>
     <script src="konumlar.js"></script>
     <style>
+        :root { color-scheme: light only; }
         body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
         ::-webkit-scrollbar { width: 6px; height: 5px; }
         ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
@@ -67,13 +69,18 @@
 
             <!-- SOL: GALERİ -->
             <div class="w-full lg:w-1/2 flex flex-col gap-3">
-                <div class="w-full aspect-[4/3] sm:aspect-square max-h-[380px] sm:max-h-[480px] bg-slate-50 rounded-lg border border-slate-200/90 flex items-center justify-center overflow-hidden relative group">
-                    <img id="ana-resim" src="" alt="İlan görseli" class="w-full h-full object-contain p-1.5 transition-opacity duration-200">
+                <div id="galeri-kapsayici" class="w-full aspect-[4/3] sm:aspect-square max-h-[380px] sm:max-h-[480px] bg-slate-50 rounded-lg border border-slate-200/90 flex items-center justify-center overflow-hidden relative group select-none">
+                    <img id="ana-resim" src="" alt="İlan görseli" onclick="lightboxAc()" onerror="anaResimHata()" class="w-full h-full object-contain p-1.5 transition-opacity duration-200 cursor-zoom-in">
 
                     <div id="resim-yok-ikon" class="hidden text-slate-400 flex-col items-center gap-2">
                         <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                         <span class="text-xs font-semibold uppercase tracking-wider">Görsel Yok</span>
                     </div>
+
+                    <!-- BÜYÜTME İPUCU -->
+                    <button id="galeri-buyut-btn" type="button" onclick="lightboxAc()" class="hidden absolute top-2.5 right-2.5 w-8 h-8 rounded-md bg-slate-900/65 hover:bg-slate-900/85 text-white items-center justify-center transition-all cursor-pointer" title="Tam ekran görüntüle">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+                    </button>
 
                     <!-- ÇOKLU GÖRSEL KONTROLLERİ -->
                     <button id="galeri-onceki" type="button" onclick="galeriYon(-1)" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-800 border border-slate-200 shadow-sm items-center justify-center transition-all cursor-pointer" aria-label="Önceki fotoğraf">
@@ -109,9 +116,9 @@
                             <p class="text-[11px] font-medium text-slate-400 mb-0.5">Tahmini Takas Değeri</p>
                             <span id="ilan-deger" class="text-2xl sm:text-3xl font-black text-[#facc15] tracking-tight">-- ₺</span>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-200 bg-slate-800/90 border border-slate-700/80 px-3 py-1 rounded-full flex-shrink-0">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#facc15]"></span>
-                            Takasa Açık
+                        <span id="ilan-durum-rozet" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-200 bg-slate-800/90 border border-slate-700/80 px-3 py-1 rounded-full flex-shrink-0">
+                            <span id="ilan-durum-nokta" class="w-1.5 h-1.5 rounded-full bg-[#facc15]"></span>
+                            <span id="ilan-durum-metin">Takasa Açık</span>
                         </span>
                     </div>
 
@@ -174,7 +181,7 @@
                         </div>
                     </div>
 
-                    <!-- İLAN SAHİBİ KARTI (TIKLANABİLİR SATICI PROFİLİ) -->
+                    <!-- İLAN SAHİBİ KARTI -->
                     <a id="sahip-profil-link" href="#" class="group flex items-center gap-3.5 bg-white hover:bg-slate-50 border border-slate-200/90 hover:border-slate-400 p-4 rounded-lg mb-6 transition-colors">
                         <div class="w-11 h-11 bg-[#0f172a] rounded-lg flex items-center justify-center text-[#facc15] font-extrabold text-sm tracking-tight flex-shrink-0" id="sahip-harf">?</div>
                         <div class="flex-grow min-w-0">
@@ -222,9 +229,23 @@
                     </div>
                 </div>
 
+                <!-- TAKASLANDI UYARISI -->
+                <div id="takaslandi-uyarisi" class="mt-auto pt-4 border-t border-slate-200 hidden">
+                    <div class="w-full bg-emerald-50 text-emerald-800 py-3.5 px-4 min-h-[48px] rounded-lg font-bold text-xs uppercase tracking-wider border border-emerald-200 text-center flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        <span>Bu İlan Takaslandı — Teklife Kapalı</span>
+                    </div>
+                </div>
+
+                <!-- KENDİ İLANIN UYARISI + DÜZENLE -->
                 <div id="kendi-ilanin-uyarisi" class="mt-auto pt-4 border-t border-slate-200 hidden">
-                    <div class="w-full bg-slate-100 text-slate-500 py-3.5 min-h-[48px] rounded-lg font-bold text-xs uppercase tracking-wider border border-slate-200 text-center flex items-center justify-center">
-                        Bu Sizin İlanınız
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <div class="flex-1 bg-slate-100 text-slate-600 py-3.5 min-h-[48px] rounded-lg font-bold text-xs uppercase tracking-wider border border-slate-200 text-center flex items-center justify-center">
+                            Bu Sizin İlanınız
+                        </div>
+                        <a id="kendi-ilan-duzenle-link" href="ilanlarim.html" class="bg-[#0f172a] hover:bg-black text-[#facc15] px-5 py-3.5 min-h-[48px] rounded-lg font-extrabold text-xs uppercase tracking-wider transition-colors flex items-center justify-center">
+                            İlanı Düzenle
+                        </a>
                     </div>
                 </div>
             </div>
@@ -258,9 +279,24 @@
                 <a href="bilgi.html#gizlilik-kvkk" class="hover:text-[#facc15] transition-colors">Gizlilik & KVKK</a>
                 <a href="bilgi.html#iletisim" class="hover:text-[#facc15] transition-colors">İletişim</a>
             </div>
-            <p class="text-slate-500 text-xs font-medium">© 2026 TRAKAS. Tüm hakları saklıdır.</p>
+            <p class="text-slate-500 text-xs font-medium">© 2027 TRAKAS. Tüm hakları saklıdır.</p>
         </div>
     </footer>
+
+    <!-- TAM EKRAN FOTOĞRAF (LIGHTBOX) MODALI -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-[1100] bg-slate-950/95 flex items-center justify-center p-4 select-none">
+        <button type="button" onclick="lightboxKapat()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer" aria-label="Kapat">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <button id="lightbox-onceki" type="button" onclick="galeriYon(-1)" class="hidden absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white items-center justify-center cursor-pointer" aria-label="Önceki">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <img id="lightbox-img" src="" alt="Tam ekran görsel" class="max-w-full max-h-[85dvh] object-contain rounded">
+        <button id="lightbox-sonraki" type="button" onclick="galeriYon(1)" class="hidden absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white items-center justify-center cursor-pointer" aria-label="Sonraki">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+        <span id="lightbox-sayac" class="hidden absolute bottom-5 left-1/2 -translate-x-1/2 bg-white/15 text-white text-xs font-bold px-3.5 py-1 rounded-full">1 / 1</span>
+    </div>
 
     <!-- PAYLAŞ MODALI -->
     <div id="paylas-modal" class="hidden fixed inset-0 z-[1000] flex items-end sm:items-center justify-center sm:px-4">
@@ -417,6 +453,8 @@
         let aktifResimIndex = 0;
         let isFavoriMi = false;
         let sikayetEdildiMi = false;
+        let mevcutAktifTeklif = null;
+        let touchStartX = 0;
 
         function guvenliMetin(str) {
             if (str === null || str === undefined) return '';
@@ -474,6 +512,104 @@
                 [kopya[i], kopya[j]] = [kopya[j], kopya[i]];
             }
             return kopya;
+        }
+
+        function anaResimHata() {
+            document.getElementById('ana-resim').classList.add('hidden');
+            document.getElementById('galeri-buyut-btn').classList.add('hidden');
+            const yok = document.getElementById('resim-yok-ikon');
+            yok.classList.remove('hidden');
+            yok.classList.add('flex');
+        }
+
+        // --- TAM EKRAN LIGHTBOX ---
+        function lightboxAc() {
+            if (resimDizisi.length === 0) return;
+            const modal = document.getElementById('lightbox-modal');
+            document.getElementById('lightbox-img').src = resimDizisi[aktifResimIndex];
+
+            const lbOnceki = document.getElementById('lightbox-onceki');
+            const lbSonraki = document.getElementById('lightbox-sonraki');
+            const lbSayac = document.getElementById('lightbox-sayac');
+
+            if (resimDizisi.length > 1) {
+                lbOnceki.classList.remove('hidden'); lbOnceki.classList.add('flex');
+                lbSonraki.classList.remove('hidden'); lbSonraki.classList.add('flex');
+                lbSayac.classList.remove('hidden');
+                lbSayac.innerText = `${aktifResimIndex + 1} / ${resimDizisi.length}`;
+            } else {
+                lbOnceki.classList.add('hidden'); lbSonraki.classList.add('hidden'); lbSayac.classList.add('hidden');
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function lightboxKapat() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        // Klavye kısayolları (ESC & Ok tuşları)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                lightboxKapat();
+                paylasModalKapat();
+                teklifModalKapat();
+                sikayetModalKapat();
+                modalKapat();
+            } else if (!document.getElementById('lightbox-modal').classList.contains('hidden')) {
+                if (e.key === 'ArrowLeft') galeriYon(-1);
+                if (e.key === 'ArrowRight') galeriYon(1);
+            }
+        });
+
+        // Mobilde parmakla kaydırma (Swipe)
+        ['galeri-kapsayici', 'lightbox-modal'].forEach(elId => {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+            el.addEventListener('touchend', (e) => {
+                const fark = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(fark) > 45 && resimDizisi.length > 1) {
+                    galeriYon(fark < 0 ? 1 : -1);
+                }
+            }, { passive: true });
+        });
+
+        // --- ÜST MENÜ BİLDİRİMLERİ ---
+        async function bildirimleriKontrolEt() {
+            if (!aktifSession) return;
+            const benimEmailim = aktifSession.user.email;
+            try {
+                const { data: myIlans } = await _supabase.from('ilanlar').select('id').eq('sahip_email', benimEmailim);
+                let bekleyenTeklif = 0;
+                if (myIlans && myIlans.length > 0) {
+                    const myIlanIds = myIlans.map(i => i.id);
+                    const { count } = await _supabase.from('teklifler')
+                        .select('*', { count: 'exact', head: true })
+                        .in('ilan_id', myIlanIds)
+                        .in('durum', ['Bekliyor', 'bekliyor'])
+                        .neq('teklif_veren_email', benimEmailim);
+                    bekleyenTeklif = count || 0;
+                }
+
+                const { count: mesajCount } = await _supabase.from('mesajlar')
+                    .select('*', { count: 'exact', head: true })
+                    .eq('alici_email', benimEmailim)
+                    .is('okundu', false);
+                const okunmamisMesaj = mesajCount || 0;
+
+                document.querySelectorAll('.nav-teklif-badge').forEach(el => {
+                    el.innerHTML = bekleyenTeklif > 0
+                        ? `<span class="bg-red-600 text-white rounded px-1.5 py-0.5 text-[10px] ml-1.5 font-bold">${bekleyenTeklif}</span>`
+                        : '';
+                });
+                document.querySelectorAll('.nav-mesaj-badge').forEach(el => {
+                    el.innerHTML = okunmamisMesaj > 0
+                        ? `<span class="bg-red-600 text-white rounded px-1.5 py-0.5 text-[10px] ml-1.5 font-bold">${okunmamisMesaj}</span>`
+                        : '';
+                });
+            } catch (err) {
+                console.warn("Bildirim kontrol hatası:", err);
+            }
         }
 
         // --- GÖRÜNTÜLENME SAYACI ---
@@ -650,32 +786,39 @@
         }
 
         async function sayfaYukle() {
-            if (!ilanId) { window.location.href = 'index.html'; return; }
+            if (!ilanId || !/^\d+$/.test(ilanId)) {
+                window.location.href = 'index.html';
+                return;
+            }
 
             const { data: { session } } = await _supabase.auth.getSession();
             aktifSession = session;
             menuOlustur();
+            if (aktifSession) bildirimleriKontrolEt();
 
             const { data, error } = await _supabase.from('ilanlar').select('*').eq('id', ilanId).single();
             if (error || !data) {
-                modalAc("Hata", "Bu ilan yayından kaldırılmış veya bulunamıyor.", "hata", false, () => window.location.href = 'index.html');
+                modalAc("İlan Bulunamadı", "Bu ilan yayından kaldırılmış veya mevcut değil.", "hata", false, () => window.location.href = 'index.html');
                 return;
             }
 
             ilanVerisi = data;
 
             if (aktifSession) {
-                const { data: favData } = await _supabase.from('favoriler').select('id').eq('ilan_id', ilanId).eq('kullanici_email', aktifSession.user.email);
-                if (favData && favData.length > 0) isFavoriMi = true;
+                const email = aktifSession.user.email;
+                const [favRes, sikRes, tekRes] = await Promise.all([
+                    _supabase.from('favoriler').select('id').eq('ilan_id', ilanId).eq('kullanici_email', email),
+                    email !== ilanVerisi.sahip_email
+                        ? _supabase.from('sikayetler').select('id').eq('ilan_id', ilanId).eq('sikayet_eden_email', email)
+                        : Promise.resolve({ data: [] }),
+                    email !== ilanVerisi.sahip_email
+                        ? _supabase.from('teklifler').select('id, durum').eq('ilan_id', ilanId).eq('teklif_veren_email', email).in('durum', ['Bekliyor', 'bekliyor', 'Kabul Edildi']).limit(1)
+                        : Promise.resolve({ data: [] })
+                ]);
 
-                if (aktifSession.user.email !== ilanVerisi.sahip_email) {
-                    const { data: sikayetData } = await _supabase
-                        .from('sikayetler')
-                        .select('id')
-                        .eq('ilan_id', ilanId)
-                        .eq('sikayet_eden_email', aktifSession.user.email);
-                    if (sikayetData && sikayetData.length > 0) sikayetEdildiMi = true;
-                }
+                if (favRes.data && favRes.data.length > 0) isFavoriMi = true;
+                if (sikRes.data && sikRes.data.length > 0) sikayetEdildiMi = true;
+                if (tekRes.data && tekRes.data.length > 0) mevcutAktifTeklif = tekRes.data[0];
             }
 
             ekraniDoldur();
@@ -780,8 +923,8 @@
                     </a>
                     <a href="favorilerim.html" class="text-slate-300 font-semibold text-xs hover:text-white transition-colors">Favorilerim</a>
                     <a href="ilanlarim.html" class="text-slate-300 font-semibold text-xs hover:text-white transition-colors">İlanlarım</a>
-                    <a href="sohbetler.html" class="text-slate-300 font-semibold text-xs hover:text-white transition-colors">Mesajlar</a>
-                    <a href="teklifler.html" class="text-slate-300 font-semibold text-xs hover:text-white transition-colors">Teklifler</a>
+                    <a href="sohbetler.html" class="text-slate-300 font-semibold text-xs hover:text-white transition-colors flex items-center">Mesajlar <span class="nav-mesaj-badge"></span></a>
+                    <a href="teklifler.html" class="text-slate-300 font-semibold text-xs hover:text-white transition-colors flex items-center">Teklifler <span class="nav-teklif-badge"></span></a>
                     <span class="text-slate-700">|</span>
                     <button onclick="cikisYap()" class="text-slate-400 font-semibold text-xs hover:text-red-400 transition-colors cursor-pointer">Çıkış</button>
                     <a href="ilan-ver.html" class="bg-[#facc15] hover:bg-[#eab308] text-[#0b1120] px-4 py-2 rounded font-extrabold text-xs uppercase tracking-wider transition-colors">+ İlan Ver</a>
@@ -798,8 +941,8 @@
                     <a href="profil.html" class="block px-5 py-3.5 text-[#facc15] font-bold text-xs uppercase border-b border-slate-800">${gorunenIsim}</a>
                     <a href="favorilerim.html" class="block px-5 py-3.5 text-slate-300 font-semibold text-xs border-b border-slate-800">Favorilerim</a>
                     <a href="ilanlarim.html" class="block px-5 py-3.5 text-slate-300 font-semibold text-xs border-b border-slate-800">İlanlarım</a>
-                    <a href="sohbetler.html" class="block px-5 py-3.5 text-slate-300 font-semibold text-xs border-b border-slate-800">Mesajlar</a>
-                    <a href="teklifler.html" class="block px-5 py-3.5 text-slate-300 font-semibold text-xs border-b border-slate-800">Teklifler</a>
+                    <a href="sohbetler.html" class="px-5 py-3.5 text-slate-300 font-semibold text-xs border-b border-slate-800 flex items-center justify-between"><span>Mesajlar</span> <span class="nav-mesaj-badge"></span></a>
+                    <a href="teklifler.html" class="px-5 py-3.5 text-slate-300 font-semibold text-xs border-b border-slate-800 flex items-center justify-between"><span>Teklifler</span> <span class="nav-teklif-badge"></span></a>
                     <button onclick="cikisYap()" class="w-full text-left block px-5 py-3.5 text-red-400 font-semibold text-xs">Çıkış Yap</button>
                 `;
             } else {
@@ -817,6 +960,7 @@
         function ekraniDoldur() {
             const degerSayi = Number(ilanVerisi.deger);
             const formatliDeger = isNaN(degerSayi) ? ilanVerisi.deger : degerSayi.toLocaleString('tr-TR');
+            const takaslandiMi = ilanVerisi.durum === 'Takaslandı';
 
             document.title = `${ilanVerisi.baslik} — Trakas`;
             document.getElementById('ilan-baslik').innerText = ilanVerisi.baslik;
@@ -825,13 +969,18 @@
             document.getElementById('ilan-kategori').innerText = ilanVerisi.kategori || "Diğer";
             document.getElementById('ilan-no').innerText = "İlan #" + ilanVerisi.id;
 
+            if (takaslandiMi) {
+                document.getElementById('ilan-durum-nokta').className = "w-1.5 h-1.5 rounded-full bg-emerald-400";
+                document.getElementById('ilan-durum-metin').innerText = "Takaslandı";
+            }
+
             if (ilanVerisi.alt_kategori && ilanVerisi.alt_kategori.trim() !== "") {
                 const altEl = document.getElementById('ilan-alt-kategori');
                 altEl.innerText = ilanVerisi.alt_kategori;
                 altEl.classList.remove('hidden');
             }
 
-            if (ilanVerisi.vitrin_bitis && new Date(ilanVerisi.vitrin_bitis).getTime() > Date.now()) {
+            if (vitrinAktifMi(ilanVerisi)) {
                 document.getElementById('vitrin-rozet').classList.remove('hidden');
             }
 
@@ -872,25 +1021,34 @@
                 resimDizisi = ilanVerisi.resim_url.split(',').map(url => url.trim()).filter(url => url !== "");
                 galeriyiOlustur();
             } else {
-                document.getElementById('ana-resim').classList.add('hidden');
-                document.getElementById('resim-yok-ikon').classList.remove('hidden');
-                document.getElementById('resim-yok-ikon').classList.add('flex');
+                anaResimHata();
             }
 
             document.getElementById('detay-alani').classList.remove('opacity-0');
 
             if (aktifSession && aktifSession.user.email === ilanVerisi.sahip_email) {
                 document.getElementById('aksiyon-alani').classList.add('hidden');
+                document.getElementById('kendi-ilan-duzenle-link').href = `ilan-duzenle.html?id=${encodeURIComponent(ilanVerisi.id)}`;
                 document.getElementById('kendi-ilanin-uyarisi').classList.remove('hidden');
+            } else if (takaslandiMi) {
+                document.getElementById('aksiyon-alani').classList.add('hidden');
+                document.getElementById('takaslandi-uyarisi').classList.remove('hidden');
             } else {
                 document.getElementById('aksiyon-alani').classList.remove('opacity-0');
                 kalpGorselGuncelle();
                 if (sikayetEdildiMi) sikayetButonuKilitle();
+                if (mevcutAktifTeklif) {
+                    const anaBtn = document.getElementById('teklif-btn');
+                    anaBtn.innerText = "Teklifiniz İletildi (Tekliflere Git →)";
+                    anaBtn.className = "flex-grow bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 min-h-[48px] rounded-lg font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors flex justify-center items-center gap-2 cursor-pointer";
+                    anaBtn.onclick = () => { window.location.href = 'teklifler.html'; };
+                }
             }
         }
 
         function galeriyiOlustur() {
             const anaResim = document.getElementById('ana-resim');
+            const buyutBtn = document.getElementById('galeri-buyut-btn');
             const kucukResimlerAlani = document.getElementById('kucuk-resimler-alani');
             const oncekiBtn = document.getElementById('galeri-onceki');
             const sonrakiBtn = document.getElementById('galeri-sonraki');
@@ -898,12 +1056,12 @@
 
             aktifResimIndex = 0;
             anaResim.src = resimDizisi[0];
+            buyutBtn.classList.remove('hidden');
+            buyutBtn.classList.add('flex');
 
             if (resimDizisi.length > 1) {
-                oncekiBtn.classList.remove('hidden');
-                oncekiBtn.classList.add('flex');
-                sonrakiBtn.classList.remove('hidden');
-                sonrakiBtn.classList.add('flex');
+                oncekiBtn.classList.remove('hidden'); oncekiBtn.classList.add('flex');
+                sonrakiBtn.classList.remove('hidden'); sonrakiBtn.classList.add('flex');
                 sayac.classList.remove('hidden');
                 sayac.innerText = `1 / ${resimDizisi.length}`;
 
@@ -928,9 +1086,14 @@
             anaResim.style.opacity = 0;
             setTimeout(() => { anaResim.src = url; anaResim.style.opacity = 1; }, 110);
 
+            const lbImg = document.getElementById('lightbox-img');
+            if (lbImg) lbImg.src = url;
+
             const sayac = document.getElementById('galeri-sayac');
-            if (sayac && resimDizisi.length > 1) {
-                sayac.innerText = `${idx + 1} / ${resimDizisi.length}`;
+            const lbSayac = document.getElementById('lightbox-sayac');
+            if (resimDizisi.length > 1) {
+                if (sayac) sayac.innerText = `${idx + 1} / ${resimDizisi.length}`;
+                if (lbSayac) lbSayac.innerText = `${idx + 1} / ${resimDizisi.length}`;
             }
 
             const tumThumbnails = document.querySelectorAll('.thumbnail-item');
@@ -1013,13 +1176,18 @@
                 return;
             }
 
+            const oncekiDurum = isFavoriMi;
             isFavoriMi = !isFavoriMi;
             kalpGorselGuncelle();
 
-            if (isFavoriMi) {
-                _supabase.from('favoriler').insert([{ ilan_id: ilanId, kullanici_email: aktifSession.user.email }]).then();
-            } else {
-                _supabase.from('favoriler').delete().eq('ilan_id', ilanId).eq('kullanici_email', aktifSession.user.email).then();
+            const { error } = isFavoriMi
+                ? await _supabase.from('favoriler').insert([{ ilan_id: ilanId, kullanici_email: aktifSession.user.email }])
+                : await _supabase.from('favoriler').delete().eq('ilan_id', ilanId).eq('kullanici_email', aktifSession.user.email);
+
+            if (error) {
+                isFavoriMi = oncekiDurum;
+                kalpGorselGuncelle();
+                modalAc("İşlem Başarısız", "Favori güncellenemedi. Lütfen tekrar deneyin.", "hata");
             }
         }
 
@@ -1170,10 +1338,10 @@
             const select = document.getElementById('teklif-ilan-secim');
             const secilenIlanId = select.value;
             const secilenIlanBaslik = select.options[select.selectedIndex]?.text || 'Seçilen ürün';
-            const nakit = parseInt(document.getElementById('teklif-nakit-input').value) || 0;
+            const nakit = Math.max(0, parseInt(document.getElementById('teklif-nakit-input').value, 10) || 0);
 
             if (!secilenIlanId) {
-                alert("Lütfen karşı tarafa teklif edeceğiniz ilanı seçin.");
+                modalAc("Eksik Seçim", "Lütfen karşı tarafa teklif edeceğiniz ilanı seçin.", "uyari");
                 return;
             }
 
@@ -1221,9 +1389,9 @@
                 modalAc("Teklif İletildi", "Takas teklifiniz ilan sahibine başarıyla iletildi. Karşı taraf inceleyip dönüş yapacaktır.", "basarili");
 
                 const anaBtn = document.getElementById('teklif-btn');
-                anaBtn.innerText = "Teklif Gönderildi ✓";
-                anaBtn.disabled = true;
-                anaBtn.className = "flex-grow bg-emerald-600 text-white py-3.5 min-h-[48px] rounded-lg font-extrabold text-xs sm:text-sm uppercase tracking-wider cursor-not-allowed text-center";
+                anaBtn.innerText = "Teklifiniz İletildi (Tekliflere Git →)";
+                anaBtn.className = "flex-grow bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 min-h-[48px] rounded-lg font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-colors flex justify-center items-center gap-2 cursor-pointer";
+                anaBtn.onclick = () => { window.location.href = 'teklifler.html'; };
 
             } catch (err) {
                 console.error(err);
