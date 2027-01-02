@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Yönetim Paneli — Trakas</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    </style>
+</head>
+<body class="bg-[#f1f5f9] min-h-[100dvh] flex flex-col text-slate-900 antialiased">
+
+    <!-- ÜST MENÜ -->
+    <nav class="bg-[#0b1120] border-b border-slate-800 sticky top-0 z-50 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="flex items-center gap-2">
+                    <span class="bg-[#facc15] text-[#0b1120] font-black text-sm px-2 py-0.5 rounded-sm tracking-tighter">TR</span>
+                    <span class="text-xl font-black text-white tracking-tight uppercase">TRAKAS</span>
+                </a>
+                <span class="bg-red-600/20 text-red-400 border border-red-500/30 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-sm">Admin</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="text-slate-300 hover:text-white text-xs font-bold uppercase tracking-wider">Vitrine Dön</a>
+                <button onclick="verileriYukle()" class="bg-[#facc15] hover:bg-[#eab308] text-[#0b1120] px-3.5 py-1.5 rounded text-xs font-extrabold uppercase tracking-wider cursor-pointer">Yenile</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- YÜKLENİYOR -->
+    <div id="yukleniyor" class="py-24 flex flex-col items-center justify-center flex-grow">
+        <svg class="animate-spin h-8 w-8 text-[#0f172a] mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Yetki kontrol ediliyor...</span>
+    </div>
+
+    <!-- ANA İÇERİK -->
+    <main id="panel-icerik" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 w-full flex-grow space-y-6">
+
+        <!-- ÖZET KARTLARI -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white border border-slate-200 rounded-md p-4">
+                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Toplam İlan</p>
+                <p id="stat-toplam" class="text-2xl font-black text-slate-900 mt-1">0</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-md p-4">
+                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Aktif İlan</p>
+                <p id="stat-aktif" class="text-2xl font-black text-emerald-600 mt-1">0</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-md p-4">
+                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Aktif Vitrin</p>
+                <p id="stat-vitrin" class="text-2xl font-black text-amber-500 mt-1">0</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-md p-4">
+                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Bekleyen Şikayet</p>
+                <p id="stat-sikayet" class="text-2xl font-black text-red-600 mt-1">0</p>
+            </div>
+        </div>
+
+        <!-- SEKMELER -->
+        <div class="flex items-center gap-2 border-b border-slate-200 pb-3">
+            <button id="tab-sikayetler" onclick="sekmeSec('sikayetler')" class="px-4 py-2 rounded text-xs font-extrabold uppercase tracking-wider bg-[#0f172a] text-[#facc15] cursor-pointer">
+                Şikayetler (<span id="badge-sikayet">0</span>)
+            </button>
+            <button id="tab-ilanlar" onclick="sekmeSec('ilanlar')" class="px-4 py-2 rounded text-xs font-extrabold uppercase tracking-wider bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer">
+                Tüm İlanlar & Vitrin (<span id="badge-ilan">0</span>)
+            </button>
+        </div>
+
+        <!-- BÖLÜM 1: ŞİKAYETLER -->
+        <section id="bolum-sikayetler" class="space-y-3"></section>
+
+        <!-- BÖLÜM 2: TÜM İLANLAR -->
+        <section id="bolum-ilanlar" class="hidden space-y-4">
+            <div class="bg-white border border-slate-200 rounded-md p-3 flex flex-col sm:flex-row gap-3">
+                <input
+                    type="text"
+                    id="ilan-arama"
+                    oninput="ilanlariCiz()"
+                    placeholder="İlan başlığı, ID veya e-posta ile ara..."
+                    class="flex-grow bg-slate-50 border border-slate-300 px-3.5 py-2 rounded text-sm font-semibold outline-none focus:border-[#0f172a]"
+                >
+                <select id="ilan-durum-filtre" onchange="ilanlariCiz()" class="bg-slate-50 border border-slate-300 px-3 py-2 rounded text-xs font-bold text-slate-700 outline-none cursor-pointer">
+                    <option value="">Tüm İlanlar</option>
+                    <option value="vitrin">Sadece Vitrin</option>
+                    <option value="aktif">Sadece Aktif</option>
+                    <option value="takaslandi">Takaslandı</option>
+                </select>
+            </div>
+            <div id="ilan-listesi" class="space-y-2.5"></div>
+        </section>
+
+    </main>
+
+    <!-- BİLDİRİM TOAST -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-[999] bg-[#0b1120] text-[#facc15] border border-[#facc15]/40 px-4 py-3 rounded-md shadow-2xl text-xs font-extrabold uppercase tracking-wider"></div>
+
+    <script>
+        const supabaseUrl = 'https://ivnazhfahtjcdspclkis.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2bmF6aGZhaHRqY2RzcGNsa2lzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMyMTgxNzEsImV4cCI6MjA4ODc5NDE3MX0.Z2bKgccAQX8dgex99cQL-GLpTYU1vhb-0BqWiuIMhxU';
+        const _supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+        const ADMIN_EMAIL = 'enginefe2804@gmail.com';
+        let tumIlanlar = [];
+        let tumSikayetler = [];
+
+        function guvenli(str) {
+            if (str === null || str === undefined) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function toastGoster(mesaj) {
+            const el = document.getElementById('toast');
+            el.innerText = mesaj;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 2800);
+        }
+
+        function vitrinAktifMi(ilan) {
+            return ilan && ilan.vitrin_bitis && new Date(ilan.vitrin_bitis).getTime() > Date.now();
+        }
+
+        function tarihFmt(str) {
+            if (!str) return '-';
+            return new Date(str).toLocaleString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        }
+
+        function sekmeSec(ad) {
+            const bSik = document.getElementById('bolum-sikayetler');
+            const bIlan = document.getElementById('bolum-ilanlar');
+            const tSik = document.getElementById('tab-sikayetler');
+            const tIlan = document.getElementById('tab-ilanlar');
+
+            if (ad === 'sikayetler') {
+                bSik.classList.remove('hidden');
+                bIlan.classList.add('hidden');
+                tSik.className = "px-4 py-2 rounded text-xs font-extrabold uppercase tracking-wider bg-[#0f172a] text-[#facc15] cursor-pointer";
+                tIlan.className = "px-4 py-2 rounded text-xs font-extrabold uppercase tracking-wider bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer";
+            } else {
+                bSik.classList.add('hidden');
+                bIlan.classList.remove('hidden');
+                tIlan.className = "px-4 py-2 rounded text-xs font-extrabold uppercase tracking-wider bg-[#0f172a] text-[#facc15] cursor-pointer";
+                tSik.className = "px-4 py-2 rounded text-xs font-extrabold uppercase tracking-wider bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer";
+            }
+        }
+
+        async function baslat() {
+            const { data: { session } } = await _supabase.auth.getSession();
+            if (!session || session.user.email !== ADMIN_EMAIL) {
+                window.location.href = 'index.html';
+                return;
+            }
+            await verileriYukle();
+            document.getElementById('yukleniyor').classList.add('hidden');
+            document.getElementById('panel-icerik').classList.remove('hidden');
+        }
+
+        async function verileriYukle() {
+            const [ilanRes, sikRes] = await Promise.all([
+                _supabase.from('ilanlar').select('*').order('created_at', { ascending: false }),
+                _supabase.from('sikayetler').select('*').order('created_at', { ascending: false })
+            ]);
+
+            if (ilanRes.error) { toastGoster('İlanlar çekilemedi: ' + ilanRes.error.message); return; }
+            if (sikRes.error) { toastGoster('Şikayetler çekilemedi: ' + sikRes.error.message); return; }
+
+            tumIlanlar = ilanRes.data || [];
+            tumSikayetler = sikRes.data || [];
+
+            document.getElementById('stat-toplam').innerText = tumIlanlar.length;
+            document.getElementById('stat-aktif').innerText = tumIlanlar.filter(i => i.durum !== 'Takaslandı').length;
+            document.getElementById('stat-vitrin').innerText = tumIlanlar.filter(i => vitrinAktifMi(i)).length;
+            document.getElementById('stat-sikayet').innerText = tumSikayetler.length;
+            document.getElementById('badge-sikayet').innerText = tumSikayetler.length;
+            document.getElementById('badge-ilan').innerText = tumIlanlar.length;
+
+            sikayetleriCiz();
+            ilanlariCiz();
+        }
+
+        function sikayetleriCiz() {
+            const alan = document.getElementById('bolum-sikayetler');
+            if (tumSikayetler.length === 0) {
+                alan.innerHTML = `<div class="bg-white border border-slate-200 rounded-md p-10 text-center text-sm font-bold text-slate-400">Bekleyen şikayet yok.</div>`;
+                return;
+            }
+
+            alan.innerHTML = tumSikayetler.map(s => {
+                const ilan = tumIlanlar.find(i => Number(i.id) === Number(s.ilan_id));
+                const baslik = ilan ? ilan.baslik : `Silinmiş İlan (#${s.ilan_id})`;
+                return `
+                <div class="bg-white border border-slate-200 rounded-md p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-red-50 text-red-700 border border-red-200 px-2 py-0.5 rounded-sm text-[10px] font-extrabold uppercase">${guvenli(s.sebep || 'Şikayet')}</span>
+                            <span class="text-[11px] font-semibold text-slate-400">${tarihFmt(s.created_at)}</span>
+                        </div>
+                        <p class="font-extrabold text-slate-900 text-sm">
+                            <a href="detay.html?id=${s.ilan_id}" target="_blank" class="hover:underline">#${s.ilan_id} — ${guvenli(baslik)} ↗</a>
+                        </p>
+                        ${s.detay ? `<p class="text-xs text-slate-600 bg-slate-50 border border-slate-100 rounded p-2">${guvenli(s.detay)}</p>` : ''}
+                        <p class="text-[11px] text-slate-500">Şikayet eden: <strong>${guvenli(s.sikayet_eden_email || '-')}</strong></p>
+                    </div>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        ${ilan ? `<button onclick="ilaniSil(${s.ilan_id}, ${s.id})" class="bg-red-600 hover:bg-red-700 text-white px-3.5 py-2 rounded text-xs font-extrabold uppercase cursor-pointer">İlanı Sil</button>` : ''}
+                        <button onclick="sikayetKapat(${s.id})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded text-xs font-bold uppercase cursor-pointer">Şikayeti Kapat</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function ilanlariCiz() {
+            const alan = document.getElementById('ilan-listesi');
+            const q = (document.getElementById('ilan-arama').value || '').toLocaleLowerCase('tr-TR').trim();
+            const durumFiltre = document.getElementById('ilan-durum-filtre').value;
+
+            const liste = tumIlanlar.filter(i => {
+                if (durumFiltre === 'vitrin' && !vitrinAktifMi(i)) return false;
+                if (durumFiltre === 'aktif' && i.durum === 'Takaslandı') return false;
+                if (durumFiltre === 'takaslandi' && i.durum !== 'Takaslandı') return false;
+                if (!q) return true;
+                const metin = `${i.id} ${i.baslik || ''} ${i.sahip_email || ''} ${i.kategori || ''}`.toLocaleLowerCase('tr-TR');
+                return metin.includes(q);
+            });
+
+            if (liste.length === 0) {
+                alan.innerHTML = `<div class="bg-white border border-slate-200 rounded-md p-10 text-center text-sm font-bold text-slate-400">Eşleşen ilan bulunamadı.</div>`;
+                return;
+            }
+
+            alan.innerHTML = liste.map(ilan => {
+                const vitrin = vitrinAktifMi(ilan);
+                const resim = ilan.resim_url ? ilan.resim_url.split(',')[0].trim() : '';
+                const kalanGun = vitrin ? Math.ceil((new Date(ilan.vitrin_bitis).getTime() - Date.now()) / (1000 * 60 * 60 * 24)) : 0;
+
+                return `
+                <div class="bg-white border ${vitrin ? 'border-[#eab308]' : 'border-slate-200'} rounded-md p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-14 h-14 bg-slate-100 rounded overflow-hidden flex-shrink-0 border border-slate-200">
+                            ${resim ? `<img src="${guvenli(resim)}" class="w-full h-full object-cover">` : ''}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                                <span class="text-[10px] font-extrabold text-slate-400">#${ilan.id}</span>
+                                <span class="bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded-sm text-[10px] font-bold">${guvenli(ilan.kategori || 'Diğer')}</span>
+                                ${vitrin ? `<span class="bg-[#0b1120] text-[#facc15] px-1.5 py-0.5 rounded-sm text-[10px] font-extrabold">★ VİTRİN (${kalanGun} gün)</span>` : ''}
+                                ${ilan.durum === 'Takaslandı' ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded-sm text-[10px] font-bold">Takaslandı</span>` : ''}
+                            </div>
+                            <a href="detay.html?id=${ilan.id}" target="_blank" class="font-bold text-slate-900 text-sm hover:underline block truncate">${guvenli(ilan.baslik)}</a>
+                            <p class="text-[11px] text-slate-500 truncate">${guvenli(ilan.sahip_email)} • ${Number(ilan.deger || 0).toLocaleString('tr-TR')} ₺ • ${guvenli(ilan.sehir || '')}</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+                        <button onclick="vitrinVer(${ilan.id}, 7)" class="bg-[#facc15] hover:bg-[#eab308] text-[#0b1120] px-3 py-1.5 rounded text-[11px] font-extrabold uppercase cursor-pointer">+7 Gün Vitrin</button>
+                        ${vitrin ? `<button onclick="vitrinKaldir(${ilan.id})" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded text-[11px] font-bold uppercase cursor-pointer">Vitrini Kaldır</button>` : ''}
+                        <button onclick="ilaniSil(${ilan.id})" class="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 px-3 py-1.5 rounded text-[11px] font-extrabold uppercase transition-colors cursor-pointer">Sil</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        async function vitrinVer(ilanId, gun) {
+            const bitis = new Date(Date.now() + gun * 24 * 60 * 60 * 1000).toISOString();
+            const { error } = await _supabase.from('ilanlar').update({ vitrin_bitis: bitis }).eq('id', ilanId);
+            if (error) { toastGoster('Hata: ' + error.message); return; }
+            toastGoster(`#${ilanId} ilana ${gun} gün vitrin verildi`);
+            await verileriYukle();
+        }
+
+        async function vitrinKaldir(ilanId) {
+            const { error } = await _supabase.from('ilanlar').update({ vitrin_bitis: null }).eq('id', ilanId);
+            if (error) { toastGoster('Hata: ' + error.message); return; }
+            toastGoster(`#${ilanId} vitrinden kaldırıldı`);
+            await verileriYukle();
+        }
+
+        async function sikayetKapat(sikayetId) {
+            if (!confirm('Bu şikayeti kapatıp silmek istiyor musun?')) return;
+            const { error } = await _supabase.from('sikayetler').delete().eq('id', sikayetId);
+            if (error) { toastGoster('Hata: ' + error.message); return; }
+            toastGoster('Şikayet kapatıldı');
+            await verileriYukle();
+        }
+
+        async function ilaniSil(ilanId, sikayetId = null) {
+            if (!confirm(`#${ilanId} numaralı ilanı kalıcı olarak silmek istediğine emin misin?`)) return;
+            const { error } = await _supabase.from('ilanlar').delete().eq('id', ilanId);
+            if (error) { toastGoster('Silinemedi: ' + error.message); return; }
+            if (sikayetId) {
+                await _supabase.from('sikayetler').delete().eq('id', sikayetId);
+            }
+            toastGoster(`#${ilanId} ilanı silindi`);
+            await verileriYukle();
+        }
+
+        baslat();
+    </script>
+</body>
+</html>
