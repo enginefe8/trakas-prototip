@@ -1,1 +1,14 @@
 
+User-agent: *
+Allow: /
+Disallow: /giris.html
+Disallow: /profil.html
+Disallow: /ilanlarim.html
+Disallow: /favorilerim.html
+Disallow: /sohbetler.html
+Disallow: /teklifler.html
+Disallow: /ilan-ver.html
+Disallow: /ilan-duzenle.html
+Disallow: /api/
+
+Sitemap: https://www.trakas.com.tr/sitemap.xml
