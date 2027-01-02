@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -5,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light only">
     <title>Trakas — Türkiye'nin Ücretsiz Takas Pazaryeri</title>
-    <meta name="description" content="Kullanmadığın ürünleri nakit ödemeden değerinde takasla. Elektronik, araç, giyim, ev eşyası ve hobi ürünlerinde güvenli ikinci el takas pazaryeri.">
+    <meta name="description" content="Kullanmadığın ürünleri nakit ödemeden değerinde takasla. Elektronik, oyun, giyim, ev eşyası, spor ve hobi ürünlerinde güvenli ikinci el takas pazaryeri.">
     <link rel="canonical" href="https://www.trakas.com.tr/">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="shortcut icon" href="/favicon.svg">
@@ -14,6 +15,13 @@
     <meta property="og:title" content="Trakas — Türkiye'nin Ücretsiz Takas Pazaryeri">
     <meta property="og:description" content="Kullanmadığın ürünleri nakit ödemeden değerinde takasla. Güvenli ikinci el takas pazaryeri.">
     <meta property="og:url" content="https://www.trakas.com.tr/">
+    <meta property="og:image" content="https://www.trakas.com.tr/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Trakas — Türkiye'nin Ücretsiz Takas Pazaryeri">
+    <meta name="twitter:description" content="Kullanmadığın ürünleri nakit ödemeden değerinde takasla. Güvenli ikinci el takas pazaryeri.">
+    <meta name="twitter:image" content="https://www.trakas.com.tr/og-image.png">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -333,7 +341,7 @@
             const seciliKat = document.getElementById('kategori-filtresi').value;
             const kategoriler = (window.TrakasKategori && typeof TrakasKategori.anaKategoriler === 'function')
                 ? TrakasKategori.anaKategoriler()
-                : ['Elektronik', 'Araç', 'Giyim & Aksesuar', 'Ev & Yaşam', 'Eğlence & Hobi', 'Diğer'];
+                : ['Elektronik', 'Oyun & Konsol', 'Ev & Yaşam', 'Giyim & Aksesuar', 'Spor & Outdoor', 'Hobi & Müzik', 'Anne & Bebek', 'Oto Aksesuar', 'Diğer'];
 
             let html = `<button data-kat="" onclick="kategoriSec('')" class="kat-btn shrink-0 px-3 sm:px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${seciliKat === '' ? 'bg-[#0f172a] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">Tümü</button>`;
 
@@ -341,6 +349,8 @@
                 const aktif = seciliKat === kat;
                 html += `<button data-kat="${guvenliMetin(kat)}" onclick="kategoriSec('${guvenliMetin(kat).replace(/'/g, "\\'")}')" class="kat-btn shrink-0 px-3 sm:px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${aktif ? 'bg-[#0f172a] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${guvenliMetin(kat)}</button>`;
             });
+
+            html += `<span class="hidden sm:inline-block w-px h-5 bg-slate-200 mx-1 shrink-0" aria-hidden="true"></span>`;
 
             YAKINDA_KATEGORILER.forEach(item => {
                 html += `<button type="button" onclick="yakindaKategoriBilgi('${guvenliMetin(item.ad)}')" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold whitespace-nowrap bg-slate-50 text-slate-400 border border-dashed border-slate-200 hover:text-slate-600 hover:border-slate-300 transition-colors cursor-pointer"><span>${guvenliMetin(item.ad)}</span><span class="text-[9px] font-bold uppercase tracking-wider px-1 py-0.2 rounded bg-slate-200/70 text-slate-500">Yakında</span></button>`;
